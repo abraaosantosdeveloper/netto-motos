@@ -1,0 +1,116 @@
+/* =========================================================
+   Busca
+   Celular: botão com lupa no cabeçalho que abre uma modal.
+   Tablet e desktop: barra fixa no cabeçalho.
+   ========================================================= */
+.search {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  border-radius: var(--radius);
+  transition: box-shadow 0.15s;
+}
+
+/* o anel de foco envolve input + botão */
+.search:focus-within {
+  box-shadow: var(--focus-ring);
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-field);
+  border-right: 0;
+  border-radius: var(--radius) 0 0 var(--radius);
+  background: var(--color-bg-surface);
+  font-size: var(--text-md); /* 16 px evita zoom no iOS */
+  color: var(--color-text);
+}
+
+.search__input::placeholder {
+  color: var(--gray-500);
+}
+
+.search__input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+/* o form já mostra o anel; tira o do :focus-visible global */
+.search__input:focus-visible,
+.search__btn:focus-visible {
+  box-shadow: none;
+}
+
+.search__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.search__btn:hover {
+  background: var(--color-accent-hover);
+}
+
+/* ---------- Barra do cabeçalho: só a partir do tablet ---------- */
+.search--header {
+  display: none;
+}
+
+/* ---------- Modal de busca (celular) ---------- */
+.search-dialog {
+  /* <dialog> nativo: foco preso, Esc fecha e o foco volta para a lupa */
+  inset: 0 0 auto 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--space-3) var(--gutter);
+  padding-top: calc(var(--space-3) + env(safe-area-inset-top));
+  border: 0;
+  background: var(--color-bg);
+  box-shadow: var(--shadow-card);
+}
+
+.search-dialog[open] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  animation: search-dialog-in 0.18s ease-out;
+}
+
+.search-dialog::backdrop {
+  background: rgba(27, 31, 42, 0.45);
+}
+
+@keyframes search-dialog-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-dialog[open] { animation: none; }
+}
+
+/* página não rola por trás da modal */
+html:has(.search-dialog[open]) {
+  overflow: hidden;
+}
+
+/* ---------- Tablet e desktop ---------- */
+@media (min-width: 768px) {
+  .search--header {
+    display: flex;
+    max-width: 640px;
+  }
+
+  .search-toggle {
+    display: none;
+  }
+}

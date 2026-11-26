@@ -1,0 +1,43 @@
+/* =========================================================
+   Esqueleto de carregamento com brilho (shimmer)
+   Os blocos imitam a forma do conteúdo real, para não haver
+   salto de layout quando os dados chegam.
+   ========================================================= */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-placeholder);
+}
+
+/* faixa clara atravessando da esquerda para a direita */
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  to { transform: translateX(100%); }
+}
+
+/* formas */
+.skeleton--media { aspect-ratio: 1; }
+.skeleton--line  { height: 0.9em; }
+.skeleton--short { width: 60%; }
+.skeleton--price { height: 1.4em; width: 45%; margin-top: var(--space-1); }
+.skeleton--stock { width: 70%; height: 0.75em; }
+.skeleton--btn   { height: 44px; margin-top: auto; }
+
+/* sem brilho para quem pediu menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after { animation: none; }
+}

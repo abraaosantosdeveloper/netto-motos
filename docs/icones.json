@@ -1,0 +1,478 @@
+{
+ "accessories": {
+  "categoria": "moto",
+  "descricao": "Acessórios"
+ },
+ "alert-stock": {
+  "categoria": "painel",
+  "descricao": "Alerta de estoque"
+ },
+ "alert-triangle": {
+  "categoria": "feedback",
+  "descricao": "Atenção"
+ },
+ "apparel": {
+  "categoria": "moto",
+  "descricao": "Vestuário"
+ },
+ "arrow-left": {
+  "categoria": "navegacao",
+  "descricao": "Voltar"
+ },
+ "arrow-right": {
+  "categoria": "navegacao",
+  "descricao": "Avançar"
+ },
+ "bag": {
+  "categoria": "loja",
+  "descricao": "Sacola / compras"
+ },
+ "barcode": {
+  "categoria": "pagamento",
+  "descricao": "Boleto"
+ },
+ "battery": {
+  "categoria": "moto",
+  "descricao": "Elétrica / bateria"
+ },
+ "bell": {
+  "categoria": "feedback",
+  "descricao": "Notificações"
+ },
+ "bell-dot": {
+  "categoria": "feedback",
+  "descricao": "Notificações (nova)"
+ },
+ "brake": {
+  "categoria": "moto",
+  "descricao": "Freios"
+ },
+ "calendar": {
+  "categoria": "navegacao",
+  "descricao": "Data"
+ },
+ "camera": {
+  "categoria": "navegacao",
+  "descricao": "Câmera / foto"
+ },
+ "cart": {
+  "categoria": "loja",
+  "descricao": "Carrinho"
+ },
+ "cart-check": {
+  "categoria": "loja",
+  "descricao": "Item no carrinho"
+ },
+ "cart-plus": {
+  "categoria": "loja",
+  "descricao": "Adicionar ao carrinho"
+ },
+ "cart-remove": {
+  "categoria": "compra",
+  "descricao": "Remover do carrinho"
+ },
+ "cash": {
+  "categoria": "pagamento",
+  "descricao": "Dinheiro"
+ },
+ "catalog": {
+  "categoria": "navegacao",
+  "descricao": "Catálogo (grade)"
+ },
+ "chain": {
+  "categoria": "moto",
+  "descricao": "Transmissão / relação"
+ },
+ "chat": {
+  "categoria": "loja",
+  "descricao": "Mensagem"
+ },
+ "check": {
+  "categoria": "navegacao",
+  "descricao": "Confirmar"
+ },
+ "check-circle": {
+  "categoria": "feedback",
+  "descricao": "Sucesso"
+ },
+ "chevron-down": {
+  "categoria": "navegacao",
+  "descricao": "Seta para baixo"
+ },
+ "chevron-left": {
+  "categoria": "navegacao",
+  "descricao": "Seta esquerda"
+ },
+ "chevron-right": {
+  "categoria": "navegacao",
+  "descricao": "Seta direita"
+ },
+ "chevron-up": {
+  "categoria": "navegacao",
+  "descricao": "Seta para cima"
+ },
+ "clipboard-check": {
+  "categoria": "painel",
+  "descricao": "Confirmar pagamento"
+ },
+ "clock": {
+  "categoria": "navegacao",
+  "descricao": "Horário"
+ },
+ "close": {
+  "categoria": "navegacao",
+  "descricao": "Fechar"
+ },
+ "compatible": {
+  "categoria": "loja",
+  "descricao": "Compatível com sua moto"
+ },
+ "copy": {
+  "categoria": "navegacao",
+  "descricao": "Copiar"
+ },
+ "credit-card": {
+  "categoria": "pagamento",
+  "descricao": "Cartão"
+ },
+ "dashboard": {
+  "categoria": "painel",
+  "descricao": "Visão geral"
+ },
+ "discount": {
+  "categoria": "loja",
+  "descricao": "Desconto"
+ },
+ "document": {
+  "categoria": "conta",
+  "descricao": "Termos / documento"
+ },
+ "download": {
+  "categoria": "navegacao",
+  "descricao": "Baixar"
+ },
+ "edit": {
+  "categoria": "navegacao",
+  "descricao": "Editar"
+ },
+ "engine": {
+  "categoria": "moto",
+  "descricao": "Peças de motor"
+ },
+ "export": {
+  "categoria": "painel",
+  "descricao": "Exportar planilha"
+ },
+ "external-link": {
+  "categoria": "navegacao",
+  "descricao": "Link externo"
+ },
+ "eye": {
+  "categoria": "navegacao",
+  "descricao": "Mostrar senha"
+ },
+ "eye-off": {
+  "categoria": "navegacao",
+  "descricao": "Ocultar senha"
+ },
+ "filter": {
+  "categoria": "navegacao",
+  "descricao": "Filtrar"
+ },
+ "fingerprint": {
+  "categoria": "conta",
+  "descricao": "Biometria / passkey"
+ },
+ "gauge": {
+  "categoria": "moto",
+  "descricao": "Painel / velocímetro"
+ },
+ "globe": {
+  "categoria": "social",
+  "descricao": "Site"
+ },
+ "grip": {
+  "categoria": "navegacao",
+  "descricao": "Arrastar"
+ },
+ "headlight": {
+  "categoria": "moto",
+  "descricao": "Iluminação"
+ },
+ "heart": {
+  "categoria": "loja",
+  "descricao": "Favoritos"
+ },
+ "heart-filled": {
+  "categoria": "loja",
+  "descricao": "Favorito (marcado)"
+ },
+ "helmet": {
+  "categoria": "moto",
+  "descricao": "Capacetes"
+ },
+ "help-circle": {
+  "categoria": "feedback",
+  "descricao": "Ajuda (?)"
+ },
+ "history": {
+  "categoria": "loja",
+  "descricao": "Histórico"
+ },
+ "home": {
+  "categoria": "navegacao",
+  "descricao": "Início"
+ },
+ "image": {
+  "categoria": "navegacao",
+  "descricao": "Imagem"
+ },
+ "info": {
+  "categoria": "feedback",
+  "descricao": "Informação"
+ },
+ "instagram": {
+  "categoria": "social",
+  "descricao": "Instagram"
+ },
+ "inventory": {
+  "categoria": "painel",
+  "descricao": "Estoque"
+ },
+ "key": {
+  "categoria": "conta",
+  "descricao": "Chave / senha"
+ },
+ "list": {
+  "categoria": "navegacao",
+  "descricao": "Lista"
+ },
+ "lock": {
+  "categoria": "conta",
+  "descricao": "Senha / privacidade"
+ },
+ "login": {
+  "categoria": "conta",
+  "descricao": "Entrar"
+ },
+ "logout": {
+  "categoria": "conta",
+  "descricao": "Sair"
+ },
+ "mail": {
+  "categoria": "conta",
+  "descricao": "E-mail"
+ },
+ "map-pin": {
+  "categoria": "conta",
+  "descricao": "Endereço"
+ },
+ "menu": {
+  "categoria": "navegacao",
+  "descricao": "Menu (hambúrguer)"
+ },
+ "minus": {
+  "categoria": "navegacao",
+  "descricao": "Remover / diminuir"
+ },
+ "mirror": {
+  "categoria": "moto",
+  "descricao": "Retrovisores"
+ },
+ "monitor": {
+  "categoria": "conta",
+  "descricao": "Computador / dispositivo"
+ },
+ "more-horizontal": {
+  "categoria": "navegacao",
+  "descricao": "Mais opções (horizontal)"
+ },
+ "more-vertical": {
+  "categoria": "navegacao",
+  "descricao": "Mais opções (vertical)"
+ },
+ "motorcycle": {
+  "categoria": "moto",
+  "descricao": "Minhas motos"
+ },
+ "note": {
+  "categoria": "painel",
+  "descricao": "Observação interna"
+ },
+ "oil": {
+  "categoria": "moto",
+  "descricao": "Óleos e lubrificantes"
+ },
+ "orders": {
+  "categoria": "loja",
+  "descricao": "Meus pedidos"
+ },
+ "package": {
+  "categoria": "loja",
+  "descricao": "Pedido / caixa"
+ },
+ "phone": {
+  "categoria": "conta",
+  "descricao": "Telefone"
+ },
+ "pie-chart": {
+  "categoria": "painel",
+  "descricao": "Categorias"
+ },
+ "plus": {
+  "categoria": "navegacao",
+  "descricao": "Adicionar"
+ },
+ "privacy": {
+  "categoria": "conta",
+  "descricao": "Privacidade e dados (LGPD)"
+ },
+ "qr-code": {
+  "categoria": "pagamento",
+  "descricao": "Pix / QR code"
+ },
+ "question": {
+  "categoria": "loja",
+  "descricao": "Pergunta ao vendedor"
+ },
+ "receipt": {
+  "categoria": "loja",
+  "descricao": "Recibo / pedido"
+ },
+ "refresh": {
+  "categoria": "navegacao",
+  "descricao": "Atualizar / tentar de novo"
+ },
+ "scan": {
+  "categoria": "loja",
+  "descricao": "Código do produto"
+ },
+ "search": {
+  "categoria": "navegacao",
+  "descricao": "Buscar"
+ },
+ "settings": {
+  "categoria": "conta",
+  "descricao": "Configurações"
+ },
+ "share": {
+  "categoria": "navegacao",
+  "descricao": "Compartilhar"
+ },
+ "shield": {
+  "categoria": "conta",
+  "descricao": "Segurança"
+ },
+ "shield-check": {
+  "categoria": "conta",
+  "descricao": "Verificação em duas etapas"
+ },
+ "sliders": {
+  "categoria": "navegacao",
+  "descricao": "Ajustes / filtros"
+ },
+ "smartphone": {
+  "categoria": "conta",
+  "descricao": "Celular / dispositivo"
+ },
+ "sort": {
+  "categoria": "navegacao",
+  "descricao": "Ordenar"
+ },
+ "spinner": {
+  "categoria": "navegacao",
+  "descricao": "Carregando (botões)"
+ },
+ "star": {
+  "categoria": "loja",
+  "descricao": "Estrela (vazia)"
+ },
+ "star-filled": {
+  "categoria": "loja",
+  "descricao": "Estrela (cheia)"
+ },
+ "star-half": {
+  "categoria": "loja",
+  "descricao": "Estrela (meia)"
+ },
+ "store": {
+  "categoria": "loja",
+  "descricao": "Retirada na loja"
+ },
+ "tag": {
+  "categoria": "loja",
+  "descricao": "Etiqueta / preço"
+ },
+ "thumbs-up": {
+  "categoria": "loja",
+  "descricao": "Útil"
+ },
+ "tire": {
+  "categoria": "moto",
+  "descricao": "Pneus"
+ },
+ "tools": {
+  "categoria": "moto",
+  "descricao": "Ferramentas"
+ },
+ "transmission": {
+  "categoria": "moto",
+  "descricao": "Transmissão"
+ },
+ "trash": {
+  "categoria": "navegacao",
+  "descricao": "Excluir"
+ },
+ "trending-down": {
+  "categoria": "painel",
+  "descricao": "Queda"
+ },
+ "trending-up": {
+  "categoria": "painel",
+  "descricao": "Alta"
+ },
+ "truck": {
+  "categoria": "loja",
+  "descricao": "Entrega"
+ },
+ "unlock": {
+  "categoria": "conta",
+  "descricao": "Desbloqueado"
+ },
+ "upload": {
+  "categoria": "navegacao",
+  "descricao": "Enviar arquivo"
+ },
+ "user": {
+  "categoria": "conta",
+  "descricao": "Usuário / entrar"
+ },
+ "user-circle": {
+  "categoria": "conta",
+  "descricao": "Perfil"
+ },
+ "user-plus": {
+  "categoria": "conta",
+  "descricao": "Criar conta"
+ },
+ "users": {
+  "categoria": "conta",
+  "descricao": "Clientes"
+ },
+ "wallet": {
+  "categoria": "pagamento",
+  "descricao": "Pagamento"
+ },
+ "whatsapp": {
+  "categoria": "social",
+  "descricao": "WhatsApp"
+ },
+ "workshop": {
+  "categoria": "loja",
+  "descricao": "Oficina / instalação"
+ },
+ "x-circle": {
+  "categoria": "feedback",
+  "descricao": "Erro"
+ }
+}

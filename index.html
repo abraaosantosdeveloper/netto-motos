@@ -1,11 +1,481 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Netto Motos · Peças, acessórios e oficina</title>
+    <meta
+      name="description"
+      content="Peças, acessórios e oficina para sua moto em Pernambuco. Encontre o que serve na sua moto e finalize pelo WhatsApp."
+    />
+    <meta name="theme-color" content="#E02B2B" />
+
+    <!-- Fontes: Google Fonts só no desenvolvimento. Antes de produção, servir os woff2 pelo próprio domínio (guia §8.2). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap"
+    />
+
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script type="module" src="./js/pages/home.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- ================= Cabeçalho ================= -->
+    <header class="site-header">
+      <div class="container site-header__bar">
+        <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+          <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
+        </a>
+
+        <!-- busca fixa no cabeçalho (tablet e desktop) -->
+        <form class="search search--header" role="search" action="./catalogo.html" method="get">
+          <label for="q" class="sr-only">Buscar produtos</label>
+          <input
+            id="q"
+            name="q"
+            type="search"
+            class="search__input"
+            placeholder="Buscar produtos, marcas ou código"
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+          <button type="submit" class="search__btn" aria-label="Buscar">
+            <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+          </button>
+        </form>
+
+        <div class="header-actions">
+          <!-- celular: a busca abre numa modal -->
+          <button
+            type="button"
+            class="icon-btn search-toggle"
+            id="search-toggle"
+            aria-haspopup="dialog"
+            aria-controls="search-dialog"
+            aria-label="Buscar produtos"
+          >
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+          </button>
+          <a href="./conta.html" class="header-link">
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>
+            <span>Entrar</span>
+          </a>
+          <a href="./carrinho.html" class="icon-btn" id="cart-link" aria-label="Carrinho, 0 itens">
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-cart" /></svg>
+            <span class="cart-count" id="cart-count" hidden>0</span>
+          </a>
+        </div>
+      </div>
+
+      <nav class="category-nav" aria-label="Categorias">
+        <ul class="container category-nav__list" role="list">
+          <li><a class="category-nav__link" href="./" aria-current="page">Início</a></li>
+          <li><a class="category-nav__link" href="./catalogo.html">Todos os produtos</a></li>
+          <li><a class="category-nav__link" href="./catalogo.html?cat=pecas">Peças</a></li>
+          <li><a class="category-nav__link" href="./catalogo.html?cat=capacetes">Capacetes</a></li>
+          <li><a class="category-nav__link" href="./catalogo.html?cat=pneus">Pneus</a></li>
+          <li><a class="category-nav__link" href="./catalogo.html?cat=oleos">Óleos</a></li>
+          <li><a class="category-nav__link" href="#oficina">Oficina</a></li>
+          <li><a class="category-nav__link" href="#sobre">Sobre</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ================= Modal de busca (celular) ================= -->
+    <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+      <h2 id="search-dialog-title" class="sr-only">Buscar produtos</h2>
+      <form class="search" role="search" action="./catalogo.html" method="get">
+        <label for="q-dialog" class="sr-only">Buscar produtos</label>
+        <input
+          id="q-dialog"
+          name="q"
+          type="search"
+          class="search__input"
+          placeholder="Buscar produtos, marcas ou código"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <button type="submit" class="search__btn" aria-label="Buscar">
+          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+        </button>
+      </form>
+      <button type="button" class="icon-btn search-dialog__close" aria-label="Fechar busca">
+        <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
+      </button>
+    </dialog>
+
+    <main id="conteudo">
+      <!-- ================= Hero ================= -->
+      <section class="hero" aria-labelledby="hero-titulo">
+        <div class="container hero__inner">
+          <div>
+            <h1 id="hero-titulo" class="hero__title">
+              Peças e acessórios para <span class="highlight">sua moto</span>
+            </h1>
+            <p class="hero__text">
+              Encontre a peça certa para o seu modelo, reserve pelo site e finalize com a gente no
+              WhatsApp.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="./catalogo.html">
+                Ver produtos
+                <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-arrow-right" /></svg>
+              </a>
+              <a class="btn btn--outline" href="#oficina">Agendar na oficina</a>
+            </div>
+          </div>
+          <div class="hero__media">
+            <img src="./img/placeholders/banner-16x9.svg" alt="" width="1600" height="900" fetchpriority="high" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Vantagens ================= -->
+      <section class="benefits" aria-label="Vantagens">
+        <ul class="container benefits__list" role="list">
+          <li class="benefit">
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-compatible" /></svg>
+            <div>
+              <p class="benefit__title">Serve na sua moto</p>
+              <p class="benefit__text">Filtro por modelo e ano</p>
+            </div>
+          </li>
+          <li class="benefit">
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-store" /></svg>
+            <div>
+              <p class="benefit__title">Retire na loja</p>
+              <p class="benefit__text">Ou receba em casa</p>
+            </div>
+          </li>
+          <li class="benefit">
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>
+            <div>
+              <p class="benefit__title">Atendimento no WhatsApp</p>
+              <p class="benefit__text">Tire dúvidas e finalize</p>
+            </div>
+          </li>
+          <li class="benefit">
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-credit-card" /></svg>
+            <div>
+              <p class="benefit__title">Pix, cartão ou boleto</p>
+              <p class="benefit__text">Você escolhe como pagar</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ================= Categorias ================= -->
+      <section class="section" aria-labelledby="categorias-titulo">
+        <div class="container">
+          <div class="section__header">
+            <h2 id="categorias-titulo" class="section__title">Categorias</h2>
+            <a class="section__link" href="./catalogo.html">Ver todas</a>
+          </div>
+          <ul class="category-grid" role="list">
+            <li>
+              <a class="category-card" href="./catalogo.html?cat=capacetes">
+                <span class="category-card__icon"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-helmet" /></svg></span>
+                Capacetes
+              </a>
+            </li>
+            <li>
+              <a class="category-card" href="./catalogo.html?cat=pneus">
+                <span class="category-card__icon"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-tire" /></svg></span>
+                Pneus
+              </a>
+            </li>
+            <li>
+              <a class="category-card" href="./catalogo.html?cat=oleos">
+                <span class="category-card__icon"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-oil" /></svg></span>
+                Óleos
+              </a>
+            </li>
+            <li>
+              <a class="category-card" href="./catalogo.html?cat=freios">
+                <span class="category-card__icon"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-brake" /></svg></span>
+                Freios
+              </a>
+            </li>
+            <li>
+              <a class="category-card" href="./catalogo.html?cat=transmissao">
+                <span class="category-card__icon"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-transmission" /></svg></span>
+                Transmissão
+              </a>
+            </li>
+            <li>
+              <a class="category-card" href="./catalogo.html?cat=eletrica">
+                <span class="category-card__icon"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-battery" /></svg></span>
+                Elétrica
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= Mais vendidos (esqueleto pré-renderizado) ================= -->
+      <section class="section section--alt" aria-labelledby="mais-vendidos-titulo">
+        <div class="container">
+          <div class="section__header">
+            <h2 id="mais-vendidos-titulo" class="section__title">Mais vendidos</h2>
+            <a class="section__link" href="./catalogo.html?ord=mais-vendidos">Ver todos</a>
+          </div>
+
+          <ul class="product-grid" id="best-sellers" role="list" aria-busy="true" aria-describedby="best-sellers-status">
+            <li class="product-card product-card--skeleton" aria-hidden="true">
+              <div class="skeleton skeleton--media"></div>
+              <div class="skeleton skeleton--line"></div>
+              <div class="skeleton skeleton--line skeleton--short"></div>
+              <div class="skeleton skeleton--price"></div>
+              <div class="skeleton skeleton--line skeleton--stock"></div>
+              <div class="skeleton skeleton--btn"></div>
+            </li>
+            <li class="product-card product-card--skeleton" aria-hidden="true">
+              <div class="skeleton skeleton--media"></div>
+              <div class="skeleton skeleton--line"></div>
+              <div class="skeleton skeleton--line skeleton--short"></div>
+              <div class="skeleton skeleton--price"></div>
+              <div class="skeleton skeleton--line skeleton--stock"></div>
+              <div class="skeleton skeleton--btn"></div>
+            </li>
+            <li class="product-card product-card--skeleton" aria-hidden="true">
+              <div class="skeleton skeleton--media"></div>
+              <div class="skeleton skeleton--line"></div>
+              <div class="skeleton skeleton--line skeleton--short"></div>
+              <div class="skeleton skeleton--price"></div>
+              <div class="skeleton skeleton--line skeleton--stock"></div>
+              <div class="skeleton skeleton--btn"></div>
+            </li>
+            <li class="product-card product-card--skeleton" aria-hidden="true">
+              <div class="skeleton skeleton--media"></div>
+              <div class="skeleton skeleton--line"></div>
+              <div class="skeleton skeleton--line skeleton--short"></div>
+              <div class="skeleton skeleton--price"></div>
+              <div class="skeleton skeleton--line skeleton--stock"></div>
+              <div class="skeleton skeleton--btn"></div>
+            </li>
+            <li class="product-card product-card--skeleton" aria-hidden="true">
+              <div class="skeleton skeleton--media"></div>
+              <div class="skeleton skeleton--line"></div>
+              <div class="skeleton skeleton--line skeleton--short"></div>
+              <div class="skeleton skeleton--price"></div>
+              <div class="skeleton skeleton--line skeleton--stock"></div>
+              <div class="skeleton skeleton--btn"></div>
+            </li>
+            <li class="product-card product-card--skeleton" aria-hidden="true">
+              <div class="skeleton skeleton--media"></div>
+              <div class="skeleton skeleton--line"></div>
+              <div class="skeleton skeleton--line skeleton--short"></div>
+              <div class="skeleton skeleton--price"></div>
+              <div class="skeleton skeleton--line skeleton--stock"></div>
+              <div class="skeleton skeleton--btn"></div>
+            </li>
+            <li class="product-card product-card--skeleton" aria-hidden="true">
+              <div class="skeleton skeleton--media"></div>
+              <div class="skeleton skeleton--line"></div>
+              <div class="skeleton skeleton--line skeleton--short"></div>
+              <div class="skeleton skeleton--price"></div>
+              <div class="skeleton skeleton--line skeleton--stock"></div>
+              <div class="skeleton skeleton--btn"></div>
+            </li>
+            <li class="product-card product-card--skeleton" aria-hidden="true">
+              <div class="skeleton skeleton--media"></div>
+              <div class="skeleton skeleton--line"></div>
+              <div class="skeleton skeleton--line skeleton--short"></div>
+              <div class="skeleton skeleton--price"></div>
+              <div class="skeleton skeleton--line skeleton--stock"></div>
+              <div class="skeleton skeleton--btn"></div>
+            </li>
+          </ul>
+          <p class="sr-only" id="best-sellers-status" aria-live="polite">Carregando produtos…</p>
+        </div>
+      </section>
+
+      <!-- ================= Oficina ================= -->
+      <section class="section workshop" id="oficina" aria-labelledby="oficina-titulo">
+        <div class="container workshop__inner">
+          <div>
+            <h2 id="oficina-titulo" class="section__title">Oficina <span class="highlight">Netto Motos</span></h2>
+            <p class="workshop__text">
+              Compre a peça e já deixe a moto com a gente. Revisão, troca de óleo, freios, relação e
+              parte elétrica.
+            </p>
+            <ul class="workshop__services">
+              <li><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-check" /></svg>Troca de óleo e filtros</li>
+              <li><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-check" /></svg>Freios e suspensão</li>
+              <li><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-check" /></svg>Kit relação e pneus</li>
+              <li><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-check" /></svg>Revisão completa</li>
+            </ul>
+          </div>
+          <div class="hero__actions">
+            <a class="btn btn--whatsapp" id="workshop-whatsapp" href="https://wa.me/5581900000000" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>
+              Agendar pelo WhatsApp
+            </a>
+            <a class="btn btn--on-dark" href="#sobre">Como chegar</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Sobre ================= -->
+      <section class="section" id="sobre" aria-labelledby="sobre-titulo">
+        <div class="container about__inner">
+          <div>
+            <h2 id="sobre-titulo" class="section__title">Sobre a loja</h2>
+            <p class="about__text">
+              A Netto Motos atende motociclistas de Pernambuco com peças, acessórios e serviços de
+              oficina. [Texto curto sobre a história da loja.]
+            </p>
+          </div>
+          <ul class="info-list" role="list">
+            <li class="info-list__item">
+              <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-map-pin" /></svg>
+              <div><span class="info-list__label">Endereço</span>[Endereço da loja]</div>
+            </li>
+            <li class="info-list__item">
+              <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-clock" /></svg>
+              <div><span class="info-list__label">Horário</span>Seg a sex, 8h–18h · Sáb, 8h–12h</div>
+            </li>
+            <li class="info-list__item">
+              <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-wallet" /></svg>
+              <div><span class="info-list__label">Pagamento</span>Pix, cartão ou boleto</div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= Rodapé ================= -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div>
+            <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+              <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
+            </a>
+            <div class="site-footer__social">
+              <a class="icon-btn" href="https://wa.me/5581900000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da loja">
+                <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>
+              </a>
+              <a class="icon-btn" href="https://instagram.com/nettomotospe" target="_blank" rel="noopener noreferrer" aria-label="Instagram @nettomotospe">
+                <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-instagram" /></svg>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h2 class="site-footer__title">Loja</h2>
+            <ul class="site-footer__list" role="list">
+              <li><a href="./catalogo.html">Todos os produtos</a></li>
+              <li><a href="#oficina">Oficina</a></li>
+              <li><a href="#sobre">Sobre</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="site-footer__title">Ajuda</h2>
+            <ul class="site-footer__list" role="list">
+              <li><a href="./como-comprar.html">Como comprar</a></li>
+              <li><a href="./trocas.html">Trocas e devoluções</a></li>
+              <li><a href="./privacidade.html">Privacidade</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="site-footer__title">Contato</h2>
+            <ul class="site-footer__list" role="list">
+              <li>[Endereço da loja]</li>
+              <li>Seg a sex, 8h–18h · Sáb, 8h–12h</li>
+              <li>Pix, cartão ou boleto</li>
+            </ul>
+          </div>
+        </div>
+        <p class="site-footer__bottom">© 2026 Netto Motos. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- ================= Barra inferior (celular) ================= -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <ul class="bottom-nav__list" role="list">
+        <li>
+          <a class="bottom-nav__link" href="./" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-home" /></svg>Início
+          </a>
+        </li>
+        <li>
+          <a class="bottom-nav__link" href="./catalogo.html">
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-catalog" /></svg>Catálogo
+          </a>
+        </li>
+        <li>
+          <a class="bottom-nav__link" href="./carrinho.html">
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-cart" /></svg>Carrinho
+          </a>
+        </li>
+        <li>
+          <a class="bottom-nav__link" href="./conta.html">
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>Conta
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Região única de toasts -->
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+    <!-- ================= Moldes (templates) ================= -->
+    <template id="product-card-tpl">
+      <li class="product-card">
+        <div class="product-card__media">
+          <img class="product-card__img" width="400" height="400" loading="lazy" decoding="async" alt="" />
+        </div>
+        <h3 class="product-card__name">
+          <a class="product-card__link"><span class="product-card__name-text"></span></a>
+        </h3>
+        <p class="product-card__prices">
+          <span class="product-card__price"></span>
+          <s class="product-card__old-price"></s>
+        </p>
+        <p class="product-card__stock"></p>
+        <button type="button" class="btn btn--primary btn--sm btn--block product-card__add">
+          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-cart-plus" /></svg>
+          Adicionar
+        </button>
+      </li>
+    </template>
+
+    <template id="empty-state-tpl">
+      <li class="state">
+        <img class="state__img" src="./img/ilustracoes/sem-resultados.svg" alt="" />
+        <p class="state__title">Nenhum produto por aqui ainda</p>
+        <p class="state__text">Veja o catálogo completo ou fale com a loja no WhatsApp.</p>
+        <a class="btn btn--outline" href="./catalogo.html">Ver catálogo</a>
+      </li>
+    </template>
+
+    <template id="error-state-tpl">
+      <li class="state">
+        <img class="state__img" src="./img/ilustracoes/erro-conexao.svg" alt="" />
+        <p class="state__title">Não foi possível carregar os produtos</p>
+        <p class="state__text">Verifique sua conexão e tente de novo.</p>
+        <button type="button" class="btn btn--primary" data-retry>
+          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-refresh" /></svg>
+          Tentar de novo
+        </button>
+      </li>
+    </template>
+
+    <template id="toast-tpl">
+      <div class="toast">
+        <div class="toast__body">
+          <strong class="toast__title"></strong>
+          <span class="toast__text"></span>
+        </div>
+        <button type="button" class="icon-btn toast__close" aria-label="Fechar">
+          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
+        </button>
+      </div>
+    </template>
+  </body>
 </html>

@@ -1,0 +1,17 @@
+/* =========================================================
+   Netto Motos — folha de estilo principal
+   Ordem: tokens → base → componentes. Cada arquivo cuida de uma coisa.
+   (Em produção, dá para juntar tudo num arquivo só com um script simples.)
+   ========================================================= */
+@import url("./tokens.css");
+@import url("./base.css");
+
+@import url("./components/icon.css");
+@import url("./components/button.css");
+@import url("./components/header.css");
+@import url("./components/search.css");
+@import url("./components/home.css");
+@import url("./components/product-card.css");
+@import url("./components/skeleton.css");
+@import url("./components/feedback.css");
+@import url("./components/footer.css");
