@@ -49,4 +49,4 @@ Enviados em 27/11/2026: `i-motorcycle-electric` (Motos elétricas), `i-scooter-e
 
 ## Painel administrativo
 
-`i-admin-panel` (Painel administrativo), do canvas "Minha conta — administrador" (27/11/2026). Usado no botão do cabeçalho e no menu lateral do celular, que só administradores veem.
+`i-admin-panel` (Painel administrativo), do canvas "Minha conta — administrador" (27/11/2026). Usado no botão do cabeçalho (tablet e desktop), que só administradores veem.

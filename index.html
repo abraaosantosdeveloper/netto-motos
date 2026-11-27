@@ -28,18 +28,6 @@
     <!-- ================= Cabeçalho ================= -->
     <header class="site-header">
       <div class="container site-header__bar">
-        <!-- celular, só administradores: abre o menu lateral com o painel -->
-        <button
-          type="button"
-          class="icon-btn admin-menu-toggle"
-          id="admin-menu-toggle"
-          aria-haspopup="dialog"
-          aria-controls="side-menu"
-          aria-label="Abrir menu"
-          hidden
-        >
-          <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-menu" /></svg>
-        </button>
         <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
           <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
         </a>
@@ -124,28 +112,6 @@
       <button type="button" class="icon-btn search-dialog__close" aria-label="Fechar busca">
         <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
       </button>
-    </dialog>
-
-    <!-- ================= Menu lateral (celular, só administradores) ================= -->
-    <dialog class="side-menu" id="side-menu" aria-labelledby="side-menu-title">
-      <div class="side-menu__head">
-        <h2 id="side-menu-title" class="sr-only">Menu</h2>
-        <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
-          <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
-        </a>
-        <button type="button" class="icon-btn side-menu__close" aria-label="Fechar menu">
-          <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
-        </button>
-      </div>
-      <a href="./painel.html" class="admin-card">
-        <span class="admin-card__icon"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-admin-panel" /></svg></span>
-        <span class="admin-card__body">
-          <span class="admin-card__title">Painel administrativo</span>
-          <span class="admin-card__text">Pedidos, reservas, modelos, clientes e métricas da loja</span>
-        </span>
-        <span class="admin-card__badge" id="admin-pending" hidden></span>
-        <span class="admin-card__chevron" aria-hidden="true">›</span>
-      </a>
     </dialog>
 
     <main id="conteudo">
