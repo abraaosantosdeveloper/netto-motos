@@ -33,6 +33,7 @@
 .skeleton--media { aspect-ratio: 1; }
 .skeleton--line  { height: 0.9em; }
 .skeleton--short { width: 60%; }
+.skeleton--chips { height: 1.4em; width: 70%; }
 .skeleton--price { height: 1.4em; width: 45%; margin-top: var(--space-1); }
 .skeleton--stock { width: 70%; height: 0.75em; }
 .skeleton--btn   { height: 44px; margin-top: auto; }

@@ -1,0 +1,11 @@
+{
+  "_comment": "Clientes fictícios. 'history' são pedidos antigos; os pedidos em aberto vêm de pedidos.json.",
+  "items": [
+    { "id": "carla", "name": "Carla Mendes", "interest": "elétricas até 85 km/h", "phone": "(81) 9 8765-4321", "email": "carla.m@email.com", "since": "2025-03-01", "reviews": 1,
+      "history": [ { "id": "#NM-0019", "date": "2026-08-14", "summary": "Bicicleta elétrica 350W", "total": "6490.00", "status": "entregue" } ] },
+    { "id": "rafael", "name": "Rafael Torres", "interest": "street a combustão", "phone": "(81) 9 9123-0000", "email": "rafael.t@email.com", "since": "2026-01-01", "reviews": 0, "history": [] },
+    { "id": "ana", "name": "Ana Paula Lima", "interest": "scooters elétricas", "phone": "(81) 9 9988-1122", "email": "ana.lima@email.com", "since": "2025-06-01", "reviews": 0, "history": [] },
+    { "id": "diego", "name": "Diego Lopes", "interest": "trail acima de 250 cc", "phone": "(81) 9 9555-7788", "email": "diego.l@email.com", "since": "2025-10-01", "reviews": 0,
+      "history": [ { "id": "#NM-0012", "date": "2026-07-02", "summary": "Reserva · Trail 300 (expirada)", "total": "27990.00", "status": "cancel" } ] }
+  ]
+}

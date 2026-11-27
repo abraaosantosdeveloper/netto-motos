@@ -1,8 +1,8 @@
-/* Grade e card de produto (home, catálogo, relacionados) */
+/* Grade e card de moto (home, catálogo, relacionados) — igual ao canvas */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--space-4);
   padding: 0;
   list-style: none;
 }
@@ -11,17 +11,17 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-3);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-bg-surface);
   box-shadow: var(--shadow-card);
 }
 
+/* foto encostada nas bordas do card, sem margem */
 .product-card__media {
-  aspect-ratio: 1;
-  border-radius: var(--radius);
-  overflow: hidden;
+  position: relative;
+  height: 140px;
   background: var(--color-placeholder);
 }
 
@@ -31,20 +31,42 @@
   object-fit: cover;
 }
 
-.product-card__name {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  line-height: 1.35;
-  /* sempre duas linhas: card e esqueleto ficam com a mesma altura */
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: calc(2 * 1.35em);
+.product-card__type {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px var(--space-2);
+  border-radius: var(--radius);
+  background: var(--color-bg-dark);
+  color: var(--color-text-on-dark);
+  font-size: 12px;
+  font-weight: 700;
 }
 
-/* o link cobre o card inteiro, sem aninhar o botão dentro do <a> */
+.product-card__type--combustion {
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-2);
+  padding: 14px;
+}
+
+.product-card__name {
+  font-family: var(--font-title);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* o link cobre o card inteiro, sem aninhar os botões dentro do <a> */
 .product-card__link {
   color: inherit;
   text-decoration: none;
@@ -65,17 +87,24 @@
   box-shadow: var(--focus-ring);
 }
 
-/* preço atual e "de" na mesma linha: o card não muda de altura com ou sem desconto */
+.product-card__rating {
+  font-size: var(--text-xs);
+}
+
+.product-card__rating::first-letter {
+  color: var(--color-rating);
+}
+
 .product-card__prices {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: var(--space-2);
+  margin-top: auto;
 }
 
 .product-card__price {
-  font-family: var(--font-title);
-  font-size: var(--text-lg);
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -85,18 +114,41 @@
 }
 
 .product-card__stock {
-  font-size: var(--text-xs);
   color: var(--color-success-text);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .product-card__stock--order {
   color: var(--color-warning-text);
 }
 
-.product-card__add {
-  position: relative; /* fica acima do link que cobre o card */
+.product-card__actions {
+  position: relative; /* acima do link que cobre o card */
   z-index: 1;
-  margin-top: auto;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.product-card__reserve {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+}
+
+.icon-btn--outline {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border-field);
+  background: var(--color-bg-surface);
+}
+
+/* esqueleto: mesma estrutura do card */
+.product-card--skeleton .skeleton--media {
+  height: 140px;
+  aspect-ratio: auto;
+  border-radius: 0;
 }
 
 /* entrada suave quando o conteúdo real substitui o esqueleto */
@@ -123,18 +175,11 @@
 
 @media (min-width: 768px) {
   .product-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   }
 
-  .product-card {
-    padding: var(--space-4);
-  }
-}
-
-@media (min-width: 1024px) {
-  .product-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-5);
+  .product-card__media,
+  .product-card--skeleton .skeleton--media {
+    height: 200px;
   }
 }
