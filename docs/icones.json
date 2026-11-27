@@ -43,6 +43,10 @@
   "categoria": "feedback",
   "descricao": "Notificações (nova)"
  },
+ "bike-electric": {
+  "categoria": "categoria de moto",
+  "descricao": "Bicicleta elétrica"
+ },
  "brake": {
   "categoria": "moto",
   "descricao": "Freios"
@@ -303,6 +307,14 @@
   "categoria": "moto",
   "descricao": "Minhas motos"
  },
+ "motorcycle-combustion": {
+  "categoria": "categoria de moto",
+  "descricao": "Moto a combustão"
+ },
+ "motorcycle-electric": {
+  "categoria": "categoria de moto",
+  "descricao": "Moto elétrica"
+ },
  "note": {
   "categoria": "painel",
   "descricao": "Observação interna"
@@ -355,6 +367,14 @@
   "categoria": "loja",
   "descricao": "Código do produto"
  },
+ "scooter": {
+  "categoria": "categoria de moto",
+  "descricao": "Scooter"
+ },
+ "scooter-electric": {
+  "categoria": "categoria de moto",
+  "descricao": "Scooter elétrica"
+ },
  "search": {
   "categoria": "navegacao",
   "descricao": "Buscar"
@@ -391,6 +411,10 @@
   "categoria": "navegacao",
   "descricao": "Carregando (botões)"
  },
+ "sport": {
+  "categoria": "categoria de moto",
+  "descricao": "Esportiva"
+ },
  "star": {
   "categoria": "loja",
   "descricao": "Estrela (vazia)"
@@ -407,6 +431,10 @@
   "categoria": "loja",
   "descricao": "Retirada na loja"
  },
+ "street": {
+  "categoria": "categoria de moto",
+  "descricao": "Street"
+ },
  "tag": {
   "categoria": "loja",
   "descricao": "Etiqueta / preço"
@@ -422,6 +450,10 @@
  "tools": {
   "categoria": "moto",
   "descricao": "Ferramentas"
+ },
+ "trail": {
+  "categoria": "categoria de moto",
+  "descricao": "Trail"
  },
  "transmission": {
   "categoria": "moto",
