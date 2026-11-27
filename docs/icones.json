@@ -123,6 +123,10 @@
   "categoria": "navegacao",
   "descricao": "Fechar"
  },
+ "combustion": {
+  "categoria": "moto",
+  "descricao": "A combustão (tipo de moto)"
+ },
  "compatible": {
   "categoria": "loja",
   "descricao": "Compatível com sua moto"
@@ -154,6 +158,10 @@
  "edit": {
   "categoria": "navegacao",
   "descricao": "Editar"
+ },
+ "electric": {
+  "categoria": "moto",
+  "descricao": "Elétrica (tipo de moto)"
  },
  "engine": {
   "categoria": "moto",

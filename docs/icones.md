@@ -38,3 +38,7 @@ Mande o SVG (de qualquer editor) e ele é convertido para o padrão acima: cores
 ## Ícones de categoria
 
 Desenhados para a loja (26/11/2026): `i-helmet` (Capacetes), `i-tire` (Pneus), `i-oil` (Óleos), `i-brake` (Freios), `i-transmission` (Transmissão) e `i-battery` (Elétrica). Novas categorias entram quando o cliente definir o mix de produtos.
+
+## Ícones de tipo de moto
+
+`i-electric` (Elétrica) e `i-combustion` (A combustão), enviados em 27/11/2026. Usados no hero, nos cards de tipo, nas etiquetas dos cards de moto e, por enquanto, nas categorias, até chegarem os ícones próprios de cada uma.

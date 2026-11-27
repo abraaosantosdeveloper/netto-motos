@@ -66,7 +66,7 @@ export const http = {
 
 // ---------- Mocks (só desenvolvimento) ----------
 const MOCK_ROUTES = [
-  { match: /^\/products\b/, file: 'products.json' },
+  { match: /^\/models\b/, file: 'products.json' },
 ];
 
 async function mockRequest(path, signal) {

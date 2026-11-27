@@ -19,6 +19,7 @@
 }
 
 .product-card__media {
+  position: relative;
   aspect-ratio: 1;
   border-radius: var(--radius);
   overflow: hidden;
@@ -93,10 +94,59 @@
   color: var(--color-warning-text);
 }
 
-.product-card__add {
-  position: relative; /* fica acima do link que cobre o card */
+/* etiqueta do tipo: elétrica (escura) ou a combustão (clara) */
+.product-card__type {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px var(--space-2);
+  border-radius: var(--radius);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  background: var(--color-bg-dark);
+  color: var(--color-text-on-dark);
+}
+
+.product-card__type--combustion {
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
+.product-card__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.product-card__rating {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.product-card__actions {
+  position: relative; /* acima do link que cobre o card */
   z-index: 1;
+  display: flex;
+  gap: var(--space-2);
   margin-top: auto;
+}
+
+.product-card__reserve {
+  flex: 1;
+  padding: 0 var(--space-2);
+}
+
+.icon-btn--outline {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border-field);
 }
 
 /* entrada suave quando o conteúdo real substitui o esqueleto */
