@@ -3,6 +3,8 @@
 import { cloneTemplate, setText, safeUrl } from '../lib/dom.js';
 import { formatBRL } from '../lib/format.js';
 
+const PHOTO_PLACEHOLDER = './img/placeholders/produto-4x3.svg';
+
 const TYPES = {
   electric: { label: 'Elétrica', icon: 'i-electric' },
   combustion: { label: 'A combustão', icon: 'i-combustion' },
@@ -24,7 +26,9 @@ function renderModelCard(model, index) {
   card.querySelector('.product-card__link').href = `produto.html?id=${id}`;
 
   const img = card.querySelector('.product-card__img');
-  img.src = safeUrl(model.photo);
+  // foto quebrada ou ausente: mostra o placeholder no lugar
+  img.addEventListener('error', () => { img.src = PHOTO_PLACEHOLDER; }, { once: true });
+  img.src = model.photo ? safeUrl(model.photo) : PHOTO_PLACEHOLDER;
   img.alt = model.title;
 
   const type = TYPES[model.type];
