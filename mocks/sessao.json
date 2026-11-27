@@ -1,0 +1,7 @@
+{
+  "_comment": "Sessão fictícia (GET /auth/me). Troque role para \"customer\" para ver a loja como cliente: o botão do painel some e painel.html volta para a home.",
+  "id": "u1",
+  "name": "Netto Motos",
+  "email": "contato@nettomotos.com.br",
+  "role": "admin"
+}

@@ -1,0 +1,38 @@
+{
+  "_comment": "Dados fictícios do painel (visão geral) para o protótipo. Dinheiro como string decimal, igual à API.",
+  "periodLabel": "Novembro de 2026",
+  "kpis": [
+    { "id": "revenue", "label": "Faturamento", "value": "168700.00", "format": "brl-compact", "note": "▲ 8,7% vs. outubro", "tone": "up", "accent": "accent" },
+    { "id": "sold", "label": "Motos vendidas", "value": "9", "format": "int", "note": "5 elétricas · 4 a combustão", "tone": "neutral" },
+    { "id": "reservations", "label": "Reservas ativas", "value": "6", "format": "int", "note": "2 vencem em 24 h", "tone": "warning" },
+    { "id": "ticket", "label": "Ticket médio", "value": "18700.00", "format": "brl-compact", "note": "▲ R$ 1,2 mil", "tone": "up" }
+  ],
+  "revenueByMonth": [
+    { "month": "Jun", "value": "98400.00" },
+    { "month": "Jul", "value": "121600.00" },
+    { "month": "Ago", "value": "112900.00" },
+    { "month": "Set", "value": "140300.00" },
+    { "month": "Out", "value": "155200.00" },
+    { "month": "Nov", "value": "168700.00" }
+  ],
+  "topCategories": [
+    { "name": "Motos elétricas", "value": "56900.00", "share": 34 },
+    { "name": "Street", "value": "46500.00", "share": 28 },
+    { "name": "Scooters elétricas", "value": "23000.00", "share": 14 },
+    { "name": "Trail", "value": "28000.00", "share": 17 },
+    { "name": "Bicicletas elétricas", "value": "13000.00", "share": 7 }
+  ],
+  "topModels": [
+    { "rank": 1, "title": "Moto elétrica [Modelo] 3000W", "type": "electric", "sold": 3, "revenue": "56970.00", "stock": "ok" },
+    { "rank": 2, "title": "Street [Modelo] 160", "type": "combustion", "sold": 3, "revenue": "46470.00", "stock": "low", "stockLeft": 2 },
+    { "rank": 3, "title": "Scooter elétrica [Modelo] 2000W", "type": "electric", "sold": 2, "revenue": "22980.00", "stock": "ok" },
+    { "rank": 4, "title": "Trail [Modelo] 300", "type": "combustion", "sold": 1, "revenue": "27990.00", "stock": "out" }
+  ],
+  "salesHistory": [
+    { "id": "#NM-0040", "date": "2026-11-24", "customer": "Ana Paula Lima", "items": 1, "payment": "Pix", "total": "11490.00", "status": "pago" },
+    { "id": "#NM-0039", "date": "2026-11-23", "customer": "Bruno Souza", "items": 1, "payment": "Financiamento", "total": "15490.00", "status": "entregue" },
+    { "id": "#NM-0037", "date": "2026-11-22", "customer": "Lívia Castro", "items": 1, "payment": "Cartão", "total": "6490.00", "status": "entregue" },
+    { "id": "#NM-0036", "date": "2026-11-22", "customer": "Pedro Alves", "items": 1, "payment": "Consórcio", "total": "18990.00", "status": "separado" },
+    { "id": "#NM-0035", "date": "2026-11-21", "customer": "Júlia Rocha", "items": 1, "payment": null, "total": "27990.00", "status": "expirada" }
+  ]
+}

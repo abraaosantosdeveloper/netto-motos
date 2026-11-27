@@ -4,6 +4,7 @@ import { loadProductList } from '../components/product-list.js';
 import { updateCartBadge } from '../components/cart-badge.js';
 import { showToast } from '../components/toast.js';
 import { initSearchDialog } from '../components/search-dialog.js';
+import { initAdminEntry } from '../components/admin-entry.js';
 
 const featured = document.getElementById('best-sellers');
 let cartQuantity = 0;
@@ -20,5 +21,6 @@ featured.addEventListener('click', (event) => {
 });
 
 initSearchDialog();
+initAdminEntry();
 updateCartBadge(cartQuantity);
 loadProductList(featured, () => http.get('/models?status=published&sort=most_viewed&size=8'));

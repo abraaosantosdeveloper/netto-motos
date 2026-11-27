@@ -28,6 +28,18 @@
     <!-- ================= Cabeçalho ================= -->
     <header class="site-header">
       <div class="container site-header__bar">
+        <!-- celular, só administradores: abre o menu lateral com o painel -->
+        <button
+          type="button"
+          class="icon-btn admin-menu-toggle"
+          id="admin-menu-toggle"
+          aria-haspopup="dialog"
+          aria-controls="side-menu"
+          aria-label="Abrir menu"
+          hidden
+        >
+          <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-menu" /></svg>
+        </button>
         <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
           <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
         </a>
@@ -61,6 +73,11 @@
           >
             <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
           </button>
+          <!-- só administradores (tablet e desktop) -->
+          <a href="./painel.html" class="admin-link" id="admin-link" hidden>
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-admin-panel" /></svg>
+            Painel administrativo
+          </a>
           <a href="./conta.html" class="header-link">
             <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>
             <span>Entrar</span>
@@ -109,6 +126,28 @@
       </button>
     </dialog>
 
+    <!-- ================= Menu lateral (celular, só administradores) ================= -->
+    <dialog class="side-menu" id="side-menu" aria-labelledby="side-menu-title">
+      <div class="side-menu__head">
+        <h2 id="side-menu-title" class="sr-only">Menu</h2>
+        <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+          <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
+        </a>
+        <button type="button" class="icon-btn side-menu__close" aria-label="Fechar menu">
+          <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
+        </button>
+      </div>
+      <a href="./painel.html" class="admin-card">
+        <span class="admin-card__icon"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-admin-panel" /></svg></span>
+        <span class="admin-card__body">
+          <span class="admin-card__title">Painel administrativo</span>
+          <span class="admin-card__text">Pedidos, reservas, modelos, clientes e métricas da loja</span>
+        </span>
+        <span class="admin-card__badge" id="admin-pending" hidden></span>
+        <span class="admin-card__chevron" aria-hidden="true">›</span>
+      </a>
+    </dialog>
+
     <main id="conteudo">
       <!-- ================= Hero ================= -->
       <section class="hero" aria-labelledby="hero-titulo">
@@ -123,7 +162,7 @@
             </p>
             <div class="hero__actions">
               <a class="btn btn--primary" href="./catalogo.html?tipo=eletrica"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-electric" /></svg>Ver elétricas</a>
-              <a class="btn btn--outline" href="./catalogo.html?tipo=combustao">Ver a combustão</a>
+              <a class="btn btn--outline" href="./catalogo.html?tipo=combustao"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-combustion" /></svg>Ver a combustão</a>
             </div>
           </div>
           <div class="hero__media"><img src="./img/placeholders/banner-16x9.svg" alt="" width="1600" height="900" fetchpriority="high" /></div>
@@ -175,7 +214,7 @@
                   <span class="type-card__title">Elétricas</span>
                   <span class="type-card__text">Motos, scooters e bicicletas elétricas. Sem gasolina e sem troca de óleo, recarga na tomada.</span>
                   <span class="chips"><span class="chip">Voltagem</span><span class="chip">Velocidade máxima</span></span>
-                  <span class="type-card__link">Ver 24 modelos →</span>
+                  <span class="type-card__link">Ver 24 modelos<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-arrow-right" /></svg></span>
                 </span>
               </a>
             </li>
@@ -187,7 +226,7 @@
                   <span class="type-card__title">A combustão</span>
                   <span class="type-card__text">Street, trail e scooters para o dia a dia e para a estrada, das 125 às 300 cilindradas.</span>
                   <span class="chips"><span class="chip">Cilindrada</span><span class="chip">Potência</span><span class="chip">Autonomia</span></span>
-                  <span class="type-card__link">Ver 31 modelos →</span>
+                  <span class="type-card__link">Ver 31 modelos<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-arrow-right" /></svg></span>
                 </span>
               </a>
             </li>
@@ -203,7 +242,7 @@
               <span class="eyebrow">Categorias</span>
               <h2 id="categorias-titulo" class="section__title">Encontre pelo <span class="highlight">estilo</span></h2>
             </div>
-            <a class="section__link" href="./catalogo.html">Ver todas →</a>
+            <a class="section__link" href="./catalogo.html">Ver todas<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-arrow-right" /></svg></a>
           </div>
           <ul class="category-grid" role="list">
             <li>
@@ -260,7 +299,7 @@
               <span class="eyebrow">Destaques</span>
               <h2 id="destaques-titulo" class="section__title">Modelos mais <span class="highlight">procurados</span></h2>
             </div>
-            <a class="section__link" href="./catalogo.html">Ver catálogo →</a>
+            <a class="section__link" href="./catalogo.html">Ver catálogo<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-arrow-right" /></svg></a>
           </div>
 
           <ul class="product-grid" id="best-sellers" role="list" aria-busy="true" aria-describedby="best-sellers-status">

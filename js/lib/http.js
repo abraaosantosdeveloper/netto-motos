@@ -67,13 +67,20 @@ export const http = {
 // ---------- Mocks (só desenvolvimento) ----------
 const MOCK_ROUTES = [
   { match: /^\/models\b/, file: 'products.json' },
+  { match: /^\/auth\/me\b/, file: 'sessao.json', fast: true },
+  // painel do lojista
+  { match: /^\/admin\/dashboard\b/, file: 'painel/resumo.json' },
+  { match: /^\/admin\/orders\b/, file: 'painel/pedidos.json' },
+  { match: /^\/admin\/models\b/, file: 'painel/modelos.json' },
+  { match: /^\/admin\/customers\b/, file: 'painel/clientes.json' },
 ];
 
 async function mockRequest(path, signal) {
   const route = MOCK_ROUTES.find((r) => r.match.test(path));
   if (!route) throw new ApiError({ status: 404, title: 'Mock não encontrado' });
 
-  await new Promise((resolve) => setTimeout(resolve, config.mockDelayMs));
+  // a sessão responde rápido de verdade; o atraso é só para ver os esqueletos das listas
+  if (!route.fast) await new Promise((resolve) => setTimeout(resolve, config.mockDelayMs));
   signal?.throwIfAborted();
 
   const response = await fetch(new URL(`../../mocks/${route.file}`, import.meta.url));

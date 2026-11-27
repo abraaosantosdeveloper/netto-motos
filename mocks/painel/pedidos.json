@@ -1,0 +1,9 @@
+{
+  "_comment": "Pedidos e reservas fictícios. 'timeNote' e 'urgent' viriam calculados da data de vencimento da reserva.",
+  "items": [
+    { "id": "#NM-0042", "customerId": "carla", "customer": "Carla Mendes", "kind": "reserva", "summary": "Moto elétrica 3000W (Preta)", "delivery": "retirada", "total": "18990.00", "date": "2026-11-26", "timeNote": "reserva vence em 47 h", "urgent": false, "status": "aguard" },
+    { "id": "#NM-0041", "customerId": "rafael", "customer": "Rafael Torres", "kind": "carrinho", "summary": "2 motos", "delivery": "entrega", "total": "34480.00", "date": "2026-11-26", "timeNote": "aberto há 20 h", "urgent": false, "status": "aguard" },
+    { "id": "#NM-0040", "customerId": "ana", "customer": "Ana Paula Lima", "kind": "reserva", "summary": "Scooter elétrica 2000W", "delivery": "retirada", "total": "11490.00", "date": "2026-11-27", "timeNote": "pago hoje", "urgent": false, "status": "pago" },
+    { "id": "#NM-0038", "customerId": "diego", "customer": "Diego Lopes", "kind": "reserva", "summary": "Trail 300 (Branca)", "delivery": "retirada", "total": "27990.00", "date": "2026-11-25", "timeNote": "reserva vence hoje", "urgent": true, "status": "aguard" }
+  ]
+}

@@ -3,6 +3,10 @@
   "categoria": "moto",
   "descricao": "Acessórios"
  },
+ "admin-panel": {
+  "categoria": "painel",
+  "descricao": "Painel administrativo"
+ },
  "alert-stock": {
   "categoria": "painel",
   "descricao": "Alerta de estoque"

@@ -182,6 +182,9 @@
 }
 
 .type-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-top: auto;
   color: var(--color-accent-text);
   font-weight: 600;
