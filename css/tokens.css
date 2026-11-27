@@ -113,11 +113,8 @@
 
   /* ---------- Layout ---------- */
   --container:     1200px;
-  --gutter:        var(--space-4);
+  --gutter:        20px;
   --header-h:      64px;
   --bottom-nav-h:  64px;
 }
 
-@media (min-width: 768px) {
-  :root { --gutter: var(--space-5); }
-}
