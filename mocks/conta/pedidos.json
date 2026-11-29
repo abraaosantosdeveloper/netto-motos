@@ -1,0 +1,225 @@
+{
+  "_comment": "GET /me/orders: pedidos de quem está logado (Order do contrato 6.3).",
+  "items": [
+    {
+      "id": "0192f1c4-7a10-702a-9c4d-5b0e2a7f002a",
+      "code": "NM-0042",
+      "kind": "reservation",
+      "status": "awaiting_payment",
+      "item": {
+        "modelId": "6650a1f0c2b4e8a1d3f00001",
+        "title": "Moto elétrica [Modelo] 3000W",
+        "colorLabel": "Preta",
+        "specsSummary": [
+          "72 V",
+          "85 km/h"
+        ],
+        "unitPriceCents": 1899000,
+        "coverUrl": "img/placeholders/produto-4x3.svg"
+      },
+      "fulfillment": "pickup",
+      "subtotalCents": 1899000,
+      "shippingCents": 0,
+      "registrationFeeCents": 0,
+      "discountCents": 0,
+      "totalCents": 1899000,
+      "holdUntil": "2026-11-29T12:00:00Z",
+      "createdAt": "2026-11-27T12:00:00Z",
+      "whatsapp": {
+        "text": "Olá! Fiz a reserva #NM-0042: Moto elétrica [Modelo] 3000W, cor Preta, R$ 18.990,00, retirada na loja."
+      },
+      "timeline": [
+        {
+          "status": "awaiting_payment",
+          "at": "2026-11-27T12:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "0192f1c4-7a10-7027-9c4d-5b0e2a7f0027",
+      "code": "NM-0039",
+      "kind": "whatsapp",
+      "status": "ready",
+      "item": {
+        "modelId": "6650a1f0c2b4e8a1d3f00002",
+        "title": "Street [Modelo] 160",
+        "colorLabel": "Vermelha",
+        "specsSummary": [
+          "160 cc",
+          "15 cv",
+          "115 km/h"
+        ],
+        "unitPriceCents": 1549000,
+        "coverUrl": "img/placeholders/produto-4x3.svg"
+      },
+      "fulfillment": "pickup",
+      "subtotalCents": 1549000,
+      "shippingCents": 0,
+      "registrationFeeCents": 0,
+      "discountCents": 0,
+      "totalCents": 1549000,
+      "holdUntil": "2026-11-21T13:00:00Z",
+      "createdAt": "2026-11-20T13:00:00Z",
+      "paidAt": "2026-11-21T10:00:00Z",
+      "whatsapp": {
+        "text": "Olá! Quero finalizar a compra do pedido #NM-0039: Street [Modelo] 160, cor Vermelha, R$ 15.490,00, retirada na loja."
+      },
+      "timeline": [
+        {
+          "status": "awaiting_payment",
+          "at": "2026-11-20T13:00:00Z"
+        },
+        {
+          "status": "paid",
+          "at": "2026-11-21T10:00:00Z"
+        },
+        {
+          "status": "ready",
+          "at": "2026-11-21T10:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "0192f1c4-7a10-701f-9c4d-5b0e2a7f001f",
+      "code": "NM-0031",
+      "kind": "reservation",
+      "status": "delivered",
+      "item": {
+        "modelId": "6650a1f0c2b4e8a1d3f00005",
+        "title": "Bicicleta elétrica [Modelo] 350W",
+        "colorLabel": "Preta",
+        "specsSummary": [
+          "48 V",
+          "32 km/h"
+        ],
+        "unitPriceCents": 649000,
+        "coverUrl": "img/placeholders/produto-4x3.svg"
+      },
+      "fulfillment": "pickup",
+      "subtotalCents": 649000,
+      "shippingCents": 0,
+      "registrationFeeCents": 0,
+      "discountCents": 0,
+      "totalCents": 649000,
+      "holdUntil": "2026-10-05T12:00:00Z",
+      "createdAt": "2026-10-03T12:00:00Z",
+      "paidAt": "2026-10-03T18:00:00Z",
+      "deliveredAt": "2026-10-04T15:00:00Z",
+      "whatsapp": {
+        "text": "Olá! Fiz a reserva #NM-0031: Bicicleta elétrica [Modelo] 350W, cor Preta, R$ 6.490,00, retirada na loja."
+      },
+      "timeline": [
+        {
+          "status": "awaiting_payment",
+          "at": "2026-10-03T12:00:00Z"
+        },
+        {
+          "status": "paid",
+          "at": "2026-10-03T18:00:00Z"
+        },
+        {
+          "status": "ready",
+          "at": "2026-10-03T18:00:00Z"
+        },
+        {
+          "status": "delivered",
+          "at": "2026-10-04T15:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "0192f1c4-7a10-7013-9c4d-5b0e2a7f0013",
+      "code": "NM-0019",
+      "kind": "whatsapp",
+      "status": "delivered",
+      "item": {
+        "modelId": "6650a1f0c2b4e8a1d3f00009",
+        "title": "Scooter elétrica [Modelo] 1000W",
+        "colorLabel": "Branca",
+        "specsSummary": [
+          "48 V",
+          "45 km/h"
+        ],
+        "unitPriceCents": 899000,
+        "coverUrl": "img/placeholders/produto-4x3.svg"
+      },
+      "fulfillment": "delivery",
+      "address": {
+        "label": "Casa",
+        "line": "Rua [Exemplo], 120 · Boa Viagem",
+        "city": "Recife",
+        "state": "PE"
+      },
+      "subtotalCents": 899000,
+      "shippingCents": 0,
+      "registrationFeeCents": 0,
+      "discountCents": 0,
+      "totalCents": 899000,
+      "holdUntil": "2026-08-15T12:00:00Z",
+      "createdAt": "2026-08-14T12:00:00Z",
+      "paidAt": "2026-08-14T16:00:00Z",
+      "deliveredAt": "2026-08-15T15:00:00Z",
+      "whatsapp": {
+        "text": "Olá! Quero finalizar a compra do pedido #NM-0019: Scooter elétrica [Modelo] 1000W, cor Branca, R$ 8.990,00, entrega."
+      },
+      "timeline": [
+        {
+          "status": "awaiting_payment",
+          "at": "2026-08-14T12:00:00Z"
+        },
+        {
+          "status": "paid",
+          "at": "2026-08-14T16:00:00Z"
+        },
+        {
+          "status": "ready",
+          "at": "2026-08-14T16:00:00Z"
+        },
+        {
+          "status": "delivered",
+          "at": "2026-08-15T15:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "0192f1c4-7a10-700b-9c4d-5b0e2a7f000b",
+      "code": "NM-0011",
+      "kind": "reservation",
+      "status": "expired",
+      "item": {
+        "modelId": "6650a1f0c2b4e8a1d3f00004",
+        "title": "Trail [Modelo] 300",
+        "colorLabel": "Branca",
+        "specsSummary": [
+          "300 cc",
+          "25 cv",
+          "140 km/h"
+        ],
+        "unitPriceCents": 2799000,
+        "coverUrl": "img/placeholders/produto-4x3.svg"
+      },
+      "fulfillment": "pickup",
+      "subtotalCents": 2799000,
+      "shippingCents": 0,
+      "registrationFeeCents": 0,
+      "discountCents": 0,
+      "totalCents": 2799000,
+      "holdUntil": "2026-07-04T12:00:00Z",
+      "createdAt": "2026-07-02T12:00:00Z",
+      "cancelledAt": "2026-07-04T12:00:00Z",
+      "whatsapp": {
+        "text": "Olá! Fiz a reserva #NM-0011: Trail [Modelo] 300, cor Branca, R$ 27.990,00, retirada na loja."
+      },
+      "timeline": [
+        {
+          "status": "awaiting_payment",
+          "at": "2026-07-02T12:00:00Z"
+        },
+        {
+          "status": "expired",
+          "at": "2026-07-04T12:00:00Z"
+        }
+      ]
+    }
+  ]
+}

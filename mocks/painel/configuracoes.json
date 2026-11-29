@@ -1,0 +1,9 @@
+{
+  "reservationHoldHours": 48,
+  "whatsappHoldHours": 24,
+  "maxOpenOrdersPerCustomer": 3,
+  "whatsappNumber": "5581900000000",
+  "storeHours": "Seg a sex, 8h–18h · Sáb, 8h–12h",
+  "address": "[Endereço da loja]",
+  "_version": 1
+}

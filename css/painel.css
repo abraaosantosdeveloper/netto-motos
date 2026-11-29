@@ -7,5 +7,7 @@
 
 @import url("./components/icon.css");
 @import url("./components/button.css");
+@import url("./components/form.css");
+@import url("./components/skeleton.css");
 @import url("./components/feedback.css");
 @import url("./components/painel.css");

@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' https://api.nettomotos.com.br; form-action 'self'; base-uri 'self'; object-src 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minha conta · Netto Motos</title>
+    <meta name="description" content="Suas compras, reservas, dados, endereços e segurança na Netto Motos." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#E02B2B" />
+
+    <!-- Fontes: Google Fonts só no desenvolvimento. Antes de produção, servir os woff2 pelo próprio domínio (guia §8.2). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap"
+    />
+
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script type="module" src="./js/pages/conta.js"></script>
+  </head>
+
+  <body class="account-page">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- ================= Cabeçalho ================= -->
+    <header class="site-header">
+      <div class="container site-header__bar">
+        <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+          <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
+        </a>
+
+        <!-- busca fixa no cabeçalho (tablet e desktop) -->
+        <form class="search search--header" role="search" action="./catalogo.html" method="get">
+          <label for="q" class="sr-only">Buscar motos</label>
+          <input
+            id="q"
+            name="q"
+            type="search"
+            class="search__input"
+            placeholder="Buscar modelo, marca ou cilindrada"
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+          <button type="submit" class="search__btn" aria-label="Buscar">
+            <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+          </button>
+        </form>
+
+        <div class="header-actions">
+          <!-- celular: a busca abre numa modal -->
+          <button
+            type="button"
+            class="icon-btn search-toggle"
+            id="search-toggle"
+            aria-haspopup="dialog"
+            aria-controls="search-dialog"
+            aria-label="Buscar motos"
+          >
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+          </button>
+          <!-- só staff e owner (tablet e desktop) -->
+          <a href="./painel.html" class="admin-link" id="admin-link" hidden>
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-admin-panel" /></svg>
+            Painel administrativo
+          </a>
+          <a href="./catalogo.html" class="header-link">Catálogo</a>
+          <!-- "Entrar" para visitante; "Olá, nome" com o menu da conta (js/components/site-header.js) -->
+          <div class="account-slot" id="account-slot">
+            <a href="./entrar.html" class="header-link">
+              <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>
+              <span>Entrar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= Modal de busca (celular) ================= -->
+    <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+      <h2 id="search-dialog-title" class="sr-only">Buscar motos</h2>
+      <form class="search" role="search" action="./catalogo.html" method="get">
+        <label for="q-dialog" class="sr-only">Buscar motos</label>
+        <input
+          id="q-dialog"
+          name="q"
+          type="search"
+          class="search__input"
+          placeholder="Buscar modelo, marca ou cilindrada"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <button type="submit" class="search__btn" aria-label="Buscar">
+          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+        </button>
+      </form>
+      <button type="button" class="icon-btn search-dialog__close" aria-label="Fechar busca">
+        <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
+      </button>
+    </dialog>
+
+    <main id="conteudo" class="account" tabindex="-1" aria-labelledby="conta-titulo">
+      <!-- fora da tela inicial: "‹ Minha conta / Título" (artboard Conta) -->
+      <nav class="account__crumb" aria-label="Você está aqui" data-crumb hidden>
+        <a class="account__back" href="#" data-back>‹ <span data-back-label>Minha conta</span></a><span aria-hidden="true">/</span><span data-crumb-title></span>
+      </nav>
+
+      <!-- ===================== Início ===================== -->
+      <section class="account__view" data-view="inicio" aria-labelledby="conta-titulo">
+        <div class="account__hello">
+          <span class="account__avatar" data-initials aria-hidden="true"></span>
+          <div class="account__hello-text">
+            <h1 id="conta-titulo" class="account__title" data-hello><span class="skeleton skeleton--line account__hello-skeleton" aria-hidden="true"></span><span class="sr-only">Carregando sua conta…</span></h1>
+            <span class="account__hint" data-hello-sub></span>
+          </div>
+        </div>
+
+        <section class="card account__card" aria-labelledby="compra-andamento" data-current-order>
+          <div class="account__card-head"><h2 id="compra-andamento" class="account__card-title">Compra em andamento</h2><a class="account__link" href="#compras">Ver todas</a></div>
+          <div data-slot="current" aria-busy="true">
+            <div class="order-row" aria-hidden="true"><span class="skeleton order-row__img"></span><div class="order-row__body"><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--price"></div></div></div>
+          </div>
+        </section>
+
+        <!-- só staff e owner (artboard Conta-Admin) -->
+        <a class="card account__admin" href="./painel.html" data-admin-card hidden>
+          <span class="account__admin-icon"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-admin-panel" /></svg></span>
+          <span class="account__admin-text"><span class="account__admin-title">Painel administrativo</span><span class="account__admin-sub">Pedidos, reservas, modelos, clientes e métricas da loja</span></span>
+          <span class="account__badge" data-admin-pending hidden></span>
+          <span class="account__chevron" aria-hidden="true">›</span>
+        </a>
+
+        <nav class="card account__menu" aria-label="Opções da conta">
+          <a class="account__option" href="#compras"><span class="account__option-icon"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-bag" /></svg></span><span class="account__option-text"><span class="account__option-title">Compras</span><span class="account__hint">Acompanhe e pague o que está em andamento</span></span><span class="account__badge" data-badge="compras" hidden></span><span class="account__chevron" aria-hidden="true">›</span></a>
+          <a class="account__option" href="#historico"><span class="account__option-icon"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-history" /></svg></span><span class="account__option-text"><span class="account__option-title">Histórico</span><span class="account__hint">Compras concluídas e itens vistos</span></span><span class="account__chevron" aria-hidden="true">›</span></a>
+          <a class="account__option" href="#perfil"><span class="account__option-icon"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg></span><span class="account__option-text"><span class="account__option-title">Dados pessoais</span><span class="account__hint">Nome, e-mail, celular e cidade</span></span><span class="account__chevron" aria-hidden="true">›</span></a>
+          <a class="account__option" href="#seguranca"><span class="account__option-icon"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-shield" /></svg></span><span class="account__option-text"><span class="account__option-title">Segurança</span><span class="account__hint">Senha, verificação em duas etapas, biometria</span></span><span class="account__chevron" aria-hidden="true">›</span></a>
+          <a class="account__option" href="#enderecos"><span class="account__option-icon"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-map-pin" /></svg></span><span class="account__option-text"><span class="account__option-title">Endereços</span><span class="account__hint">Onde você recebe ou retira</span></span><span class="account__chevron" aria-hidden="true">›</span></a>
+          <a class="account__option" href="#notificacoes"><span class="account__option-icon"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-bell" /></svg></span><span class="account__option-text"><span class="account__option-title">Notificações</span><span class="account__hint">Avisos e preferências</span></span><span class="account__badge" data-badge="notificacoes" hidden></span><span class="account__chevron" aria-hidden="true">›</span></a>
+          <a class="account__option" href="#avaliacoes"><span class="account__option-icon"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-star" /></svg></span><span class="account__option-text"><span class="account__option-title">Avaliações e perguntas</span><span class="account__hint" data-reviews-hint>Suas avaliações e perguntas</span></span><span class="account__chevron" aria-hidden="true">›</span></a>
+          <a class="account__option" href="#privacidade"><span class="account__option-icon"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-lock" /></svg></span><span class="account__option-text"><span class="account__option-title">Privacidade e dados</span><span class="account__hint">LGPD, baixar dados, excluir conta</span></span><span class="account__chevron" aria-hidden="true">›</span></a>
+          <a class="account__option" href="#ajuda"><span class="account__option-icon"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-help-circle" /></svg></span><span class="account__option-text"><span class="account__option-title">Ajuda</span><span class="account__hint">Pagamento, trocas e devoluções</span></span><span class="account__chevron" aria-hidden="true">›</span></a>
+          <button type="button" class="account__option account__option--danger" data-signout><span class="account__option-icon"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-logout" /></svg></span><span class="account__option-text"><span class="account__option-title">Sair</span><span class="account__hint">Encerrar sessão neste dispositivo</span></span><span class="account__chevron" aria-hidden="true">›</span></button>
+        </nav>
+      </section>
+
+      <!-- ===================== Compras em andamento ===================== -->
+      <section class="account__view" data-view="compras" aria-labelledby="compras-titulo" hidden>
+        <h1 id="compras-titulo" class="account__title" tabindex="-1">Compras <span class="highlight">em andamento</span></h1>
+        <div class="account__stack" data-slot="compras" aria-busy="true">
+          <div class="card order-card" aria-hidden="true"><div class="skeleton skeleton--line skeleton--short"></div><div class="order-row"><span class="skeleton order-row__img"></span><div class="order-row__body"><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--price"></div></div></div><div class="skeleton skeleton--btn"></div></div>
+          <div class="card order-card" aria-hidden="true"><div class="skeleton skeleton--line skeleton--short"></div><div class="order-row"><span class="skeleton order-row__img"></span><div class="order-row__body"><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--price"></div></div></div><div class="skeleton skeleton--btn"></div></div>
+        </div>
+        <a class="btn btn--outline account__self-start" href="#historico">Ver histórico de compras</a>
+      </section>
+
+      <!-- ===================== Detalhe da compra ===================== -->
+      <section class="account__view" data-view="pedido" aria-labelledby="pedido-titulo" hidden>
+        <div class="account__stack" data-slot="pedido" aria-busy="true">
+          <div class="card account__card account__pad" aria-hidden="true"><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--btn"></div></div>
+        </div>
+      </section>
+
+      <!-- ===================== Histórico ===================== -->
+      <section class="account__view" data-view="historico" aria-labelledby="historico-titulo" hidden>
+        <h1 id="historico-titulo" class="account__title" tabindex="-1">Histórico de <span class="highlight">compras</span></h1>
+        <form class="account__filters" role="search" data-history-filter>
+          <label class="sr-only" for="hb">Buscar no histórico</label>
+          <input id="hb" name="q" type="search" placeholder="Buscar por produto ou código" autocomplete="off" />
+          <label class="sr-only" for="hp">Período</label>
+          <select id="hp" name="periodo"></select>
+        </form>
+        <div class="account__stack" data-slot="historico" aria-busy="true">
+          <div class="card order-card" aria-hidden="true"><div class="skeleton skeleton--line skeleton--short"></div><div class="order-row"><span class="skeleton order-row__img"></span><div class="order-row__body"><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--price"></div></div></div></div>
+          <div class="card order-card" aria-hidden="true"><div class="skeleton skeleton--line skeleton--short"></div><div class="order-row"><span class="skeleton order-row__img"></span><div class="order-row__body"><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--price"></div></div></div></div>
+        </div>
+        <button type="button" class="btn btn--outline account__self-start" data-history-more hidden>Ver mais compras</button>
+        <section class="card account__card" aria-labelledby="vistos-titulo">
+          <h2 id="vistos-titulo" class="account__card-title">Vistos recentemente</h2>
+          <ul class="viewed" role="list" data-slot="vistos" aria-busy="true">
+            <li class="viewed__item" aria-hidden="true"><span class="skeleton viewed__img"></span><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></li>
+            <li class="viewed__item" aria-hidden="true"><span class="skeleton viewed__img"></span><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></li>
+            <li class="viewed__item" aria-hidden="true"><span class="skeleton viewed__img"></span><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- ===================== Dados pessoais ===================== -->
+      <section class="account__view" data-view="perfil" aria-labelledby="perfil-titulo" hidden>
+        <h1 id="perfil-titulo" class="account__title" tabindex="-1">Dados <span class="highlight">pessoais</span></h1>
+        <p class="form-ok" role="status" data-profile-saved hidden>✓ Alterações salvas</p>
+        <form class="card account__form" id="perfil-form" novalidate>
+          <div class="account__profile-head">
+            <span class="account__avatar account__avatar--lg" data-initials aria-hidden="true"></span>
+          </div>
+          <div class="account__grid" data-slot="perfil" aria-busy="true">
+            <label class="field">Nome completo<input name="fullName" type="text" autocomplete="name" required /></label>
+            <label class="field">Como prefere ser chamado(a)<input name="displayName" type="text" autocomplete="nickname" maxlength="40" /></label>
+            <label class="field">CPF<input name="cpfMasked" type="text" disabled /><span class="field__hint">Para alterar, fale com a loja.</span></label>
+            <label class="field">Data de nascimento<input name="birthDate" type="date" autocomplete="bday" /></label>
+            <label class="field">E-mail<input name="email" type="email" disabled /><span class="field__hint" data-email-hint></span></label>
+            <label class="field">Celular / WhatsApp<input name="phone" type="tel" autocomplete="tel" required /><span class="field__hint">Usado para falar sobre seus pedidos.</span></label>
+            <label class="field">Cidade<input name="city" type="text" autocomplete="address-level2" /></label>
+          </div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="account__actions">
+            <button type="submit" class="btn btn--primary" disabled data-save>Salvar alterações</button>
+            <a class="btn btn--outline" href="#">Cancelar</a>
+          </div>
+        </form>
+      </section>
+
+      <!-- ===================== Segurança ===================== -->
+      <section class="account__view" data-view="seguranca" aria-labelledby="seguranca-titulo" hidden>
+        <h1 id="seguranca-titulo" class="account__title" tabindex="-1"><span class="highlight">Segurança</span> da conta</h1>
+        <div class="card security-status" data-security-status>
+          <span class="security-status__icon"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-shield" /></svg></span>
+          <span class="security-status__text"><strong data-security-title><span class="skeleton skeleton--line account__hello-skeleton" aria-hidden="true"></span></strong><span class="account__hint" data-security-sub></span></span>
+        </div>
+
+        <section class="card account__card" aria-label="Acesso">
+          <div class="account__row account__row--first">
+            <span class="account__row-text"><strong>Senha</strong><span class="account__hint" data-password-changed></span></span>
+            <button type="button" class="btn btn--outline" data-toggle-password aria-expanded="false" aria-controls="senha-form">Alterar senha</button>
+          </div>
+          <form class="account__inline-form" id="senha-form" hidden>
+            <label class="field">Senha atual
+              <span class="password"><input name="currentPassword" type="password" autocomplete="current-password" required /><button type="button" class="icon-btn password__toggle" data-password-toggle aria-pressed="false" aria-label="Mostrar senha"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-eye" /></svg></button></span>
+            </label>
+            <label class="field">Senha nova
+              <span class="password"><input name="newPassword" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}" aria-describedby="senha-nova-dica" required /><button type="button" class="icon-btn password__toggle" data-password-toggle aria-pressed="false" aria-label="Mostrar senha"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-eye" /></svg></button></span>
+              <span class="field__hint" id="senha-nova-dica">Mínimo de 8 caracteres, com letra e número.</span>
+            </label>
+            <p class="form-error" role="alert" hidden></p>
+            <div class="account__actions"><button type="submit" class="btn btn--primary">Salvar senha</button><button type="button" class="btn btn--outline" data-toggle-password>Cancelar</button></div>
+          </form>
+          <p class="form-ok account__inline-ok" role="status" data-password-saved hidden>✓ Senha alterada. As outras sessões foram encerradas.</p>
+
+          <div class="account__row">
+            <span class="account__row-text"><strong id="mfa-label">Verificação em duas etapas (MFA)</strong><span class="account__hint">Pede um código do app autenticador além da senha ao entrar em um dispositivo novo.</span></span>
+            <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="mfa-label" data-switch="mfa" disabled></button>
+          </div>
+          <!-- ativação: POST /me/mfa/totp → código do app → códigos de recuperação (mostrados uma vez só) -->
+          <form class="account__inline-form" id="mfa-form" hidden>
+            <p class="account__hint">1. No app autenticador (Google Authenticator, Microsoft Authenticator, 1Password…), adicione uma conta com esta chave:</p>
+            <code class="account__secret" data-mfa-secret></code>
+            <a class="account__link" data-mfa-uri>Abrir no app autenticador deste aparelho</a>
+            <label class="field">2. Digite o código de 6 dígitos que o app mostra<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required /></label>
+            <p class="form-error" role="alert" hidden></p>
+            <div class="account__actions"><button type="submit" class="btn btn--primary">Ativar verificação</button><button type="button" class="btn btn--outline" data-mfa-cancel>Cancelar</button></div>
+          </form>
+          <div class="account__inline-form recovery" data-recovery hidden>
+            <p role="status"><strong>Guarde estes códigos de recuperação.</strong> Cada um entra uma vez se você perder o celular. Eles <strong>não serão mostrados de novo</strong>.</p>
+            <ol class="recovery__codes" data-recovery-codes></ol>
+            <div class="account__actions"><button type="button" class="btn btn--outline" data-recovery-copy>Copiar códigos</button><button type="button" class="btn btn--primary" data-recovery-done>Já guardei</button></div>
+          </div>
+
+          <div class="account__row">
+            <span class="account__row-text"><strong id="bio-label">Entrar com biometria (passkey)</strong><span class="account__hint" data-passkey-hint>Digital ou rosto deste aparelho, sem digitar senha.</span></span>
+            <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="bio-label" data-switch="passkey" disabled></button>
+          </div>
+          <ul class="account__sublist" role="list" data-passkeys></ul>
+
+          <div class="account__row">
+            <span class="account__row-text"><strong id="alert-label">Alerta de novo acesso</strong><span class="account__hint">E-mail quando sua conta for acessada em outro dispositivo.</span></span>
+            <button type="button" class="switch" role="switch" aria-checked="false" aria-labelledby="alert-label" data-switch="alert" disabled></button>
+          </div>
+        </section>
+
+        <section class="card account__card" aria-labelledby="dispositivos-titulo">
+          <h2 id="dispositivos-titulo" class="account__card-title">Dispositivos conectados</h2>
+          <div data-slot="sessoes" aria-busy="true">
+            <div class="account__row" aria-hidden="true"><span class="account__row-text"><span class="skeleton skeleton--line skeleton--short"></span><span class="skeleton skeleton--line"></span></span></div>
+            <div class="account__row" aria-hidden="true"><span class="account__row-text"><span class="skeleton skeleton--line skeleton--short"></span><span class="skeleton skeleton--line"></span></span></div>
+          </div>
+          <div class="account__row"><button type="button" class="btn btn--danger" data-revoke-others>Sair de todos os outros dispositivos</button></div>
+        </section>
+
+        <section class="card account__card" aria-labelledby="atividade-titulo">
+          <h2 id="atividade-titulo" class="account__card-title">Atividade recente</h2>
+          <div data-slot="eventos" aria-busy="true">
+            <div class="account__row" aria-hidden="true"><span class="skeleton skeleton--line"></span></div>
+            <div class="account__row" aria-hidden="true"><span class="skeleton skeleton--line"></span></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ===================== Endereços ===================== -->
+      <section class="account__view" data-view="enderecos" aria-labelledby="enderecos-titulo" hidden>
+        <h1 id="enderecos-titulo" class="account__title" tabindex="-1"><span class="highlight">Endereços</span></h1>
+        <section class="card account__card" aria-label="Endereços cadastrados">
+          <div data-slot="enderecos" aria-busy="true">
+            <div class="account__row account__row--first" aria-hidden="true"><span class="account__row-text"><span class="skeleton skeleton--line skeleton--short"></span><span class="skeleton skeleton--line"></span></span></div>
+            <div class="account__row" aria-hidden="true"><span class="account__row-text"><span class="skeleton skeleton--line skeleton--short"></span><span class="skeleton skeleton--line"></span></span></div>
+          </div>
+        </section>
+        <button type="button" class="btn btn--primary account__self-start" data-address-new aria-expanded="false" aria-controls="endereco-form">+ Adicionar endereço</button>
+        <form class="card account__form" id="endereco-form" novalidate hidden>
+          <h2 class="account__card-title account__card-title--flush" data-address-form-title>Novo endereço</h2>
+          <div class="account__grid">
+            <label class="field">Nome do endereço<input name="label" type="text" placeholder="Ex.: Casa, Trabalho" maxlength="30" required /></label>
+            <label class="field">Quem recebe<input name="recipient" type="text" autocomplete="name" required /></label>
+            <label class="field">CEP<input name="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required /></label>
+            <label class="field">Rua<input name="street" type="text" autocomplete="address-line1" required /></label>
+            <label class="field">Número<input name="number" type="text" inputmode="numeric" maxlength="10" required /></label>
+            <label class="field">Complemento<input name="complement" type="text" autocomplete="address-line2" /></label>
+            <label class="field">Bairro<input name="district" type="text" required /></label>
+            <label class="field">Cidade<input name="city" type="text" autocomplete="address-level2" required /></label>
+            <label class="field">UF<input name="state" type="text" autocomplete="address-level1" maxlength="2" placeholder="PE" required /></label>
+          </div>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="account__actions"><button type="submit" class="btn btn--primary">Salvar endereço</button><button type="button" class="btn btn--outline" data-address-cancel>Cancelar</button></div>
+        </form>
+      </section>
+
+      <!-- ===================== Notificações ===================== -->
+      <section class="account__view" data-view="notificacoes" aria-labelledby="notificacoes-titulo" hidden>
+        <h1 id="notificacoes-titulo" class="account__title" tabindex="-1"><span class="highlight">Notificações</span></h1>
+        <section class="card account__card" aria-labelledby="recentes-titulo">
+          <h2 id="recentes-titulo" class="account__card-title">Recentes</h2>
+          <ul class="account__list" role="list" data-slot="notificacoes" aria-busy="true">
+            <li class="account__row" aria-hidden="true"><span class="account__row-text"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></span></li>
+            <li class="account__row" aria-hidden="true"><span class="account__row-text"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></span></li>
+          </ul>
+        </section>
+        <section class="card account__card account__table-wrap">
+          <table class="prefs">
+            <caption class="account__card-title">Preferências</caption>
+            <thead><tr><th scope="col">Avisar sobre</th><th scope="col">E-mail</th><th scope="col">WhatsApp</th><th scope="col">No app</th></tr></thead>
+            <tbody data-slot="preferencias" aria-busy="true">
+              <tr aria-hidden="true"><td colspan="4"><span class="skeleton skeleton--line"></span></td></tr>
+              <tr aria-hidden="true"><td colspan="4"><span class="skeleton skeleton--line"></span></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <!-- ===================== Avaliações e perguntas ===================== -->
+      <section class="account__view" data-view="avaliacoes" aria-labelledby="avaliacoes-titulo" hidden>
+        <h1 id="avaliacoes-titulo" class="account__title" tabindex="-1">Avaliações e <span class="highlight">perguntas</span></h1>
+        <section class="card account__card">
+          <h2 class="account__card-title">Para avaliar</h2>
+          <div data-slot="para-avaliar" aria-busy="true"><div class="account__row" aria-hidden="true"><span class="account__row-text"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></span></div></div>
+          <h2 class="account__card-title account__card-title--line">Minhas perguntas</h2>
+          <div data-slot="perguntas" aria-busy="true"><div class="account__row" aria-hidden="true"><span class="account__row-text"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></span></div></div>
+        </section>
+      </section>
+
+      <!-- ===================== Privacidade ===================== -->
+      <section class="account__view" data-view="privacidade" aria-labelledby="privacidade-titulo" hidden>
+        <h1 id="privacidade-titulo" class="account__title" tabindex="-1">Privacidade e <span class="highlight">dados</span></h1>
+        <section class="card account__card" aria-label="Consentimentos">
+          <div data-slot="consentimentos" aria-busy="true">
+            <div class="account__row account__row--first" aria-hidden="true"><span class="account__row-text"><span class="skeleton skeleton--line skeleton--short"></span><span class="skeleton skeleton--line"></span></span></div>
+          </div>
+        </section>
+        <section class="card account__card" aria-label="Seus dados">
+          <div class="account__row account__row--first"><span class="account__row-text"><strong>Baixar meus dados</strong><span class="account__hint">Cópia dos seus dados e pedidos (LGPD). O link chega por e-mail e vale 24 h.</span></span><button type="button" class="btn btn--outline" data-export>Solicitar arquivo</button></div>
+          <p class="form-ok account__inline-ok" role="status" data-export-ok hidden>✓ Pedido recebido. Você vai receber o link por e-mail.</p>
+          <div class="account__row"><span class="account__row-text"><strong>Política de privacidade</strong><span class="account__hint">Como a loja usa e protege seus dados.</span></span><a class="btn btn--outline" href="./ajuda-privacidade.html">Ler</a></div>
+          <div class="account__row"><span class="account__row-text"><strong class="account__danger-text">Excluir conta</strong><span class="account__hint">Apaga seus dados pessoais. Pedidos com nota fiscal ficam guardados pelo prazo legal.</span></span><button type="button" class="btn btn--danger" data-delete-account>Excluir conta</button></div>
+        </section>
+      </section>
+
+      <!-- ===================== Ajuda ===================== -->
+      <section class="account__view" data-view="ajuda" aria-labelledby="ajuda-titulo" hidden>
+        <h1 id="ajuda-titulo" class="account__title" tabindex="-1"><span class="highlight">Ajuda</span></h1>
+        <section class="card account__card faq-card">
+          <details class="faq-card__item"><summary class="faq-card__question">Como pago meu pedido?</summary><p class="faq-card__answer">Depois de finalizar, abrimos o WhatsApp da loja com o código do pedido. O pagamento é combinado lá (Pix, cartão ou boleto).</p></details>
+          <details class="faq-card__item"><summary class="faq-card__question">O produto não serviu. E agora?</summary><p class="faq-card__answer">Você tem 7 dias para trocar. Abra a compra no histórico e toque em "Solicitar troca".</p></details>
+        </section>
+        <a class="btn btn--whatsapp account__self-start" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>Falar com a loja no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+      </section>
+
+      <!-- confirmação de ações sem volta (cancelar compra, desligar MFA, excluir conta) -->
+      <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-titulo">
+        <form method="dialog" class="confirm-dialog__box" data-confirm-form>
+          <h2 id="confirm-titulo" class="confirm-dialog__title" data-confirm-title></h2>
+          <p class="confirm-dialog__text" data-confirm-text></p>
+          <label class="field" data-confirm-password hidden>Digite sua senha para confirmar
+            <span class="password"><input name="password" type="password" autocomplete="current-password" /><button type="button" class="icon-btn password__toggle" data-password-toggle aria-pressed="false" aria-label="Mostrar senha"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-eye" /></svg></button></span>
+          </label>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="account__actions">
+            <button type="submit" class="btn btn--danger" value="confirm" data-confirm-ok></button>
+            <button type="submit" class="btn btn--outline" value="cancel" formnovalidate>Voltar</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+
+    <!-- ================= Rodapé ================= -->
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <div class="site-footer__brand">
+          <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+            <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
+          </a>
+          <p>[Endereço completo]<br />CNPJ [00.000.000/0000-00]</p>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Atendimento</h2>
+          <ul class="site-footer__list" role="list">
+            <li><a class="site-footer__strong" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp [(81) 9 0000-0000]</a></li>
+            <li>Seg a sex, 8h–18h · Sáb, 8h–12h</li>
+            <li>Pix, cartão, financiamento</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Ajuda</h2>
+          <ul class="site-footer__list" role="list">
+            <li><a href="./ajuda-como-comprar.html">Como comprar</a></li>
+            <li><a href="./ajuda-reservas.html">Reservas e prazos</a></li>
+            <li><a href="./ajuda-privacidade.html">Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="container site-footer__bottom">© 2026 Netto Motos · todos os direitos reservados</p>
+    </footer>
+
+    <!-- ================= Barra inferior (celular) ================= -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <ul class="bottom-nav__list" role="list">
+        <li><a class="bottom-nav__link" href="./"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-home" /></svg>Início</a></li>
+        <li><a class="bottom-nav__link" href="./catalogo.html"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-catalog" /></svg>Motos</a></li>
+        <li><a class="bottom-nav__link" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></li>
+        <li><a class="bottom-nav__link" href="./conta.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>Conta</a></li>
+      </ul>
+    </nav>
+
+    <!-- Região única de toasts -->
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+    <!-- ================= Moldes (templates) ================= -->
+    <template id="order-card-tpl">
+      <article class="card order-card">
+        <span class="account__hint order-card__when"></span>
+        <div class="order-row">
+          <img class="order-row__img" width="64" height="64" alt="" loading="lazy" />
+          <div class="order-row__body">
+            <strong class="order-row__status"></strong>
+            <span class="account__hint order-row__sub"></span>
+            <span class="order-row__title"></span>
+            <strong class="order-row__price"></strong>
+          </div>
+        </div>
+        <div class="order-card__actions">
+          <a class="btn btn--outline order-card__view">Ver compra</a>
+          <a class="btn order-card__action" hidden></a>
+        </div>
+      </article>
+    </template>
+
+    <template id="order-detail-tpl">
+      <div class="account__stack">
+        <section class="card account__card account__pad order-detail">
+          <div class="order-detail__head"><h1 id="pedido-titulo" class="order-detail__title" tabindex="-1"></h1><span class="account__hint order-detail__date"></span></div>
+          <strong class="order-detail__status"></strong>
+          <p class="order-detail__text"></p>
+          <ol class="timeline-steps" aria-label="Andamento"></ol>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="order-card__actions">
+            <a class="btn btn--whatsapp order-detail__pay" target="_blank" rel="noopener" hidden><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>Pagar pelo WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+            <button type="button" class="btn btn--danger order-detail__cancel" hidden>Cancelar compra</button>
+          </div>
+        </section>
+        <section class="card account__card">
+          <h2 class="account__card-title order-detail__item-title"></h2>
+          <div class="account__row"><span class="order-detail__item"></span><strong class="order-detail__item-price"></strong></div>
+          <div class="account__row order-detail__hold-row"><span>Moto separada até</span><strong class="order-detail__hold"></strong></div>
+          <div class="account__row account__row--total"><span class="order-detail__total-label"></span><strong class="order-detail__total"></strong></div>
+        </section>
+      </div>
+    </template>
+
+    <template id="step-tpl">
+      <li class="timeline-steps__item"><span class="timeline-steps__dot" aria-hidden="true"></span><span class="timeline-steps__text"><strong class="timeline-steps__name"></strong><span class="account__hint timeline-steps__when"></span></span></li>
+    </template>
+
+    <template id="row-tpl">
+      <div class="account__row">
+        <span class="account__row-text"><strong class="row__title"></strong><span class="account__hint row__sub"></span></span>
+        <span class="account__row-actions"></span>
+      </div>
+    </template>
+
+    <template id="notification-tpl">
+      <li class="account__row notification">
+        <span class="notification__dot" aria-hidden="true"></span>
+        <span class="account__row-text"><span class="notification__title"></span><span class="account__hint notification__when"></span></span>
+      </li>
+    </template>
+
+    <template id="pref-tpl">
+      <tr>
+        <th scope="row" class="prefs__label"></th>
+        <td><input type="checkbox" data-channel="email" /></td>
+        <td><input type="checkbox" data-channel="whatsapp" /></td>
+        <td><input type="checkbox" data-channel="app" /></td>
+      </tr>
+    </template>
+
+    <template id="viewed-tpl">
+      <li class="viewed__item">
+        <a class="viewed__link">
+          <img class="viewed__img" width="160" height="100" alt="" loading="lazy" />
+          <span class="viewed__title"></span>
+          <strong class="viewed__price"></strong>
+        </a>
+      </li>
+    </template>
+
+    <template id="account-empty-tpl">
+      <div class="state account__empty">
+        <img class="state__img" src="./img/ilustracoes/sem-pedidos.svg" alt="" />
+        <p class="state__title"></p>
+        <p class="state__text"></p>
+        <a class="btn btn--primary" href="./catalogo.html">Ver motos</a>
+      </div>
+    </template>
+
+    <template id="account-error-tpl">
+      <div class="state account__empty">
+        <img class="state__img" src="./img/ilustracoes/erro-conexao.svg" alt="" />
+        <p class="state__title">Não foi possível carregar</p>
+        <p class="state__text">Verifique sua conexão e tente de novo.</p>
+        <button type="button" class="btn btn--primary" data-retry>
+          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-refresh" /></svg>
+          Tentar de novo
+        </button>
+      </div>
+    </template>
+
+
+    <template id="toast-tpl">
+      <div class="toast">
+        <div class="toast__body">
+          <strong class="toast__title"></strong>
+          <span class="toast__text"></span>
+        </div>
+        <button type="button" class="icon-btn toast__close" aria-label="Fechar">
+          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
+        </button>
+      </div>
+    </template>
+  </body>
+</html>

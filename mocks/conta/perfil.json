@@ -1,0 +1,15 @@
+{
+  "id": "0192f1c4-7c01-7001-9c4d-5b0e2a7f0001",
+  "fullName": "Netto Motos",
+  "displayName": "Netto",
+  "email": "contato@nettomotos.com.br",
+  "emailVerified": true,
+  "phone": "(81) 9 0000-0000",
+  "cpfMasked": "***.456.789-**",
+  "birthDate": "1990-03-12",
+  "city": "Recife",
+  "createdAt": "2025-03-01T12:00:00Z",
+  "passwordChangedAt": "2026-07-12T14:00:00Z",
+  "mfaEnabled": true,
+  "passkeys": []
+}

@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "event": "login_passkey",
+      "deviceLabel": "iPhone",
+      "city": "Recife, PE",
+      "createdAt": "2026-11-28T15:01:00Z"
+    },
+    {
+      "event": "password_changed",
+      "deviceLabel": "Windows · Chrome",
+      "city": "Recife, PE",
+      "createdAt": "2026-07-12T14:00:00Z"
+    }
+  ]
+}

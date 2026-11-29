@@ -1,9 +1,349 @@
 {
-  "_comment": "Pedidos e reservas fictícios. 'timeNote' e 'urgent' viriam calculados da data de vencimento da reserva.",
+  "_comment": "GET /admin/orders e /admin/orders/{id}: Order + customer + payments + history. _version vira o ETag \"v<version>\".",
   "items": [
-    { "id": "#NM-0042", "customerId": "carla", "customer": "Carla Mendes", "kind": "reserva", "summary": "Moto elétrica 3000W (Preta)", "delivery": "retirada", "total": "18990.00", "date": "2026-11-26", "timeNote": "reserva vence em 47 h", "urgent": false, "status": "aguard" },
-    { "id": "#NM-0041", "customerId": "rafael", "customer": "Rafael Torres", "kind": "carrinho", "summary": "2 motos", "delivery": "entrega", "total": "34480.00", "date": "2026-11-26", "timeNote": "aberto há 20 h", "urgent": false, "status": "aguard" },
-    { "id": "#NM-0040", "customerId": "ana", "customer": "Ana Paula Lima", "kind": "reserva", "summary": "Scooter elétrica 2000W", "delivery": "retirada", "total": "11490.00", "date": "2026-11-27", "timeNote": "pago hoje", "urgent": false, "status": "pago" },
-    { "id": "#NM-0038", "customerId": "diego", "customer": "Diego Lopes", "kind": "reserva", "summary": "Trail 300 (Branca)", "delivery": "retirada", "total": "27990.00", "date": "2026-11-25", "timeNote": "reserva vence hoje", "urgent": true, "status": "aguard" }
+    {
+      "id": "0192f1c4-7a10-708e-9c4d-5b0e2a7f008e",
+      "code": "NM-0042",
+      "kind": "reservation",
+      "status": "awaiting_payment",
+      "item": {
+        "modelId": "6650a1f0c2b4e8a1d3f00001",
+        "title": "Moto elétrica [Modelo] 3000W",
+        "colorLabel": "Preta",
+        "specsSummary": [
+          "72 V",
+          "85 km/h"
+        ],
+        "unitPriceCents": 1899000,
+        "coverUrl": "img/placeholders/produto-4x3.svg"
+      },
+      "fulfillment": "pickup",
+      "subtotalCents": 1899000,
+      "shippingCents": 0,
+      "registrationFeeCents": 0,
+      "discountCents": 0,
+      "totalCents": 1899000,
+      "holdUntil": "2026-11-29T12:00:00Z",
+      "createdAt": "2026-11-27T12:00:00Z",
+      "whatsapp": {
+        "text": "Olá! Fiz a reserva #NM-0042: Moto elétrica [Modelo] 3000W, cor Preta, R$ 18.990,00, retirada na loja."
+      },
+      "timeline": [
+        {
+          "status": "awaiting_payment",
+          "at": "2026-11-27T12:00:00Z"
+        }
+      ],
+      "customer": {
+        "id": "0192f1c4-7c01-7002-9c4d-5b0e2a7f0002",
+        "name": "Carla Mendes",
+        "phone": "(81) 9 8765-4321",
+        "email": "carla.m@email.com"
+      },
+      "payments": [],
+      "history": [
+        {
+          "action": "created",
+          "by": "cliente",
+          "at": "2026-11-27T12:00:00Z"
+        }
+      ],
+      "_version": 2
+    },
+    {
+      "id": "0192f1c4-7a10-708d-9c4d-5b0e2a7f008d",
+      "code": "NM-0041",
+      "kind": "whatsapp",
+      "status": "awaiting_payment",
+      "item": {
+        "modelId": "6650a1f0c2b4e8a1d3f00002",
+        "title": "Street [Modelo] 160",
+        "colorLabel": "Vermelha",
+        "specsSummary": [
+          "160 cc",
+          "15 cv",
+          "115 km/h"
+        ],
+        "unitPriceCents": 1549000,
+        "coverUrl": "img/placeholders/produto-4x3.svg"
+      },
+      "fulfillment": "delivery",
+      "address": {
+        "label": "Casa",
+        "line": "Rua [Exemplo], 45 · Casa Amarela",
+        "city": "Recife",
+        "state": "PE"
+      },
+      "subtotalCents": 1549000,
+      "shippingCents": 0,
+      "registrationFeeCents": 0,
+      "discountCents": 0,
+      "totalCents": 1549000,
+      "holdUntil": "2026-11-29T08:00:00Z",
+      "createdAt": "2026-11-28T08:00:00Z",
+      "whatsapp": {
+        "text": "Olá! Quero finalizar a compra do pedido #NM-0041: Street [Modelo] 160, cor Vermelha, R$ 15.490,00, entrega."
+      },
+      "timeline": [
+        {
+          "status": "awaiting_payment",
+          "at": "2026-11-28T08:00:00Z"
+        }
+      ],
+      "customer": {
+        "id": "0192f1c4-7c01-7004-9c4d-5b0e2a7f0004",
+        "name": "Rafael Torres",
+        "phone": "(81) 9 9123-0000",
+        "email": "rafael.t@email.com"
+      },
+      "payments": [],
+      "history": [
+        {
+          "action": "created",
+          "by": "cliente",
+          "at": "2026-11-28T08:00:00Z"
+        }
+      ],
+      "_version": 2
+    },
+    {
+      "id": "0192f1c4-7a10-708c-9c4d-5b0e2a7f008c",
+      "code": "NM-0040",
+      "kind": "reservation",
+      "status": "paid",
+      "item": {
+        "modelId": "6650a1f0c2b4e8a1d3f00003",
+        "title": "Scooter elétrica [Modelo] 2000W",
+        "colorLabel": "Branca",
+        "specsSummary": [
+          "60 V",
+          "60 km/h"
+        ],
+        "unitPriceCents": 1149000,
+        "coverUrl": "img/placeholders/produto-4x3.svg"
+      },
+      "fulfillment": "pickup",
+      "subtotalCents": 1149000,
+      "shippingCents": 0,
+      "registrationFeeCents": 0,
+      "discountCents": 0,
+      "totalCents": 1149000,
+      "holdUntil": "2026-11-28T12:00:00Z",
+      "createdAt": "2026-11-26T12:00:00Z",
+      "paidAt": "2026-11-28T10:00:00Z",
+      "whatsapp": {
+        "text": "Olá! Fiz a reserva #NM-0040: Scooter elétrica [Modelo] 2000W, cor Branca, R$ 11.490,00, retirada na loja."
+      },
+      "timeline": [
+        {
+          "status": "awaiting_payment",
+          "at": "2026-11-26T12:00:00Z"
+        },
+        {
+          "status": "paid",
+          "at": "2026-11-28T10:00:00Z"
+        }
+      ],
+      "customer": {
+        "id": "0192f1c4-7c01-7005-9c4d-5b0e2a7f0005",
+        "name": "Ana Paula Lima",
+        "phone": "(81) 9 9988-1122",
+        "email": "ana.lima@email.com"
+      },
+      "payments": [
+        {
+          "id": "0192f1c4-7a20-7001-9c4d-5b0e2a7f0001",
+          "method": "pix",
+          "amountCents": 1149000,
+          "installments": null,
+          "institution": null,
+          "note": null,
+          "createdAt": "2026-11-28T10:00:00Z",
+          "revertedAt": null
+        }
+      ],
+      "history": [
+        {
+          "action": "created",
+          "by": "cliente",
+          "at": "2026-11-26T12:00:00Z"
+        }
+      ],
+      "_version": 2
+    },
+    {
+      "id": "0192f1c4-7a10-708a-9c4d-5b0e2a7f008a",
+      "code": "NM-0038",
+      "kind": "reservation",
+      "status": "awaiting_payment",
+      "item": {
+        "modelId": "6650a1f0c2b4e8a1d3f00004",
+        "title": "Trail [Modelo] 300",
+        "colorLabel": "Branca",
+        "specsSummary": [
+          "300 cc",
+          "25 cv",
+          "140 km/h"
+        ],
+        "unitPriceCents": 2799000,
+        "coverUrl": "img/placeholders/produto-4x3.svg"
+      },
+      "fulfillment": "pickup",
+      "subtotalCents": 2799000,
+      "shippingCents": 0,
+      "registrationFeeCents": 0,
+      "discountCents": 0,
+      "totalCents": 2799000,
+      "holdUntil": "2026-11-28T20:00:00Z",
+      "createdAt": "2026-11-26T20:00:00Z",
+      "whatsapp": {
+        "text": "Olá! Fiz a reserva #NM-0038: Trail [Modelo] 300, cor Branca, R$ 27.990,00, retirada na loja."
+      },
+      "timeline": [
+        {
+          "status": "awaiting_payment",
+          "at": "2026-11-26T20:00:00Z"
+        }
+      ],
+      "customer": {
+        "id": "0192f1c4-7c01-7006-9c4d-5b0e2a7f0006",
+        "name": "Diego Lopes",
+        "phone": "(81) 9 9555-7788",
+        "email": "diego.l@email.com"
+      },
+      "payments": [],
+      "history": [
+        {
+          "action": "created",
+          "by": "cliente",
+          "at": "2026-11-26T20:00:00Z"
+        }
+      ],
+      "_version": 2
+    },
+    {
+      "id": "0192f1c4-7a10-7088-9c4d-5b0e2a7f0088",
+      "code": "NM-0036",
+      "kind": "whatsapp",
+      "status": "ready",
+      "item": {
+        "modelId": "6650a1f0c2b4e8a1d3f00001",
+        "title": "Moto elétrica [Modelo] 3000W",
+        "colorLabel": "Vermelha",
+        "specsSummary": [
+          "72 V",
+          "85 km/h"
+        ],
+        "unitPriceCents": 1899000,
+        "coverUrl": "img/placeholders/produto-4x3.svg"
+      },
+      "fulfillment": "pickup",
+      "subtotalCents": 1899000,
+      "shippingCents": 0,
+      "registrationFeeCents": 0,
+      "discountCents": 0,
+      "totalCents": 1899000,
+      "holdUntil": "2026-11-22T12:00:00Z",
+      "createdAt": "2026-11-21T12:00:00Z",
+      "paidAt": "2026-11-22T09:00:00Z",
+      "whatsapp": {
+        "text": "Olá! Quero finalizar a compra do pedido #NM-0036: Moto elétrica [Modelo] 3000W, cor Vermelha, R$ 18.990,00, retirada na loja."
+      },
+      "timeline": [
+        {
+          "status": "awaiting_payment",
+          "at": "2026-11-21T12:00:00Z"
+        },
+        {
+          "status": "paid",
+          "at": "2026-11-22T09:00:00Z"
+        },
+        {
+          "status": "ready",
+          "at": "2026-11-22T09:00:00Z"
+        }
+      ],
+      "customer": {
+        "id": "0192f1c4-7c01-7002-9c4d-5b0e2a7f0002",
+        "name": "Carla Mendes",
+        "phone": "(81) 9 8765-4321",
+        "email": "carla.m@email.com"
+      },
+      "payments": [
+        {
+          "id": "0192f1c4-7a20-7002-9c4d-5b0e2a7f0002",
+          "method": "consortium",
+          "amountCents": 1899000,
+          "installments": null,
+          "institution": "[Administradora]",
+          "note": null,
+          "createdAt": "2026-11-22T09:00:00Z",
+          "revertedAt": null
+        }
+      ],
+      "history": [
+        {
+          "action": "created",
+          "by": "cliente",
+          "at": "2026-11-21T12:00:00Z"
+        }
+      ],
+      "_version": 2
+    },
+    {
+      "id": "0192f1c4-7a10-7087-9c4d-5b0e2a7f0087",
+      "code": "NM-0035",
+      "kind": "reservation",
+      "status": "expired",
+      "item": {
+        "modelId": "6650a1f0c2b4e8a1d3f00004",
+        "title": "Trail [Modelo] 300",
+        "colorLabel": "Preta",
+        "specsSummary": [
+          "300 cc",
+          "25 cv",
+          "140 km/h"
+        ],
+        "unitPriceCents": 2799000,
+        "coverUrl": "img/placeholders/produto-4x3.svg"
+      },
+      "fulfillment": "pickup",
+      "subtotalCents": 2799000,
+      "shippingCents": 0,
+      "registrationFeeCents": 0,
+      "discountCents": 0,
+      "totalCents": 2799000,
+      "holdUntil": "2026-11-21T12:00:00Z",
+      "createdAt": "2026-11-19T12:00:00Z",
+      "cancelledAt": "2026-11-21T12:00:00Z",
+      "whatsapp": {
+        "text": "Olá! Fiz a reserva #NM-0035: Trail [Modelo] 300, cor Preta, R$ 27.990,00, retirada na loja."
+      },
+      "timeline": [
+        {
+          "status": "awaiting_payment",
+          "at": "2026-11-19T12:00:00Z"
+        },
+        {
+          "status": "expired",
+          "at": "2026-11-21T12:00:00Z"
+        }
+      ],
+      "customer": {
+        "id": "0192f1c4-7c01-7006-9c4d-5b0e2a7f0006",
+        "name": "Diego Lopes",
+        "phone": "(81) 9 9555-7788",
+        "email": "diego.l@email.com"
+      },
+      "payments": [],
+      "history": [
+        {
+          "action": "created",
+          "by": "cliente",
+          "at": "2026-11-19T12:00:00Z"
+        }
+      ],
+      "_version": 2
+    }
   ]
 }

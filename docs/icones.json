@@ -63,22 +63,6 @@
   "categoria": "navegacao",
   "descricao": "Câmera / foto"
  },
- "cart": {
-  "categoria": "loja",
-  "descricao": "Carrinho"
- },
- "cart-check": {
-  "categoria": "loja",
-  "descricao": "Item no carrinho"
- },
- "cart-plus": {
-  "categoria": "loja",
-  "descricao": "Adicionar ao carrinho"
- },
- "cart-remove": {
-  "categoria": "compra",
-  "descricao": "Remover do carrinho"
- },
  "cash": {
   "categoria": "pagamento",
   "descricao": "Dinheiro"

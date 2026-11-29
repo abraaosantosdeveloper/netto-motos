@@ -92,3 +92,32 @@
   background: var(--color-bg-section);
   color: var(--color-accent);
 }
+
+/* botão escuro do design system ("Perguntar") */
+.btn--dark {
+  background: var(--color-bg-dark);
+  color: var(--color-text-on-dark);
+}
+
+.btn--dark:hover {
+  background: var(--ink-800);
+  color: var(--color-text-on-dark);
+}
+
+/* ação destrutiva ("Cancelar compra", "Excluir conta"): contorno vermelho do canvas Conta */
+.btn--danger {
+  background: var(--color-bg-surface);
+  color: var(--color-danger-text);
+  border-color: var(--color-danger-border);
+}
+
+.btn--danger:hover {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+/* [hidden] vence o display dos botões (links de ação que aparecem só às vezes) */
+.btn[hidden],
+.icon-btn[hidden] {
+  display: none;
+}

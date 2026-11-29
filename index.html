@@ -2,6 +2,8 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' https://api.nettomotos.com.br; form-action 'self'; base-uri 'self'; object-src 'none'" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Netto Motos · Motos elétricas e a combustão</title>
     <meta
@@ -66,14 +68,13 @@
             <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-admin-panel" /></svg>
             Painel administrativo
           </a>
-          <a href="./conta.html" class="header-link">
-            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>
-            <span>Entrar</span>
-          </a>
-          <a href="./carrinho.html" class="icon-btn" id="cart-link" aria-label="Carrinho, 0 itens">
-            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-cart" /></svg>
-            <span class="cart-count" id="cart-count" hidden>0</span>
-          </a>
+          <!-- "Entrar" para visitante; "Olá, nome" com o menu da conta (js/components/site-header.js) -->
+          <div class="account-slot" id="account-slot">
+            <a href="./entrar.html" class="header-link">
+              <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>
+              <span>Entrar</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -81,10 +82,10 @@
         <ul class="container category-nav__list" role="list">
           <li><a class="category-nav__link" href="./" aria-current="page">Início</a></li>
           <li><a class="category-nav__link" href="./catalogo.html">Todas as motos</a></li>
-          <li><a class="category-nav__link" href="./catalogo.html?tipo=eletrica">Elétricas</a></li>
-          <li><a class="category-nav__link" href="./catalogo.html?tipo=combustao">A combustão</a></li>
-          <li><a class="category-nav__link" href="./catalogo.html?cat=scooters">Scooters</a></li>
-          <li><a class="category-nav__link" href="./catalogo.html?cat=bicicletas-eletricas">Bicicletas elétricas</a></li>
+          <li><a class="category-nav__link" href="./catalogo.html?type=electric">Elétricas</a></li>
+          <li><a class="category-nav__link" href="./catalogo.html?type=combustion">A combustão</a></li>
+          <li><a class="category-nav__link" href="./catalogo.html" data-category-icon="i-scooter">Scooters</a></li>
+          <li><a class="category-nav__link" href="./catalogo.html" data-category-icon="i-bike-electric">Bicicletas elétricas</a></li>
           <li><a class="category-nav__link" href="#como-comprar">Como comprar</a></li>
           <li><a class="category-nav__link" href="#sobre">Sobre</a></li>
         </ul>
@@ -123,12 +124,12 @@
               Sua próxima moto, <span class="highlight">elétrica ou a combustão</span>
             </h1>
             <p class="hero__text">
-              Compare modelos pela ficha técnica, reserve a sua em um minuto ou monte o pedido no
-              carrinho. A negociação, o financiamento e a documentação fecham com a gente no WhatsApp.
+              Compare modelos pela ficha técnica, abra a ficha da moto e escolha: reservar em um minuto ou
+              finalizar direto pelo WhatsApp. A negociação, o financiamento e a documentação fecham com a gente no WhatsApp.
             </p>
             <div class="hero__actions">
-              <a class="btn btn--primary" href="./catalogo.html?tipo=eletrica"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-electric" /></svg>Ver elétricas</a>
-              <a class="btn btn--outline" href="./catalogo.html?tipo=combustao"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-combustion" /></svg>Ver a combustão</a>
+              <a class="btn btn--primary" href="./catalogo.html?type=electric"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-electric" /></svg>Ver elétricas</a>
+              <a class="btn btn--outline" href="./catalogo.html?type=combustion"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-combustion" /></svg>Ver a combustão</a>
             </div>
           </div>
           <div class="hero__media"><img src="./img/placeholders/banner-16x9.svg" alt="" width="1600" height="900" fetchpriority="high" /></div>
@@ -173,26 +174,26 @@
           </div>
           <ul class="type-grid" role="list">
             <li>
-              <a class="type-card" href="./catalogo.html?tipo=eletrica">
+              <a class="type-card" href="./catalogo.html?type=electric">
                 <span class="type-card__media"><img src="./img/placeholders/produto-4x3.svg" alt="" width="400" height="300" loading="lazy" /></span>
                 <span class="type-card__body">
                   <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-electric" /></svg></span>
                   <span class="type-card__title">Elétricas</span>
                   <span class="type-card__text">Motos, scooters e bicicletas elétricas. Sem gasolina e sem troca de óleo, recarga na tomada.</span>
                   <span class="chips"><span class="chip">Voltagem</span><span class="chip">Velocidade máxima</span></span>
-                  <span class="type-card__link">Ver 24 modelos<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-arrow-right" /></svg></span>
+                  <span class="type-card__link" data-type-count="electric">Ver modelos<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-arrow-right" /></svg></span>
                 </span>
               </a>
             </li>
             <li>
-              <a class="type-card" href="./catalogo.html?tipo=combustao">
+              <a class="type-card" href="./catalogo.html?type=combustion">
                 <span class="type-card__media"><img src="./img/placeholders/produto-4x3.svg" alt="" width="400" height="300" loading="lazy" /></span>
                 <span class="type-card__body">
                   <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-combustion" /></svg></span>
                   <span class="type-card__title">A combustão</span>
                   <span class="type-card__text">Street, trail e scooters para o dia a dia e para a estrada, das 125 às 300 cilindradas.</span>
                   <span class="chips"><span class="chip">Cilindrada</span><span class="chip">Potência</span><span class="chip">Autonomia</span></span>
-                  <span class="type-card__link">Ver 31 modelos<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-arrow-right" /></svg></span>
+                  <span class="type-card__link" data-type-count="combustion">Ver modelos<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-arrow-right" /></svg></span>
                 </span>
               </a>
             </li>
@@ -212,45 +213,45 @@
           </div>
           <ul class="category-grid" role="list">
             <li>
-              <a class="category-card" href="./catalogo.html?cat=motos-eletricas">
+              <a class="category-card" href="./catalogo.html" data-category-icon="i-motorcycle-electric">
                 <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-motorcycle-electric" /></svg></span>
                 <span class="category-card__name">Motos elétricas</span>
-                <span class="category-card__count">9 modelos</span>
+                <span class="category-card__count" data-category-count></span>
               </a>
             </li>
             <li>
-              <a class="category-card" href="./catalogo.html?cat=scooters-eletricas">
+              <a class="category-card" href="./catalogo.html" data-category-icon="i-scooter-electric">
                 <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-scooter-electric" /></svg></span>
                 <span class="category-card__name">Scooters elétricas</span>
-                <span class="category-card__count">8 modelos</span>
+                <span class="category-card__count" data-category-count></span>
               </a>
             </li>
             <li>
-              <a class="category-card" href="./catalogo.html?cat=bicicletas-eletricas">
+              <a class="category-card" href="./catalogo.html" data-category-icon="i-bike-electric">
                 <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-bike-electric" /></svg></span>
                 <span class="category-card__name">Bicicletas elétricas</span>
-                <span class="category-card__count">7 modelos</span>
+                <span class="category-card__count" data-category-count></span>
               </a>
             </li>
             <li>
-              <a class="category-card" href="./catalogo.html?cat=street">
+              <a class="category-card" href="./catalogo.html" data-category-icon="i-street">
                 <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-street" /></svg></span>
                 <span class="category-card__name">Street</span>
-                <span class="category-card__count">14 modelos</span>
+                <span class="category-card__count" data-category-count></span>
               </a>
             </li>
             <li>
-              <a class="category-card" href="./catalogo.html?cat=trail">
+              <a class="category-card" href="./catalogo.html" data-category-icon="i-trail">
                 <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-trail" /></svg></span>
                 <span class="category-card__name">Trail</span>
-                <span class="category-card__count">9 modelos</span>
+                <span class="category-card__count" data-category-count></span>
               </a>
             </li>
             <li>
-              <a class="category-card" href="./catalogo.html?cat=scooters">
+              <a class="category-card" href="./catalogo.html" data-category-icon="i-scooter">
                 <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-scooter" /></svg></span>
                 <span class="category-card__name">Scooters</span>
-                <span class="category-card__count">8 modelos</span>
+                <span class="category-card__count" data-category-count></span>
               </a>
             </li>
           </ul>
@@ -371,8 +372,8 @@
             </li>
             <li class="step">
               <span class="step__number" aria-hidden="true">2</span>
-              <h3 class="step__title">Reserve ou use o carrinho</h3>
-              <p class="step__text">Reserve na hora e a moto fica separada por 48 h, ou monte o pedido no carrinho com mais de um modelo.</p>
+              <h3 class="step__title">Reserve ou finalize no WhatsApp</h3>
+              <p class="step__text">Na página da moto, reserve e ela fica separada por 48 h, ou finalize pelo WhatsApp e combine o pagamento com a loja.</p>
             </li>
             <li class="step">
               <span class="step__number" aria-hidden="true">3</span>
@@ -388,7 +389,7 @@
         <div class="container about__inner">
           <div class="about__media">
             <span class="about__photo"><img src="./img/placeholders/banner-16x9.svg" alt="" width="1600" height="900" loading="lazy" /></span>
-            <span class="about__badge"><strong>[X]+</strong>motos entregues</span>
+            <span class="about__badge"><strong data-delivered>[X]+</strong>motos entregues</span>
           </div>
           <div class="about__content">
             <span class="eyebrow">Sobre a loja</span>
@@ -417,7 +418,7 @@
         <div>
           <h2 class="site-footer__title">Atendimento</h2>
           <ul class="site-footer__list" role="list">
-            <li><a class="site-footer__strong" href="https://wa.me/5581900000000" target="_blank" rel="noopener noreferrer">WhatsApp [(81) 9 0000-0000]</a></li>
+            <li><a class="site-footer__strong" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp [(81) 9 0000-0000]</a></li>
             <li>Seg a sex, 8h–18h · Sáb, 8h–12h</li>
             <li>Pix, cartão, financiamento</li>
           </ul>
@@ -425,9 +426,9 @@
         <div>
           <h2 class="site-footer__title">Ajuda</h2>
           <ul class="site-footer__list" role="list">
-            <li><a href="#como-comprar">Como comprar</a></li>
-            <li><a href="./reservas.html">Reservas e prazos</a></li>
-            <li><a href="./privacidade.html">Privacidade</a></li>
+            <li><a href="./ajuda-como-comprar.html">Como comprar</a></li>
+            <li><a href="./ajuda-reservas.html">Reservas e prazos</a></li>
+            <li><a href="./ajuda-privacidade.html">Privacidade</a></li>
           </ul>
         </div>
       </div>
@@ -439,7 +440,7 @@
       <ul class="bottom-nav__list" role="list">
         <li><a class="bottom-nav__link" href="./" aria-current="page"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-home" /></svg>Início</a></li>
         <li><a class="bottom-nav__link" href="./catalogo.html"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-catalog" /></svg>Motos</a></li>
-        <li><a class="bottom-nav__link" href="./carrinho.html"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-cart" /></svg>Carrinho</a></li>
+        <li><a class="bottom-nav__link" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></li>
         <li><a class="bottom-nav__link" href="./conta.html"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>Conta</a></li>
       </ul>
     </nav>
@@ -465,14 +466,10 @@
           <p class="product-card__rating"></p>
           <p class="product-card__prices">
             <span class="product-card__price"></span>
-            <s class="product-card__old-price"></s>
           </p>
           <p class="product-card__stock"></p>
           <div class="product-card__actions">
-            <a class="btn btn--primary btn--sm product-card__reserve">Reservar</a>
-            <button type="button" class="icon-btn icon-btn--outline product-card__add">
-              <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-cart-plus" /></svg>
-            </button>
+            <a class="btn btn--primary btn--sm btn--block product-card__details">Ver detalhes</a>
           </div>
         </div>
       </li>

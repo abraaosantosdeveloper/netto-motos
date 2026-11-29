@@ -1059,3 +1059,104 @@
   padding: var(--space-3);
   resize: vertical;
 }
+
+/* =========================================================
+   Telas sem artboard próprio (moderação, configurações, acesso restrito)
+   e utilitários que substituem os estilos inline (CSP sem 'unsafe-inline')
+   ========================================================= */
+.p-card--gap12 { gap: var(--space-3); }
+.p-self-start { align-self: flex-start; }
+.colors-list { display: flex; flex-direction: column; gap: 14px; }
+.customer-order__title { font-size: 15px; }
+
+.model-cell__link {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.model-cell__link:hover {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+}
+
+.color-row {
+  align-items: end;
+}
+
+.color-row input[type="color"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 2px;
+}
+
+.color-row__remove {
+  align-self: end;
+}
+
+/* atalhos para as telas extras no celular (as abas só têm quatro itens) */
+.painel-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (min-width: 1024px) {
+  .painel-shortcuts { display: none; }
+}
+
+.painel-denied {
+  align-items: center;
+  max-width: 520px;
+  margin: var(--space-6) auto;
+  text-align: center;
+}
+
+
+.mod-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.mod-card {
+  gap: var(--space-2);
+}
+
+.mod-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.mod-card__stars {
+  color: var(--color-rating);
+}
+
+.mod-card__text {
+  line-height: 1.55;
+}
+
+.mod-card__form,
+.notes__form,
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.settings-form .p-title + .form-grid {
+  margin-bottom: var(--space-2);
+}
+
+.revert-form .pay-confirm__amount input {
+  width: 100%;
+}
+
+/* o main recebe foco ao trocar de tela (leitor de tela anuncia); sem anel em volta de tudo */
+.painel-main:focus {
+  outline: none;
+  box-shadow: none;
+}

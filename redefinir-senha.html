@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' https://api.nettomotos.com.br; form-action 'self'; base-uri 'self'; object-src 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redefinir senha · Netto Motos</title>
+    <meta name="description" content="Crie uma nova senha para a sua conta da Netto Motos." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#E02B2B" />
+
+    <!-- Fontes: Google Fonts só no desenvolvimento. Antes de produção, servir os woff2 pelo próprio domínio (guia §8.2). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap"
+    />
+
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script type="module" src="./js/pages/redefinir-senha.js"></script>
+  </head>
+
+  <body class="auth-page">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- ================= Cabeçalho ================= -->
+    <header class="site-header">
+      <div class="container site-header__bar">
+        <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+          <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
+        </a>
+
+        <!-- busca fixa no cabeçalho (tablet e desktop) -->
+        <form class="search search--header" role="search" action="./catalogo.html" method="get">
+          <label for="q" class="sr-only">Buscar motos</label>
+          <input
+            id="q"
+            name="q"
+            type="search"
+            class="search__input"
+            placeholder="Buscar modelo, marca ou cilindrada"
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+          <button type="submit" class="search__btn" aria-label="Buscar">
+            <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+          </button>
+        </form>
+
+        <div class="header-actions">
+          <!-- celular: a busca abre numa modal -->
+          <button
+            type="button"
+            class="icon-btn search-toggle"
+            id="search-toggle"
+            aria-haspopup="dialog"
+            aria-controls="search-dialog"
+            aria-label="Buscar motos"
+          >
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+          </button>
+          <!-- só staff e owner (tablet e desktop) -->
+          <a href="./painel.html" class="admin-link" id="admin-link" hidden>
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-admin-panel" /></svg>
+            Painel administrativo
+          </a>
+          <a href="./catalogo.html" class="header-link">Catálogo</a>
+          <!-- "Entrar" para visitante; "Olá, nome" com o menu da conta (js/components/site-header.js) -->
+          <div class="account-slot" id="account-slot">
+            <a href="./entrar.html" class="header-link">
+              <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>
+              <span>Entrar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= Modal de busca (celular) ================= -->
+    <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+      <h2 id="search-dialog-title" class="sr-only">Buscar motos</h2>
+      <form class="search" role="search" action="./catalogo.html" method="get">
+        <label for="q-dialog" class="sr-only">Buscar motos</label>
+        <input
+          id="q-dialog"
+          name="q"
+          type="search"
+          class="search__input"
+          placeholder="Buscar modelo, marca ou cilindrada"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <button type="submit" class="search__btn" aria-label="Buscar">
+          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+        </button>
+      </form>
+      <button type="button" class="icon-btn search-dialog__close" aria-label="Fechar busca">
+        <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
+      </button>
+    </dialog>
+
+    <main id="conteudo" class="container auth" aria-labelledby="redefinir-titulo">
+      <!-- mesmo padrão visual de entrar.html -->
+      <section class="card auth__card checkout-auth">
+        <div class="auth__head">
+          <h1 id="redefinir-titulo" class="checkout__title" tabindex="-1">Crie uma <span class="highlight">senha nova</span></h1>
+          <p class="checkout__lead auth__lead">Depois de salvar, todas as sessões abertas da conta são encerradas e você entra de novo com a senha nova.</p>
+        </div>
+
+        <form class="checkout-form auth__form" id="redefinir-form">
+          <label class="field">Senha nova
+            <span class="password">
+              <input name="password" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}" aria-describedby="redefinir-dica" required />
+              <button type="button" class="icon-btn password__toggle" data-password-toggle aria-pressed="false" aria-label="Mostrar senha"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-eye" /></svg></button>
+            </span>
+            <span class="field__hint" id="redefinir-dica">Mínimo de 8 caracteres, com letra e número.</span>
+          </label>
+          <label class="field">Repita a senha nova
+            <span class="password">
+              <input name="confirm" type="password" autocomplete="new-password" required />
+              <button type="button" class="icon-btn password__toggle" data-password-toggle aria-pressed="false" aria-label="Mostrar senha"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-eye" /></svg></button>
+            </span>
+          </label>
+          <p class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn--primary">Salvar senha nova</button>
+        </form>
+
+        <div class="auth__done" data-reset-done role="status" hidden>
+          <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-check" /></svg></span>
+          <p class="auth__done-text">Senha alterada. Entre com a senha nova para continuar.</p>
+          <a class="btn btn--primary" href="./entrar.html">Entrar</a>
+        </div>
+
+        <div class="auth__done" data-reset-invalid role="alert" hidden>
+          <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-alert-triangle" /></svg></span>
+          <p class="auth__done-text" data-invalid-text>Este link não vale mais. Peça um novo em "Esqueci minha senha".</p>
+          <a class="btn btn--primary" href="./entrar.html?etapa=esqueci">Pedir um link novo</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= Rodapé ================= -->
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <div class="site-footer__brand">
+          <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+            <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
+          </a>
+          <p>[Endereço completo]<br />CNPJ [00.000.000/0000-00]</p>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Atendimento</h2>
+          <ul class="site-footer__list" role="list">
+            <li><a class="site-footer__strong" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp [(81) 9 0000-0000]</a></li>
+            <li>Seg a sex, 8h–18h · Sáb, 8h–12h</li>
+            <li>Pix, cartão, financiamento</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Ajuda</h2>
+          <ul class="site-footer__list" role="list">
+            <li><a href="./ajuda-como-comprar.html">Como comprar</a></li>
+            <li><a href="./ajuda-reservas.html">Reservas e prazos</a></li>
+            <li><a href="./ajuda-privacidade.html">Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="container site-footer__bottom">© 2026 Netto Motos · todos os direitos reservados</p>
+    </footer>
+
+    <!-- ================= Barra inferior (celular) ================= -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <ul class="bottom-nav__list" role="list">
+        <li><a class="bottom-nav__link" href="./"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-home" /></svg>Início</a></li>
+        <li><a class="bottom-nav__link" href="./catalogo.html"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-catalog" /></svg>Motos</a></li>
+        <li><a class="bottom-nav__link" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></li>
+        <li><a class="bottom-nav__link" href="./conta.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>Conta</a></li>
+      </ul>
+    </nav>
+
+    <!-- Região única de toasts -->
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+    <!-- ================= Moldes (templates) ================= -->
+
+    <template id="toast-tpl">
+      <div class="toast">
+        <div class="toast__body">
+          <strong class="toast__title"></strong>
+          <span class="toast__text"></span>
+        </div>
+        <button type="button" class="icon-btn toast__close" aria-label="Fechar">
+          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
+        </button>
+      </div>
+    </template>
+  </body>
+</html>

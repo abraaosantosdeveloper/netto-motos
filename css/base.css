@@ -218,6 +218,17 @@ a:hover {
   white-space: nowrap;
 }
 
+/* card branco com borda (fluxo de compra, ajuda) */
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+}
+
+.card--shadow {
+  box-shadow: var(--shadow-card);
+}
+
 /* área cinza no lugar das fotos que ainda não existem */
 .photo-placeholder {
   display: flex;
@@ -227,4 +238,43 @@ a:hover {
   color: var(--color-text-secondary);
   font-size: var(--text-xs);
   text-align: center;
+}
+
+/* ---------- Transições ----------
+   Troca de página: o conteúdo (main) entra esmaecendo a cada carregamento,
+   com o cabeçalho e o rodapé parados. Só opacidade: transform no main
+   atrapalharia o menu fixo (sticky) da ajuda.
+   (Não usamos View Transitions entre páginas: o script de recarga do Live
+   Server mantém um WebSocket aberto e o Chrome aborta a transição com erro.)
+   Carregamento: o conteúdo que chega no lugar do esqueleto sobe 4 px e aparece. */
+#conteudo {
+  animation: page-in 0.28s ease-out; /* sem fill: ao terminar, o main volta ao normal */
+}
+
+@keyframes page-in {
+  from { opacity: 0; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.fade-in {
+  animation: fade-up 0.3s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #conteudo {
+    animation-duration: 0.01s;
+  }
+
+  .fade-in {
+    animation-name: fade-only;
+    animation-duration: 0.2s;
+  }
+
+  @keyframes fade-only {
+    from { opacity: 0; }
+  }
 }

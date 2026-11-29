@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' https://api.nettomotos.com.br; form-action 'self'; base-uri 'self'; object-src 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catálogo de motos · Netto Motos</title>
+    <meta name="description" content="Motos elétricas e a combustão: filtre por tipo, categoria, marca, preço e ficha técnica." />
+    <meta name="theme-color" content="#E02B2B" />
+
+    <!-- Fontes: Google Fonts só no desenvolvimento. Antes de produção, servir os woff2 pelo próprio domínio (guia §8.2). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap"
+    />
+
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script type="module" src="./js/pages/catalogo.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- ================= Cabeçalho ================= -->
+    <header class="site-header">
+      <div class="container site-header__bar">
+        <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+          <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
+        </a>
+
+        <!-- busca fixa no cabeçalho (tablet e desktop) -->
+        <form class="search search--header" role="search" action="./catalogo.html" method="get">
+          <label for="q" class="sr-only">Buscar motos</label>
+          <input
+            id="q"
+            name="q"
+            type="search"
+            class="search__input"
+            placeholder="Buscar modelo, marca ou cilindrada"
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+          <button type="submit" class="search__btn" aria-label="Buscar">
+            <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+          </button>
+        </form>
+
+        <div class="header-actions">
+          <!-- celular: a busca abre numa modal -->
+          <button
+            type="button"
+            class="icon-btn search-toggle"
+            id="search-toggle"
+            aria-haspopup="dialog"
+            aria-controls="search-dialog"
+            aria-label="Buscar motos"
+          >
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+          </button>
+          <!-- só staff e owner (tablet e desktop) -->
+          <a href="./painel.html" class="admin-link" id="admin-link" hidden>
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-admin-panel" /></svg>
+            Painel administrativo
+          </a>
+          <a href="./catalogo.html" class="header-link">Catálogo</a>
+          <!-- "Entrar" para visitante; "Olá, nome" com o menu da conta (js/components/site-header.js) -->
+          <div class="account-slot" id="account-slot">
+            <a href="./entrar.html" class="header-link">
+              <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>
+              <span>Entrar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= Modal de busca (celular) ================= -->
+    <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+      <h2 id="search-dialog-title" class="sr-only">Buscar motos</h2>
+      <form class="search" role="search" action="./catalogo.html" method="get">
+        <label for="q-dialog" class="sr-only">Buscar motos</label>
+        <input
+          id="q-dialog"
+          name="q"
+          type="search"
+          class="search__input"
+          placeholder="Buscar modelo, marca ou cilindrada"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <button type="submit" class="search__btn" aria-label="Buscar">
+          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+        </button>
+      </form>
+      <button type="button" class="icon-btn search-dialog__close" aria-label="Fechar busca">
+        <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
+      </button>
+    </dialog>
+
+    <main id="conteudo" class="container catalog" aria-labelledby="catalogo-titulo">
+      <nav class="breadcrumb" aria-label="Você está aqui"><a href="./">Início</a> › <span aria-current="page" data-crumb>Todas as motos</span></nav>
+
+      <div class="catalog__head">
+        <div class="catalog__heading">
+          <h1 id="catalogo-titulo" class="catalog__title" data-title>Todas as motos</h1>
+          <p class="catalog__count" data-count><span class="skeleton skeleton--line catalog__count-skeleton" aria-hidden="true"></span><span class="sr-only">Carregando…</span></p>
+        </div>
+        <label class="catalog__sort" id="ordenar">Ordenar por
+          <select name="sort" form="filtros" data-sort>
+            <option value="most_viewed">Mais procurados</option>
+            <option value="price_asc">Menor preço</option>
+            <option value="price_desc">Maior preço</option>
+            <option value="newest">Mais recentes</option>
+            <option value="relevance">Mais relevantes</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="catalog__types" role="group" aria-label="Tipo de motocicleta">
+        <button type="button" class="seg-btn" data-type="" aria-pressed="true">Todas</button>
+        <button type="button" class="seg-btn" data-type="electric" aria-pressed="false"><svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-electric" /></svg>Elétricas</button>
+        <button type="button" class="seg-btn" data-type="combustion" aria-pressed="false"><svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-combustion" /></svg>A combustão</button>
+      </div>
+
+      <!-- celular: filtros e ordenação abrem por botões -->
+      <div class="catalog__mobile-actions">
+        <button type="button" class="btn btn--outline" data-open-filters aria-controls="filtros-painel" aria-expanded="false">Filtrar<span data-filter-count></span></button>
+        <button type="button" class="btn btn--outline" data-open-sort aria-controls="ordenar" aria-expanded="false">Ordenar</button>
+      </div>
+
+      <div class="catalog__active" data-active-filters hidden>
+        <ul class="chips catalog__chips" role="list" data-chips></ul>
+        <button type="button" class="catalog__clear" data-clear>Limpar filtros</button>
+      </div>
+
+      <div class="catalog__body">
+        <aside class="catalog__filters" id="filtros-painel" aria-label="Filtros">
+          <div class="catalog__filters-head">
+            <h2 class="catalog__filters-title">Filtros</h2>
+            <button type="button" class="icon-btn" data-close-filters aria-label="Fechar filtros">
+              <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
+            </button>
+          </div>
+          <form id="filtros" class="filters" novalidate>
+            <!-- as opções (com contagem) vêm do facets de GET /models -->
+            <div class="filters__loading" data-filters-skeleton aria-hidden="true">
+              <div class="skeleton skeleton--line skeleton--short"></div>
+              <div class="skeleton skeleton--line"></div>
+              <div class="skeleton skeleton--line"></div>
+              <div class="skeleton skeleton--line skeleton--short"></div>
+              <div class="skeleton skeleton--line"></div>
+              <div class="skeleton skeleton--line"></div>
+            </div>
+            <fieldset class="filters__group" data-group="category" hidden><legend>Categoria</legend><div data-options></div></fieldset>
+            <fieldset class="filters__group" data-group="voltage" hidden><legend>Voltagem <span class="filters__hint">· elétricas</span></legend><div data-options></div></fieldset>
+            <fieldset class="filters__group" data-group="cc" hidden><legend>Cilindrada <span class="filters__hint">· a combustão</span></legend><div data-options></div></fieldset>
+            <fieldset class="filters__group" data-group="speed">
+              <legend>Velocidade máxima</legend>
+              <label class="filters__check"><input type="radio" name="speedMin" value="" checked /> Qualquer</label>
+              <label class="filters__check"><input type="radio" name="speedMin" value="51" /> Acima de 50 km/h</label>
+              <label class="filters__check"><input type="radio" name="speedMin" value="101" /> Acima de 100 km/h</label>
+            </fieldset>
+            <fieldset class="filters__group" data-group="price">
+              <legend>Preço</legend>
+              <div class="filters__price">
+                <label class="sr-only" for="pmin">Preço mínimo em reais</label>
+                <input id="pmin" name="priceMin" type="text" inputmode="numeric" placeholder="Mín." />
+                <span aria-hidden="true">–</span>
+                <label class="sr-only" for="pmax">Preço máximo em reais</label>
+                <input id="pmax" name="priceMax" type="text" inputmode="numeric" placeholder="Máx." />
+              </div>
+            </fieldset>
+            <fieldset class="filters__group" data-group="brand" hidden><legend>Marca</legend><div data-options></div></fieldset>
+            <fieldset class="filters__group" data-group="availability">
+              <legend>Disponibilidade</legend>
+              <label class="filters__check"><input type="checkbox" name="availability" value="in_stock" /> Pronta entrega</label>
+              <label class="filters__check"><input type="checkbox" name="availability" value="on_order" /> Sob encomenda</label>
+            </fieldset>
+            <button type="submit" class="btn btn--primary btn--block filters__apply">Ver motos</button>
+          </form>
+        </aside>
+
+        <div class="catalog__results">
+          <!-- esqueleto pré-renderizado: some quando GET /models responde -->
+          <ul class="product-grid catalog__grid" id="catalogo-grid" role="list" aria-busy="true" aria-describedby="catalogo-status">
+            <li class="product-card product-card--skeleton" aria-hidden="true"><div class="skeleton skeleton--media"></div><div class="product-card__body"><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--chips"></div><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--price"></div><div class="skeleton skeleton--btn"></div></div></li>
+            <li class="product-card product-card--skeleton" aria-hidden="true"><div class="skeleton skeleton--media"></div><div class="product-card__body"><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--chips"></div><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--price"></div><div class="skeleton skeleton--btn"></div></div></li>
+            <li class="product-card product-card--skeleton" aria-hidden="true"><div class="skeleton skeleton--media"></div><div class="product-card__body"><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--chips"></div><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--price"></div><div class="skeleton skeleton--btn"></div></div></li>
+            <li class="product-card product-card--skeleton" aria-hidden="true"><div class="skeleton skeleton--media"></div><div class="product-card__body"><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--chips"></div><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--price"></div><div class="skeleton skeleton--btn"></div></div></li>
+            <li class="product-card product-card--skeleton" aria-hidden="true"><div class="skeleton skeleton--media"></div><div class="product-card__body"><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--chips"></div><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--price"></div><div class="skeleton skeleton--btn"></div></div></li>
+            <li class="product-card product-card--skeleton" aria-hidden="true"><div class="skeleton skeleton--media"></div><div class="product-card__body"><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--chips"></div><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--price"></div><div class="skeleton skeleton--btn"></div></div></li>
+          </ul>
+          <p class="sr-only" id="catalogo-status" aria-live="polite">Carregando motos…</p>
+
+          <!-- paginação por cursor (items + nextCursor) -->
+          <nav class="catalog__pager" aria-label="Páginas" data-pager hidden>
+            <a class="btn btn--outline catalog__pager-btn" data-prev>‹ Anterior</a>
+            <span class="catalog__page" data-page></span>
+            <a class="btn btn--outline catalog__pager-btn" data-next>Próxima ›</a>
+          </nav>
+
+          <div class="card catalog__order-card">
+            <span>Não achou o modelo que procura? <strong>A loja encomenda para você.</strong></span>
+            <a class="btn btn--outline" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener">Falar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= Rodapé ================= -->
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <div class="site-footer__brand">
+          <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+            <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
+          </a>
+          <p>[Endereço completo]<br />CNPJ [00.000.000/0000-00]</p>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Atendimento</h2>
+          <ul class="site-footer__list" role="list">
+            <li><a class="site-footer__strong" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp [(81) 9 0000-0000]</a></li>
+            <li>Seg a sex, 8h–18h · Sáb, 8h–12h</li>
+            <li>Pix, cartão, financiamento</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Ajuda</h2>
+          <ul class="site-footer__list" role="list">
+            <li><a href="./ajuda-como-comprar.html">Como comprar</a></li>
+            <li><a href="./ajuda-reservas.html">Reservas e prazos</a></li>
+            <li><a href="./ajuda-privacidade.html">Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="container site-footer__bottom">© 2026 Netto Motos · todos os direitos reservados</p>
+    </footer>
+
+    <!-- ================= Barra inferior (celular) ================= -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <ul class="bottom-nav__list" role="list">
+        <li><a class="bottom-nav__link" href="./"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-home" /></svg>Início</a></li>
+        <li><a class="bottom-nav__link" href="./catalogo.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-catalog" /></svg>Motos</a></li>
+        <li><a class="bottom-nav__link" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></li>
+        <li><a class="bottom-nav__link" href="./conta.html"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>Conta</a></li>
+      </ul>
+    </nav>
+
+    <!-- Região única de toasts -->
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+    <!-- ================= Moldes (templates) ================= -->
+    <template id="product-card-tpl">
+      <li class="product-card">
+        <div class="product-card__media">
+          <img class="product-card__img" width="400" height="300" loading="lazy" decoding="async" alt="" />
+          <span class="product-card__type">
+            <svg class="icon icon--sm" aria-hidden="true"><use /></svg>
+            <span class="product-card__type-text"></span>
+          </span>
+        </div>
+        <div class="product-card__body">
+          <h3 class="product-card__name">
+            <a class="product-card__link"><span class="product-card__name-text"></span></a>
+          </h3>
+          <ul class="chips product-card__specs" role="list"></ul>
+          <p class="product-card__rating"></p>
+          <p class="product-card__prices">
+            <span class="product-card__price"></span>
+          </p>
+          <p class="product-card__stock"></p>
+          <div class="product-card__actions">
+            <a class="btn btn--primary btn--sm btn--block product-card__details">Ver detalhes</a>
+          </div>
+        </div>
+      </li>
+    </template>
+
+    <template id="empty-state-tpl">
+      <li class="state">
+        <img class="state__img" src="./img/ilustracoes/sem-resultados.svg" alt="" />
+        <p class="state__title">Nenhuma moto com esses filtros</p>
+        <p class="state__text">Tire algum filtro ou fale com a loja no WhatsApp: ela encomenda para você.</p>
+        <button type="button" class="btn btn--outline" data-clear>Limpar filtros</button>
+      </li>
+    </template>
+
+    <template id="error-state-tpl">
+      <li class="state">
+        <img class="state__img" src="./img/ilustracoes/erro-conexao.svg" alt="" />
+        <p class="state__title">Não foi possível carregar as motos</p>
+        <p class="state__text">Verifique sua conexão e tente de novo.</p>
+        <button type="button" class="btn btn--primary" data-retry>
+          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-refresh" /></svg>
+          Tentar de novo
+        </button>
+      </li>
+    </template>
+
+    <template id="filter-option-tpl">
+      <label class="filters__check"><input type="checkbox" /> <span class="filters__label"></span></label>
+    </template>
+
+    <template id="chip-tpl">
+      <li class="chip catalog__chip"><span class="catalog__chip-text"></span><button type="button" class="catalog__chip-remove">×</button></li>
+    </template>
+
+
+    <template id="toast-tpl">
+      <div class="toast">
+        <div class="toast__body">
+          <strong class="toast__title"></strong>
+          <span class="toast__text"></span>
+        </div>
+        <button type="button" class="icon-btn toast__close" aria-label="Fechar">
+          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
+        </button>
+      </div>
+    </template>
+  </body>
+</html>

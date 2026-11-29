@@ -1,0 +1,207 @@
+// Netto Motos — MongoDB (catálogo de motos)
+// Versão 3 · 28/11/2026 · loja de motos elétricas e a combustão, sem carrinho.
+// Peças, acessórios, oficina e compatibilidade com a moto do cliente ficaram de fora (em espera).
+// DBML não tem documento aninhado: subdocumentos e arrays embutidos aparecem como
+// tabelas "colecao_campo" com a nota [embutido]. Eles NÃO são coleções separadas.
+// Estoque, unidades (chassi), preço pago, pedidos, reservas e avaliações ficam no PostgreSQL.
+// O Mongo guarda só dados públicos do catálogo: nenhum dado pessoal de cliente entra aqui.
+// Mudanças da v2 → v3: ver BANCO_ALTERACOES_V3.md.
+
+Project netto_motos_mongo {
+  database_type: 'MongoDB'
+  Note: '''
+  Um documento por modelo de moto. Os campos comuns ficam no documento; as características
+  mudam conforme o tipo e ficam em specs, um subdocumento polimórfico escolhido por type.
+  Validação no banco: $jsonSchema com oneOf (validationLevel strict, validationAction error).
+  No Java: sealed interface Specs permits ElectricSpecs, CombustionSpecs,
+  com @JsonTypeInfo(use = NAME, property = "type").
+  Usuário de banco da API: readWrite só no banco netto_catalog; sem acesso público (rede privada do Railway).
+  '''
+}
+
+// ---------- Coleção: motorcycle_models ----------
+
+Table motorcycle_models {
+  _id ObjectId [pk]
+  schema_version int [not null, note: 'v3 = 3; permite migração gradual de documentos']
+  type string [not null, note: 'electric | combustion — decide o formato de specs']
+  slug string [unique]
+  title string [not null]
+  description string [not null, note: 'texto puro; o front renderiza com textContent']
+  brand_id ObjectId [not null, ref: > brands._id]
+  category_id ObjectId [not null, ref: > categories._id, note: 'categoria do mesmo type']
+  model_year string [note: '2026/2026']
+  price decimal [not null, note: 'Decimal128; a API converte para centavos']
+  specs object [not null]
+  specs_summary "array<string>" [note: 'v3: ["72 V", "85 km/h"] gerado ao salvar; usado no card e no snapshot do pedido']
+  stock object [note: 'v3, ver motorcycle_models_stock: projeção do estoque do PostgreSQL, só leitura']
+  status string [not null, note: 'draft | published | archived']
+  rating_avg double
+  rating_count int
+  rating_dist object
+  reviews_with_photos int [note: 'v3: contador do filtro "Com fotos"']
+  questions_count int
+  sold_count int
+  view_count_30d int [note: 'v3: "mais procurados"; atualizado em lote, não a cada visita']
+  search_text string [note: 'título + marca + categoria + specs_summary, sem acento']
+  seo object [note: '{ title, description }']
+  version int [not null, note: 'v3: controle otimista do painel (ETag / If-Match)']
+  created_by string [note: 'uuid da equipe (PostgreSQL)']
+  updated_by string
+  created_at date
+  updated_at date
+  published_at date
+
+  indexes {
+    (status, type, category_id, price) [note: 'catálogo filtrado por tipo e categoria, ordenado por preço']
+    (status, type, price, _id) [note: 'v3: paginação por cursor estável no catálogo sem categoria']
+    (status, sold_count)
+    (status, view_count_30d) [note: 'v3']
+    (status, published_at) [note: 'v3: ordenação "mais novos"']
+    (status, "stock.status") [note: 'v3: filtro pronta entrega / sob encomenda']
+    "specs.topSpeedKmh"
+    "specs.voltageV" [note: 'parcial: { type: "electric" }']
+    "specs.displacementCc" [note: 'parcial: { type: "combustion" }']
+    search_text [note: 'text index, default_language "portuguese", pesos: title 10, search_text 3']
+    slug [unique]
+  }
+}
+
+Table motorcycle_models_specs_electric {
+  model_id ObjectId [pk, ref: - motorcycle_models._id, note: '[embutido] motorcycle_models.specs']
+  voltageV int [not null, note: '48, 60, 72, 96']
+  topSpeedKmh int [not null]
+}
+
+Table motorcycle_models_specs_combustion {
+  model_id ObjectId [pk, ref: - motorcycle_models._id, note: '[embutido] motorcycle_models.specs']
+  displacementCc int [not null]
+  powerHp decimal [not null]
+  torqueKgfm decimal
+  topSpeedKmh int [not null]
+  tankL decimal [not null]
+  consumptionKmL decimal
+  rangeKm int
+  transmission string
+  starter string
+  cooling string
+  brakes string
+  fuel string
+}
+
+Table motorcycle_models_photos {
+  url string [pk, note: '[embutido] motorcycle_models.photos[] — até 12; position 0 é a capa']
+  model_id ObjectId [ref: > motorcycle_models._id]
+  public_id string [note: 'v3: id no provedor de imagens (Cloudinary, integração à parte)']
+  alt string [not null]
+  position int [not null]
+  color_key string
+  width int [note: 'v3: evita layout shift no front']
+  height int
+}
+
+Table motorcycle_models_colors {
+  sku string [pk, note: '[embutido] motorcycle_models.colors[] — mesmo sku de inventory no PostgreSQL']
+  model_id ObjectId [ref: > motorcycle_models._id]
+  key string
+  label string
+  hex string [note: 'validado: ^#[0-9A-F]{6}$']
+  price_delta decimal
+  active boolean
+}
+
+Table motorcycle_models_stock {
+  model_id ObjectId [pk, ref: - motorcycle_models._id, note: '[embutido] motorcycle_models.stock — v3']
+  status string [note: 'in_stock | low_stock | on_order']
+  available_total int [note: 'limitado a 10 na API']
+  by_sku object [note: '{ "<sku>": { available: 3, leadDays: null } }']
+  lead_days int [note: 'menor prazo de encomenda entre as cores']
+  synced_at date [note: 'consumidor do evento inventory.changed; a verdade continua no PostgreSQL']
+}
+
+// ---------- Coleção: categories ----------
+
+Table categories {
+  _id ObjectId [pk]
+  type string [not null]
+  name string [not null]
+  slug string [unique]
+  icon string [note: 'id do ícone no sprite, ex.: i-electric']
+  image_url string
+  published_count int [note: 'v3: "Ver 24 modelos"; recalculado quando um modelo publica/arquiva']
+  position int
+  active boolean
+
+  indexes {
+    (active, type, position)
+  }
+}
+
+Table categories_filters {
+  key string [note: '[embutido] categories.filters[] — lista de permissão dos filtros do catálogo']
+  category_id ObjectId [ref: > categories._id]
+  label string
+  type string
+  unit string
+  source string [note: 'só campos da lista de permissão; a API nunca monta consulta com campo vindo do cliente']
+  buckets object
+  position int
+}
+
+// ---------- Coleção: brands ----------
+
+Table brands {
+  _id ObjectId [pk]
+  name string [not null]
+  slug string [unique]
+  logo_url string
+  types "array<string>"
+}
+
+// ---------- Coleção: home_sections (vitrine) ----------
+
+Table home_sections {
+  _id ObjectId [pk]
+  placement string [note: 'hero | tipos | destaques | categorias']
+  title string
+  subtitle string
+  image_url string
+  cta_label string
+  cta_link string [note: 'só caminho interno relativo']
+  model_ids "array<ObjectId>"
+  starts_at date
+  ends_at date
+  position int
+  active boolean
+
+  indexes {
+    (active, placement, position)
+  }
+}
+
+// ---------- Coleção: store_info (conteúdo público da loja) — v3 ----------
+
+Table store_info {
+  _id string [pk, note: 'documento único "store"']
+  address string
+  hours string [note: 'Seg a sex, 8h–18h · Sáb, 8h–12h']
+  delivery_region string [note: 'página de ajuda: "Entrega para [região]"']
+  pickup_lead_days int [note: 'Ajuda › Prazos: retirada em até N dias úteis']
+  registration_lead_days int [note: 'Ajuda › Prazos: emplacamento']
+  delivered_total int [note: 'faixa "[X]+ motos entregues"; atualizado por evento order.delivered']
+  privacy_updated_at date [note: 'Ajuda › Privacidade: última atualização']
+  dpo_contact string [note: 'encarregado de dados (e-mail público)']
+  updated_at date
+}
+
+// Removido (em espera): products, products_variants, products_compatibility, vehicle_models.
+//
+// Sincronização entre bancos (transactional outbox no PostgreSQL, consumidores idempotentes pelo id do evento):
+// - inventory.changed (pedido criado/expirado/cancelado/pago, ajuste) -> recalcula stock do modelo
+// - review aprovada/removida            -> rating_avg/count/dist e reviews_with_photos
+// - pergunta criada/removida            -> questions_count
+// - pedido pago                         -> sold_count
+// - pedido entregue                     -> store_info.delivered_total
+// - modelo publicado/arquivado (Mongo)  -> categories.published_count (no mesmo serviço, sem outbox)
+// - cor (sku) criada/desativada (Mongo) -> cria/atualiza inventory no PostgreSQL (chamada idempotente por sku)
+// Regra: o preço cobrado vem do Mongo no momento do pedido e é congelado em order_items.unit_price.
