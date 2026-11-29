@@ -1,0 +1,870 @@
+/* =========================================================
+   Minha conta (conta.html) — artboards "Conta" e "Conta-Admin"
+   Coluna única de até 880 px sobre o fundo de seção, cards brancos,
+   linhas com título + dica à esquerda e ação à direita.
+   ========================================================= */
+.account-page {
+  background: var(--color-bg-section);
+}
+
+.account {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+  padding: var(--space-5) clamp(12px, 3vw, 24px) var(--space-7);
+}
+
+.account:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.account__view {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.account__view[hidden],
+.account [hidden] {
+  display: none;
+}
+
+.account__crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.account__back {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-accent-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.account__title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.account__title:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.account__hint {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+
+.account__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  color: var(--color-accent-text);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.account__self-start {
+  align-self: flex-start;
+}
+
+.account__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ---------- Início ---------- */
+.account__hello {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.account__hello-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.account__hello-skeleton {
+  display: inline-block;
+  width: 160px;
+  height: 1em;
+}
+
+.account__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font: 700 22px / 1 var(--font-title);
+}
+
+.account__avatar--lg {
+  width: 72px;
+  height: 72px;
+  font-size: 26px;
+}
+
+.account__card {
+  overflow: hidden;
+}
+
+.account__pad {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+.account__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 10px;
+}
+
+.account__card-title {
+  margin: 0;
+  padding: 14px 18px;
+  font: 600 17px / 1.3 var(--font-title);
+  text-align: left;
+}
+
+.account__card-title--line {
+  border-top: 1px solid var(--color-border);
+}
+
+.account__card-title--flush {
+  padding: 0;
+}
+
+.account__current {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.account__current .order-card__when {
+  display: none;
+}
+
+/* card escuro do painel (Conta-Admin) */
+.account__admin {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: var(--space-4) 18px;
+  border-color: var(--color-bg-dark);
+  background: var(--color-bg-dark);
+  color: var(--color-text-on-dark);
+  text-decoration: none;
+}
+
+.account__admin:hover {
+  color: var(--color-text-on-dark);
+}
+
+.account__admin-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.account__admin-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.account__admin-title {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.account__admin-sub {
+  color: var(--color-text-muted-on-dark);
+  font-size: var(--text-xs);
+}
+
+.account__badge {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.account__chevron {
+  color: var(--gray-500);
+  font-size: 22px;
+}
+
+.account__admin .account__chevron {
+  color: var(--color-text-muted-on-dark);
+}
+
+/* lista de opções */
+.account__menu {
+  overflow: hidden;
+}
+
+.account__option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 68px;
+  padding: var(--space-3) 18px;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account__option:first-child {
+  border-top: 0;
+}
+
+.account__option:hover {
+  background: var(--color-bg-section);
+  color: var(--color-text);
+}
+
+.account__option-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--color-accent-subtle);
+  color: var(--color-accent-text);
+}
+
+.account__option-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.account__option-title {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.account__option--danger .account__option-icon {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.account__option--danger .account__option-title {
+  color: var(--color-danger-text);
+}
+
+/* ---------- Linhas e listas ---------- */
+.account__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.account__row--first,
+.account__card-title + .account__row,
+.account__card-title + [data-slot] > .account__row:first-child {
+  border-top: 0;
+}
+
+.account__row--top {
+  align-items: flex-start;
+}
+
+.account__row--total {
+  background: var(--color-bg-section);
+}
+
+.account__row--total strong {
+  font-size: var(--text-lg);
+}
+
+.account__row-text {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.account__row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.account__list,
+.account__sublist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account__danger-text {
+  color: var(--color-danger-text);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-badge--ok { background: var(--color-success-bg); color: var(--color-success-text); }
+.status-badge--dark { background: var(--color-bg-dark); color: var(--color-text-on-dark); }
+
+/* cores de status de pedido (canvas: âmbar, verde, azul e cinza) */
+.tone--warn { color: var(--color-warning-text); }
+.tone--ok { color: var(--color-success-text); }
+.tone--info { color: var(--color-info-text); }
+.tone--neutral { color: var(--color-neutral-text); }
+
+/* ---------- Compras ---------- */
+.order-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) 18px;
+}
+
+.order-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.order-row__img {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-card);
+  background: var(--color-placeholder);
+  object-fit: cover;
+}
+
+.order-row__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.order-row__status {
+  font-size: 15px;
+}
+
+.order-row__title {
+  margin-top: var(--space-1);
+  font-size: 15px;
+}
+
+.order-row__price {
+  font-size: 17px;
+}
+
+.order-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.order-card__actions .btn {
+  flex: 1 1 150px;
+}
+
+.order-detail__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.order-detail__title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.order-detail__status {
+  font-size: 17px;
+}
+
+.order-detail__text {
+  color: var(--gray-700);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* andamento: bolinha verde feita, âmbar atual, cinza próxima */
+.timeline-steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-steps__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: 6px 0;
+}
+
+.timeline-steps__dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border: 2px solid var(--gray-400);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.timeline-steps__item.is-done .timeline-steps__dot {
+  border-color: var(--color-whatsapp);
+  background: var(--color-whatsapp);
+}
+
+.timeline-steps__item.is-current .timeline-steps__dot {
+  border-color: var(--color-rating);
+}
+
+.timeline-steps__text {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-sm);
+}
+
+.timeline-steps__item.is-current .timeline-steps__name { color: var(--color-warning-text); }
+.timeline-steps__item.is-next .timeline-steps__name { color: var(--color-text-secondary); }
+
+/* ---------- Histórico ---------- */
+.account__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.account__filters input {
+  flex: 1 1 220px;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-field);
+  border-radius: var(--radius);
+  font-size: var(--text-md);
+}
+
+.account__filters select {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-field);
+  border-radius: var(--radius);
+  background: var(--color-bg-surface);
+  font-size: 15px;
+}
+
+.viewed {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0 18px 18px;
+  list-style: none;
+}
+
+.viewed__item,
+.viewed__link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.viewed__link {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.viewed__img {
+  width: 100%;
+  height: 100px;
+  border-radius: var(--radius-card);
+  background: var(--color-placeholder);
+  object-fit: cover;
+}
+
+.viewed__title {
+  font-size: var(--text-sm);
+}
+
+.viewed__price {
+  font-size: 15px;
+}
+
+/* ---------- Formulários (perfil, endereço, segurança) ---------- */
+.account__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+}
+
+.account__profile-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.account__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--space-4);
+}
+
+.account__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.account__form .account__actions {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.account__inline-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0 18px var(--space-4);
+}
+
+.account__inline-ok {
+  margin: 0 18px var(--space-4);
+}
+
+.account__secret {
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-bg-section);
+  font: 600 var(--text-md) / 1.4 ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  word-break: break-all;
+}
+
+.recovery__codes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
+  border-radius: var(--radius);
+  background: var(--color-bg-section);
+  font: 600 15px / 1.4 ui-monospace, monospace;
+}
+
+/* ---------- Segurança ---------- */
+.security-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: var(--space-4) 18px;
+}
+
+.security-status--ok { background: var(--color-success-bg); }
+.security-status--warn { background: var(--color-warning-bg); }
+
+.security-status__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--color-bg-surface);
+}
+
+.security-status--ok .security-status__icon { color: var(--color-success-text); }
+.security-status--warn .security-status__icon { color: var(--color-warning-text); }
+
+.security-status__text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Notificações ---------- */
+.notification {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+
+.notification__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--gray-400);
+}
+
+.notification--unread .notification__dot {
+  background: var(--color-accent);
+}
+
+.notification__title {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.notification--unread .notification__title {
+  font-weight: 700;
+}
+
+.account__table-wrap {
+  overflow-x: auto;
+}
+
+.prefs {
+  width: 100%;
+  min-width: 340px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.prefs thead tr {
+  background: var(--color-bg-section);
+}
+
+.prefs th,
+.prefs td {
+  padding: var(--space-3) var(--space-2);
+  text-align: center;
+}
+
+.prefs th:first-child,
+.prefs .prefs__label {
+  padding-left: 18px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.prefs thead th {
+  font-weight: 600;
+}
+
+.prefs tbody tr {
+  border-top: 1px solid var(--color-border);
+}
+
+.prefs input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--color-accent-text);
+}
+
+/* ---------- Ajuda ---------- */
+.faq-card__item {
+  padding: 0 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.faq-card__item:first-child {
+  border-top: 0;
+}
+
+.faq-card__question {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq-card__answer {
+  margin: 0 0 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.account__empty {
+  padding: var(--space-6) var(--space-4);
+}
+
+/* ---------- Confirmação ---------- */
+.confirm-dialog {
+  width: min(440px, calc(100% - 2 * var(--gutter)));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.confirm-dialog::backdrop {
+  background: rgba(27, 31, 42, 0.45);
+}
+
+.confirm-dialog__box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.confirm-dialog__title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.confirm-dialog__text {
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.confirm-dialog [hidden] {
+  display: none;
+}
+
+/* =========================================================
+   Entrar e Redefinir senha (sem artboard próprio: etapa
+   "Identificação" de Reserva/Finalizar num card centralizado)
+   ========================================================= */
+.auth-page {
+  background: var(--color-bg-section);
+}
+
+.auth {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.auth__card {
+  width: 100%;
+  max-width: 560px;
+}
+
+.auth__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.auth__lead {
+  margin-top: 0;
+}
+
+.auth__lead[hidden],
+.auth__form[hidden],
+.auth__done[hidden] {
+  display: none;
+}
+
+.auth__form {
+  max-width: none;
+}
+
+.auth__done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  text-align: center;
+}
+
+.auth__done-text {
+  max-width: 40ch;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+/* =========================================================
+   404
+   ========================================================= */
+.not-found {
+  padding-block: var(--space-7) var(--space-8);
+}
+
+.not-found__state {
+  gap: var(--space-4);
+}
+
+.not-found__img {
+  width: 160px;
+}
+
+.not-found__title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* o reset (* { margin: 0 }) tira o centro automático do <dialog> modal */
+.confirm-dialog {
+  margin: auto;
+}
+
+/* título recebe foco só para o leitor de tela anunciar a tela nova */
+.order-detail__title:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.account__back {
+  gap: 4px;
+}

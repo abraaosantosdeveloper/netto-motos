@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' https://api.nettomotos.com.br; form-action 'self'; base-uri 'self'; object-src 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reservas e prazos · Ajuda · Netto Motos</title>
+    <meta name="description" content="Como funciona a reserva de 48 h na Netto Motos, as etapas até a entrega e os prazos de cada uma." />
+    <meta name="theme-color" content="#E02B2B" />
+
+    <!-- Fontes: Google Fonts só no desenvolvimento. Antes de produção, servir os woff2 pelo próprio domínio (guia §8.2). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap"
+    />
+
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script type="module" src="./js/pages/ajuda.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- ================= Cabeçalho ================= -->
+    <header class="site-header">
+      <div class="container site-header__bar">
+        <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+          <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
+        </a>
+
+        <!-- busca fixa no cabeçalho (tablet e desktop) -->
+        <form class="search search--header" role="search" action="./catalogo.html" method="get">
+          <label for="q" class="sr-only">Buscar motos</label>
+          <input
+            id="q"
+            name="q"
+            type="search"
+            class="search__input"
+            placeholder="Buscar modelo, marca ou cilindrada"
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+          <button type="submit" class="search__btn" aria-label="Buscar">
+            <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+          </button>
+        </form>
+
+        <div class="header-actions">
+          <!-- celular: a busca abre numa modal -->
+          <button
+            type="button"
+            class="icon-btn search-toggle"
+            id="search-toggle"
+            aria-haspopup="dialog"
+            aria-controls="search-dialog"
+            aria-label="Buscar motos"
+          >
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+          </button>
+          <!-- só administradores (tablet e desktop) -->
+          <a href="./painel.html" class="admin-link" id="admin-link" hidden>
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-admin-panel" /></svg>
+            Painel administrativo
+          </a>
+          <a href="./catalogo.html" class="header-link">Catálogo</a>
+          <!-- "Entrar" para visitante; "Olá, nome" com o menu da conta (js/components/site-header.js) -->
+          <div class="account-slot" id="account-slot">
+            <a href="./entrar.html" class="header-link">
+              <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>
+              <span>Entrar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= Modal de busca (celular) ================= -->
+    <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+      <h2 id="search-dialog-title" class="sr-only">Buscar motos</h2>
+      <form class="search" role="search" action="./catalogo.html" method="get">
+        <label for="q-dialog" class="sr-only">Buscar motos</label>
+        <input
+          id="q-dialog"
+          name="q"
+          type="search"
+          class="search__input"
+          placeholder="Buscar modelo, marca ou cilindrada"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <button type="submit" class="search__btn" aria-label="Buscar">
+          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+        </button>
+      </form>
+      <button type="button" class="icon-btn search-dialog__close" aria-label="Fechar busca">
+        <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
+      </button>
+    </dialog>
+
+    <main id="conteudo" aria-labelledby="ajuda-titulo">
+      <!-- ================= Faixa do topo ================= -->
+      <section class="help-hero" aria-labelledby="ajuda-titulo">
+        <div class="container help-hero__inner">
+          <nav class="breadcrumb" aria-label="Você está aqui">
+            <a href="./">Início</a> › <a href="./ajuda-como-comprar.html">Ajuda</a> › <span aria-current="page">Reservas e prazos</span>
+          </nav>
+          <span class="eyebrow">Reservas e prazos</span>
+          <h1 id="ajuda-titulo" class="help-hero__title">Sua moto separada por <span class="highlight">48 horas</span></h1>
+          <p class="help-hero__lead">Reservar garante a unidade no seu nome enquanto você decide a forma de pagamento. Veja o que acontece em cada etapa e quanto tempo cada uma leva.</p>
+        </div>
+      </section>
+
+      <div class="container help-layout">
+        <!-- celular: pílulas no topo · desktop: menu lateral fixo com o card de dúvida -->
+        <aside class="help-aside" aria-label="Central de ajuda">
+          <nav class="help-nav" aria-label="Páginas de ajuda">
+            <ul class="help-nav__list" role="list">
+              <li><a class="help-nav__link" href="./ajuda-como-comprar.html">Como comprar</a></li>
+              <li><a class="help-nav__link" href="./ajuda-reservas.html" aria-current="page">Reservas e prazos</a></li>
+              <li><a class="help-nav__link" href="./ajuda-privacidade.html">Privacidade</a></li>
+            </ul>
+          </nav>
+          <section class="card card--shadow help-contact help-contact--side" aria-labelledby="duvida-lateral">
+            <h2 id="duvida-lateral" class="help-h3">Ainda com dúvida?</h2>
+            <p class="help-muted">Fale com a equipe da loja. Seg a sex, 8h–18h · Sáb, 8h–12h.</p>
+            <a class="btn btn--whatsapp" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener">
+              <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>Falar no WhatsApp<span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          </section>
+        </aside>
+
+        <div class="help-main">
+          <section aria-label="Resumo da reserva">
+            <ul class="help-grid help-grid--facts" role="list">
+              <li class="card card--shadow help-fact">
+                <strong class="help-fact__value">48 h</strong>
+                <span class="help-fact__title">de reserva</span>
+                <span class="help-muted">A moto fica no seu nome a partir da confirmação.</span>
+              </li>
+              <li class="card card--shadow help-fact">
+                <strong class="help-fact__value">1</strong>
+                <span class="help-fact__title">moto por reserva</span>
+                <span class="help-muted">Para outro modelo, faça outra reserva.</span>
+              </li>
+              <li class="card card--shadow help-fact">
+                <strong class="help-fact__value">R$ 0</strong>
+                <span class="help-fact__title">para reservar</span>
+                <span class="help-muted">Você só paga quando fechar a compra com a loja.</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="help-section" aria-labelledby="do-clique">
+            <h2 id="do-clique" class="help-h2">Do clique até a garagem</h2>
+            <ol class="timeline" role="list">
+              <li class="timeline__item">
+                <span class="help-number" aria-hidden="true">1</span>
+                <div class="timeline__body">
+                  <h3 class="timeline__title"><span class="sr-only">Etapa 1: </span>Você reserva</h3>
+                  <p class="help-muted">Na página da moto, escolha a cor e toque em "Reservar esta moto".</p>
+                </div>
+              </li>
+              <li class="timeline__item">
+                <span class="help-number" aria-hidden="true">2</span>
+                <div class="timeline__body">
+                  <h3 class="timeline__title"><span class="sr-only">Etapa 2: </span>A loja confirma</h3>
+                  <p class="help-muted">A reserva aparece em "Minhas reservas" e a conversa abre no WhatsApp.</p>
+                </div>
+              </li>
+              <li class="timeline__item">
+                <span class="help-number" aria-hidden="true">3</span>
+                <div class="timeline__body">
+                  <h3 class="timeline__title"><span class="sr-only">Etapa 3: </span>Vocês combinam o pagamento</h3>
+                  <p class="help-muted">Pix, cartão, financiamento, consórcio ou troca. Tudo dentro das 48 h.</p>
+                </div>
+              </li>
+              <li class="timeline__item">
+                <span class="help-number" aria-hidden="true">4</span>
+                <div class="timeline__body">
+                  <h3 class="timeline__title"><span class="sr-only">Etapa 4: </span>Pagamento confirmado</h3>
+                  <p class="help-muted">A loja marca como pago e a reserva vira uma compra em "Minhas compras".</p>
+                </div>
+              </li>
+              <li class="timeline__item">
+                <span class="help-number" aria-hidden="true">5</span>
+                <div class="timeline__body">
+                  <h3 class="timeline__title"><span class="sr-only">Etapa 5: </span>Documentação e entrega</h3>
+                  <p class="help-muted">Emplacamento, revisão de entrega e retirada na loja ou entrega no endereço.</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="card deadlines" aria-labelledby="prazos">
+            <h2 id="prazos" class="help-h2">Prazos</h2>
+            <dl>
+              <div class="deadlines__row"><dt>Validade da reserva</dt><dd>48 h</dd></div>
+              <div class="deadlines__row"><dt>Moto a pronta entrega</dt><dd>Retirada em até [X] dias úteis após o pagamento</dd></div>
+              <div class="deadlines__row"><dt>Moto sob encomenda</dt><dd>15 a 20 dias</dd></div>
+              <div class="deadlines__row"><dt>Emplacamento e documentação</dt><dd>[X] dias úteis</dd></div>
+              <div class="deadlines__row"><dt>Entrega no endereço</dt><dd>Combinada no WhatsApp</dd></div>
+            </dl>
+          </section>
+
+          <section class="help-section" aria-labelledby="cancelar">
+            <h2 id="cancelar" class="help-h2">Cancelar ou deixar vencer</h2>
+            <p class="help-text">Você pode cancelar a reserva em <a href="./conta.html">Minha conta › Reservas</a> enquanto ela não estiver paga. Se as 48 h passarem sem pagamento, a reserva vence sozinha e a moto volta para o estoque. Avisamos pelo WhatsApp antes de vencer.</p>
+            <p class="help-note" role="note">Cada reserva vale para <strong>uma moto</strong>. Quer duas? Faça uma reserva para cada.</p>
+          </section>
+
+          <section class="faq" aria-labelledby="faq-reservas">
+            <h2 id="faq-reservas" class="help-h2">Perguntas frequentes</h2>
+            <details class="faq__item">
+              <summary class="faq__question">A reserva tem custo?</summary>
+              <p class="faq__answer">Não. Reservar é gratuito e não exige pagamento antecipado.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">Posso estender o prazo de 48 h?</summary>
+              <p class="faq__answer">Fale com a loja pelo WhatsApp antes de vencer. Dependendo do estoque, ela pode estender.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">Posso trocar a cor depois de reservar?</summary>
+              <p class="faq__answer">Cancele a reserva atual e faça uma nova na cor desejada, se houver unidade disponível.</p>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__question">E se a moto for sob encomenda?</summary>
+              <p class="faq__answer">A reserva confirma seu pedido de encomenda. O prazo de chegada aparece na página da moto e é confirmado pela loja.</p>
+            </details>
+          </section>
+
+          <!-- celular: o card de dúvida vai para o fim do conteúdo -->
+          <section class="card card--shadow help-contact help-contact--end" aria-labelledby="duvida-fim">
+            <h2 id="duvida-fim" class="help-h3">Ainda com dúvida?</h2>
+            <p class="help-muted">Seg a sex, 8h–18h · Sáb, 8h–12h.</p>
+            <a class="btn btn--whatsapp" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener">
+              <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>Falar no WhatsApp<span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= Rodapé ================= -->
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <div class="site-footer__brand">
+          <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+            <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
+          </a>
+          <p>[Endereço completo]<br />CNPJ [00.000.000/0000-00]</p>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Atendimento</h2>
+          <ul class="site-footer__list" role="list">
+            <li><a class="site-footer__strong" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp [(81) 9 0000-0000]</a></li>
+            <li>Seg a sex, 8h–18h · Sáb, 8h–12h</li>
+            <li>Pix, cartão, financiamento</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Ajuda</h2>
+          <ul class="site-footer__list" role="list">
+            <li><a href="./ajuda-como-comprar.html">Como comprar</a></li>
+            <li><a href="./ajuda-reservas.html">Reservas e prazos</a></li>
+            <li><a href="./ajuda-privacidade.html">Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="container site-footer__bottom">© 2026 Netto Motos · todos os direitos reservados</p>
+    </footer>
+
+    <!-- ================= Barra inferior (celular) ================= -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <ul class="bottom-nav__list" role="list">
+        <li><a class="bottom-nav__link" href="./"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-home" /></svg>Início</a></li>
+        <li><a class="bottom-nav__link" href="./catalogo.html"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-catalog" /></svg>Motos</a></li>
+        <li><a class="bottom-nav__link" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></li>
+        <li><a class="bottom-nav__link" href="./conta.html"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>Conta</a></li>
+      </ul>
+    </nav>
+  </body>
+</html>

@@ -2,6 +2,8 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' https://api.nettomotos.com.br; form-action 'self'; base-uri 'self'; object-src 'none'" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Painel do lojista · Netto Motos</title>
     <meta name="robots" content="noindex, nofollow" />
@@ -34,6 +36,9 @@
           <a class="painel-nav__item" href="#pedidos" data-nav="pedidos">Pedidos<span class="painel-nav__badge" data-pending-badge hidden></span></a>
           <a class="painel-nav__item" href="#modelos" data-nav="modelos">Modelos</a>
           <a class="painel-nav__item" href="#clientes" data-nav="clientes">Clientes</a>
+          <a class="painel-nav__item" href="#avaliacoes" data-nav="avaliacoes">Avaliações<span class="painel-nav__badge" data-reviews-badge hidden></span></a>
+          <a class="painel-nav__item" href="#perguntas" data-nav="perguntas">Perguntas<span class="painel-nav__badge" data-questions-badge hidden></span></a>
+          <a class="painel-nav__item" href="#configuracoes" data-nav="configuracoes" data-owner-only hidden>Configurações</a>
         </div>
         <a class="painel-nav__item painel-sidebar__store" href="./" target="_blank" rel="noopener">Ver a loja<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-external-link" /></svg><span class="sr-only"> (abre em nova aba)</span></a>
       </nav>
@@ -60,10 +65,10 @@
             </div>
             <label class="painel-period">
               Período
-              <!-- TODO(US: painel): GET /admin/dashboard?period=… ao trocar -->
               <select id="period">
                 <option value="month">Este mês</option>
                 <option value="7d">Últimos 7 dias</option>
+                <option value="30d">Últimos 30 dias</option>
                 <option value="90d">Últimos 90 dias</option>
                 <option value="year">Este ano</option>
               </select>
@@ -72,8 +77,21 @@
 
           <p class="painel-loading" id="painel-loading" role="status">Carregando o painel…</p>
 
+          <!-- cliente (role customer) logado: o painel não abre -->
+          <section class="p-card p-card--pad painel-denied" data-denied hidden>
+            <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-lock" /></svg></span>
+            <h2 class="p-title">Acesso restrito</h2>
+            <p class="p-muted">O painel é só para a equipe da loja. Sua conta é de cliente.</p>
+            <div class="form-actions"><a class="btn btn--primary btn--sm" href="./conta.html">Ir para minha conta</a><a class="btn btn--outline btn--sm" href="./">Voltar para a loja</a></div>
+          </section>
+
           <!-- ================= Visão geral ================= -->
           <div class="painel-view" data-view="geral" hidden>
+            <nav class="painel-shortcuts" aria-label="Mais telas do painel">
+              <a class="btn btn--outline btn--sm" href="#avaliacoes">Avaliações</a>
+              <a class="btn btn--outline btn--sm" href="#perguntas">Perguntas</a>
+              <a class="btn btn--outline btn--sm" href="#configuracoes" data-owner-only hidden>Configurações</a>
+            </nav>
             <section class="kpis" id="kpis" aria-label="Indicadores"></section>
 
             <div class="p-row">
@@ -101,11 +119,11 @@
             <section class="p-card p-card--clip" aria-labelledby="hv">
               <div class="p-card__head">
                 <h2 id="hv" class="p-title">Histórico de vendas</h2>
-                <button type="button" class="btn btn--outline btn--sm" id="export-sales">Exportar planilha</button>
+                <button type="button" class="btn btn--outline btn--sm" id="export-sales" data-owner-only hidden>Exportar planilha</button>
               </div>
               <div class="table-wrap">
                 <table class="p-table p-table--620">
-                  <thead><tr><th scope="col">Pedido</th><th scope="col">Data</th><th scope="col">Cliente</th><th scope="col">Motos</th><th scope="col">Pagamento</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
+                  <thead><tr><th scope="col">Pedido</th><th scope="col">Data</th><th scope="col">Cliente</th><th scope="col">Moto</th><th scope="col">Pagamento</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
                   <tbody id="sales-history"></tbody>
                 </table>
               </div>
@@ -180,26 +198,26 @@
                     <input type="text" name="title" required maxlength="120" placeholder="Moto elétrica [Modelo] 3000W" />
                     <span class="p-hint">Como aparece na loja. Ex.: marca, modelo e versão.</span>
                   </label>
-                  <label class="fld">Marca *<input type="text" name="brand" required placeholder="[Marca]" /></label>
-                  <label class="fld">Categoria *
-                    <select name="category" id="mf-category" required></select>
+                  <label class="fld">Marca *
+                    <select name="brandId" id="mf-brand" required></select>
                   </label>
-                  <label class="fld">Ano / modelo<input type="text" name="year" value="2026/2026" /></label>
-                  <label class="fld">Preço (R$) *<input type="text" name="price" inputmode="decimal" required placeholder="0,00" /></label>
+                  <label class="fld">Categoria *
+                    <select name="categoryId" id="mf-category" required></select>
+                  </label>
+                  <label class="fld">Ano / modelo<input type="text" name="modelYear" value="2026/2026" maxlength="9" /></label>
+                  <label class="fld">Preço (R$) *<input type="text" name="priceCents" inputmode="decimal" required placeholder="0,00" /></label>
                   <label class="fld form-grid__full">Descrição *
                     <textarea name="description" required placeholder="Para quem é indicada, uso na cidade ou na estrada, itens inclusos e garantia."></textarea>
                   </label>
                 </div>
               </section>
 
-              <section class="p-card p-card--pad" aria-labelledby="mf-fotos" style="gap: 12px">
-                <div class="section-head"><h2 class="p-title" id="mf-fotos">Fotos *</h2><span class="p-hint">Até 12 fotos · JPG, PNG ou WebP · a primeira é a capa</span></div>
-                <div class="photos" id="photos">
-                  <label class="photo-add" id="photo-add">
-                    + Adicionar fotos<span class="p-hint">ou arraste aqui</span>
-                    <input class="sr-only" type="file" id="photo-input" accept="image/jpeg,image/png,image/webp" multiple />
-                  </label>
+              <section class="p-card p-card--pad p-card--gap12" aria-labelledby="mf-fotos">
+                <div class="section-head"><h2 class="p-title" id="mf-fotos">Fotos</h2><span class="p-hint">Até 12 fotos · JPG, PNG ou WebP · a primeira é a capa</span></div>
+                <div class="photos">
+                  <div class="photo-tile"><img src="./img/placeholders/produto-4x3.svg" alt="Foto padrão do anúncio" width="160" height="120" /><span class="badge badge--dark">Capa</span></div>
                 </div>
+                <span class="p-hint">O envio de fotos chega com a integração de imagens. Até lá, o anúncio usa a foto padrão.</span>
               </section>
 
               <section class="p-card p-card--pad spec-section" data-specs="electric" aria-labelledby="mf-el">
@@ -208,7 +226,7 @@
                 <div class="form-grid">
                   <label class="fld">Voltagem (V) *
                     <select name="voltageV" required>
-                      <option value="48">48 V</option><option value="60">60 V</option><option value="72" selected>72 V</option><option value="96">96 V</option><option value="other">Outra</option>
+                      <option value="48">48 V</option><option value="60">60 V</option><option value="72" selected>72 V</option><option value="96">96 V</option>
                     </select>
                   </label>
                   <label class="fld">Velocidade máxima (km/h) *<input type="text" name="topSpeedKmh" inputmode="numeric" required placeholder="85" /></label>
@@ -225,12 +243,12 @@
                   <label class="fld">Torque (kgf·m)<input type="text" name="torqueKgfm" inputmode="decimal" placeholder="1,4" /></label>
                   <label class="fld">Velocidade máxima (km/h) *<input type="text" name="topSpeedKmh" inputmode="numeric" required placeholder="115" /></label>
                   <label class="fld">Tanque (litros) *<input type="text" name="tankL" id="mf-tank" inputmode="decimal" required placeholder="14" /></label>
-                  <label class="fld">Consumo médio (km/L)<input type="text" name="kmPerL" id="mf-consumption" inputmode="decimal" placeholder="40" /></label>
+                  <label class="fld">Consumo médio (km/L)<input type="text" name="consumptionKmL" id="mf-consumption" inputmode="decimal" placeholder="40" /></label>
                   <label class="fld">Autonomia (km)
                     <input type="text" name="rangeKm" id="mf-range" class="fld__calc" inputmode="numeric" placeholder="560" />
                     <span class="p-hint">Calculada: tanque × consumo. Pode editar.</span>
                   </label>
-                  <label class="fld">Câmbio<select name="gearbox"><option>5 marchas</option><option>6 marchas</option><option>Automático (CVT)</option></select></label>
+                  <label class="fld">Câmbio<select name="transmission"><option>5 marchas</option><option>6 marchas</option><option>Automático (CVT)</option></select></label>
                   <label class="fld">Partida<select name="starter"><option>Elétrica</option><option>Elétrica e pedal</option><option>Pedal</option></select></label>
                   <label class="fld">Refrigeração<select name="cooling"><option>Ar</option><option>Líquida</option><option>Óleo</option></select></label>
                   <label class="fld">Freios<select name="brakes"><option>CBS</option><option>ABS</option><option>Tambor</option><option>Disco</option></select></label>
@@ -241,8 +259,9 @@
 
               <section class="p-card p-card--pad" aria-labelledby="mf-cores">
                 <h2 class="p-title" id="mf-cores">Cores e estoque</h2>
-                <div id="colors" style="display: flex; flex-direction: column; gap: 14px"></div>
-                <button type="button" class="btn btn--outline btn--sm" id="add-color" style="align-self: flex-start">+ Adicionar cor</button>
+                <span class="p-hint">Unidades em estoque por cor. Sem unidade, a loja mostra "Sob encomenda" com o prazo informado.</span>
+                <div id="colors" class="colors-list"></div>
+                <button type="button" class="btn btn--outline btn--sm p-self-start" id="add-color">+ Adicionar cor</button>
               </section>
 
               <section class="p-card reviews-note">
@@ -250,10 +269,12 @@
                 <span><strong>Avaliações</strong> aparecem na página do modelo depois que clientes compram e são moderadas pela loja. Não precisam ser cadastradas aqui.</span>
               </section>
 
+              <p class="form-error" role="alert" data-model-error hidden></p>
               <div class="form-actions">
-                <button type="submit" class="btn btn--primary btn--sm" value="publish">Publicar modelo</button>
+                <button type="submit" class="btn btn--primary btn--sm" value="published">Publicar modelo</button>
                 <button type="submit" class="btn btn--outline btn--sm" value="draft" formnovalidate>Salvar rascunho</button>
                 <a class="btn btn--outline btn--sm" href="#modelos">Cancelar</a>
+                <button type="button" class="btn btn--danger btn--sm" data-archive hidden>Arquivar modelo</button>
               </div>
             </form>
           </div>
@@ -297,9 +318,49 @@
             <section class="p-card p-card--pad notes">
               <h2 class="p-title">Observações internas</h2>
               <label class="sr-only" for="obs">Observação sobre o cliente</label>
-              <textarea id="obs" class="p-textarea" rows="3" placeholder="Ex.: quer simular financiamento em 36x; tem moto usada para dar na troca"></textarea>
-              <span class="p-hint">Só a equipe da loja vê.</span>
+              <form class="notes__form" id="note-form">
+                <textarea id="obs" name="body" class="p-textarea" rows="3" maxlength="2000" placeholder="Ex.: quer simular financiamento em 36x; tem moto usada para dar na troca"></textarea>
+                <span class="p-hint">Só a equipe da loja vê.</span>
+                <p class="form-error" role="alert" hidden></p>
+                <div class="form-actions"><button type="submit" class="btn btn--primary btn--sm">Salvar observação</button><span class="p-hint" role="status" data-note-saved></span></div>
+              </form>
             </section>
+          </div>
+
+          <!-- ================= Avaliações (moderação) ================= -->
+          <div class="painel-view" data-view="avaliacoes" hidden>
+            <p class="p-muted">Avaliações de clientes que receberam a moto. Só aparecem na loja depois de publicadas.</p>
+            <section class="mod-list" id="reviews-list" aria-label="Avaliações para moderar" aria-busy="true">
+              <div class="p-card p-card--pad" aria-hidden="true"><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--line"></div></div>
+            </section>
+          </div>
+
+          <!-- ================= Perguntas (respostas) ================= -->
+          <div class="painel-view" data-view="perguntas" hidden>
+            <p class="p-muted">Perguntas sem resposta. A resposta aparece na página da moto e o cliente é avisado.</p>
+            <section class="mod-list" id="questions-list" aria-label="Perguntas sem resposta" aria-busy="true">
+              <div class="p-card p-card--pad" aria-hidden="true"><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div></div>
+            </section>
+          </div>
+
+          <!-- ================= Configurações da loja (só owner) ================= -->
+          <div class="painel-view" data-view="configuracoes" hidden>
+            <form class="p-card p-card--pad settings-form" id="settings-form" novalidate aria-busy="true">
+              <h2 class="p-title">Prazos e limites</h2>
+              <div class="form-grid">
+                <label class="fld">Reserva prende a moto por (horas)<input type="number" name="reservationHoldHours" min="1" max="168" required /></label>
+                <label class="fld">Pedido pelo WhatsApp prende por (horas)<input type="number" name="whatsappHoldHours" min="1" max="168" required /></label>
+                <label class="fld">Pedidos em aberto por cliente<input type="number" name="maxOpenOrdersPerCustomer" min="1" max="10" required /></label>
+              </div>
+              <h2 class="p-title">Contato e endereço</h2>
+              <div class="form-grid">
+                <label class="fld">WhatsApp da loja<input type="text" name="whatsappNumber" inputmode="numeric" pattern="55[0-9]{10,11}" required /><span class="p-hint">Só dígitos, com 55 e DDD. Ex.: 5581900000000</span></label>
+                <label class="fld">Horário de atendimento<input type="text" name="storeHours" maxlength="120" required /></label>
+                <label class="fld form-grid__full">Endereço da loja<input type="text" name="address" maxlength="200" required /></label>
+              </div>
+              <p class="form-error" role="alert" hidden></p>
+              <div class="form-actions"><button type="submit" class="btn btn--primary btn--sm">Salvar configurações</button><span class="p-hint" role="status" data-settings-saved></span></div>
+            </form>
           </div>
         </main>
         </div>
@@ -372,16 +433,25 @@
             <span class="badge order__status"></span>
             <button type="button" class="btn btn--outline btn--sm" data-action="open-pay">Confirmar pagamento</button>
             <button type="button" class="btn btn--outline btn--sm" data-action="next"></button>
+            <button type="button" class="btn btn--outline btn--sm" data-action="open-revert">Desfazer pagamento</button>
           </div>
         </div>
+        <form class="pay-confirm revert-form" hidden>
+          <label class="pay-confirm__amount">Por que o pagamento foi desfeito?<input type="text" name="reason" class="revert-form__reason" maxlength="200" required placeholder="Ex.: Pix estornado pelo banco" /></label>
+          <div class="pay-confirm__buttons">
+            <button type="submit" class="btn btn--danger btn--sm">Desfazer pagamento</button>
+            <button type="button" class="btn btn--outline btn--sm" data-action="cancel-revert">Voltar</button>
+          </div>
+          <span class="p-hint">O pedido volta para "Aguardando pagamento". Fica registrado quem desfez e o motivo.</span>
+        </form>
         <div class="pay-confirm" hidden>
           <fieldset>
             <legend>Como o cliente pagou?</legend>
             <div class="seg-group">
-              <button type="button" class="seg seg--soft" data-method="Pix" aria-pressed="true">Pix</button>
-              <button type="button" class="seg seg--soft" data-method="Cartão" aria-pressed="false">Cartão</button>
-              <button type="button" class="seg seg--soft" data-method="Financiamento" aria-pressed="false">Financiamento</button>
-              <button type="button" class="seg seg--soft" data-method="Consórcio" aria-pressed="false">Consórcio</button>
+              <button type="button" class="seg seg--soft" data-method="pix" aria-pressed="true">Pix</button>
+              <button type="button" class="seg seg--soft" data-method="card" aria-pressed="false">Cartão</button>
+              <button type="button" class="seg seg--soft" data-method="financing" aria-pressed="false">Financiamento</button>
+              <button type="button" class="seg seg--soft" data-method="consortium" aria-pressed="false">Consórcio</button>
             </div>
           </fieldset>
           <label class="pay-confirm__amount">Valor recebido<input type="text" inputmode="decimal" class="pay-confirm__value" /></label>
@@ -412,15 +482,13 @@
     </template>
 
     <template id="color-tpl">
-      <div class="form-grid form-grid--160">
-        <label class="fld">Cor<input type="text" name="colorName" placeholder="Preta" /></label>
-        <label class="fld">Unidades<input type="text" name="colorUnits" inputmode="numeric" placeholder="0" /></label>
-        <label class="fld">Disponibilidade<select name="colorAvailability"><option value="in_stock">Pronta entrega</option><option value="on_order">Sob encomenda</option></select></label>
+      <div class="form-grid form-grid--160 color-row">
+        <label class="fld">Cor<input type="text" name="colorLabel" maxlength="30" placeholder="Preta" /></label>
+        <label class="fld">Tom<input type="color" name="colorHex" value="#1b1f2a" /></label>
+        <label class="fld">Unidades<input type="text" name="colorStock" inputmode="numeric" placeholder="0" /></label>
+        <label class="fld">Prazo sob encomenda (dias)<input type="text" name="colorLeadDays" inputmode="numeric" placeholder="15" /></label>
+        <button type="button" class="btn btn--outline btn--sm color-row__remove" data-remove-color>Remover</button>
       </div>
-    </template>
-
-    <template id="photo-tpl">
-      <div class="photo-tile"><img alt="" /></div>
     </template>
 
     <template id="customer-tpl">
@@ -441,7 +509,7 @@
     <template id="customer-order-tpl">
       <div class="customer-order">
         <div class="order__who">
-          <strong class="customer-order__title" style="font-size: 15px"></strong>
+          <strong class="customer-order__title"></strong>
           <span class="p-muted p-small customer-order__items"></span>
         </div>
         <div class="order__actions">
@@ -450,6 +518,35 @@
           <button type="button" class="btn btn--whatsapp btn--sm" data-action="pay">Confirmar pagamento</button>
         </div>
       </div>
+    </template>
+
+    <template id="review-mod-tpl">
+      <article class="p-card p-card--pad mod-card">
+        <div class="mod-card__head"><strong class="mod-card__model"></strong><span class="p-muted p-small mod-card__meta"></span></div>
+        <p class="mod-card__stars"></p>
+        <strong class="mod-card__title"></strong>
+        <p class="mod-card__text"></p>
+        <form class="mod-card__form">
+          <label class="fld">Resposta da loja (opcional)<textarea name="reply" class="p-textarea" rows="2" maxlength="1000"></textarea></label>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary btn--sm" value="approved">Publicar</button>
+            <button type="submit" class="btn btn--outline btn--sm" value="rejected" formnovalidate>Recusar</button>
+          </div>
+        </form>
+      </article>
+    </template>
+
+    <template id="question-mod-tpl">
+      <article class="p-card p-card--pad mod-card">
+        <div class="mod-card__head"><strong class="mod-card__model"></strong><span class="p-muted p-small mod-card__meta"></span></div>
+        <p class="mod-card__text"></p>
+        <form class="mod-card__form">
+          <label class="fld">Resposta<textarea name="body" class="p-textarea" rows="2" maxlength="1000" required></textarea></label>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="form-actions"><button type="submit" class="btn btn--primary btn--sm">Responder</button></div>
+        </form>
+      </article>
     </template>
 
     <template id="toast-tpl">

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' https://api.nettomotos.com.br; form-action 'self'; base-uri 'self'; object-src 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Página não encontrada · Netto Motos</title>
+    <meta name="description" content="A página que você procurou não existe ou mudou de endereço." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#E02B2B" />
+
+    <!-- Fontes: Google Fonts só no desenvolvimento. Antes de produção, servir os woff2 pelo próprio domínio (guia §8.2). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap"
+    />
+
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script type="module" src="./js/pages/pagina-404.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- ================= Cabeçalho ================= -->
+    <header class="site-header">
+      <div class="container site-header__bar">
+        <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+          <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
+        </a>
+
+        <!-- busca fixa no cabeçalho (tablet e desktop) -->
+        <form class="search search--header" role="search" action="./catalogo.html" method="get">
+          <label for="q" class="sr-only">Buscar motos</label>
+          <input
+            id="q"
+            name="q"
+            type="search"
+            class="search__input"
+            placeholder="Buscar modelo, marca ou cilindrada"
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+          <button type="submit" class="search__btn" aria-label="Buscar">
+            <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+          </button>
+        </form>
+
+        <div class="header-actions">
+          <!-- celular: a busca abre numa modal -->
+          <button
+            type="button"
+            class="icon-btn search-toggle"
+            id="search-toggle"
+            aria-haspopup="dialog"
+            aria-controls="search-dialog"
+            aria-label="Buscar motos"
+          >
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+          </button>
+          <!-- só staff e owner (tablet e desktop) -->
+          <a href="./painel.html" class="admin-link" id="admin-link" hidden>
+            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-admin-panel" /></svg>
+            Painel administrativo
+          </a>
+          <a href="./catalogo.html" class="header-link">Catálogo</a>
+          <!-- "Entrar" para visitante; "Olá, nome" com o menu da conta (js/components/site-header.js) -->
+          <div class="account-slot" id="account-slot">
+            <a href="./entrar.html" class="header-link">
+              <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>
+              <span>Entrar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= Modal de busca (celular) ================= -->
+    <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+      <h2 id="search-dialog-title" class="sr-only">Buscar motos</h2>
+      <form class="search" role="search" action="./catalogo.html" method="get">
+        <label for="q-dialog" class="sr-only">Buscar motos</label>
+        <input
+          id="q-dialog"
+          name="q"
+          type="search"
+          class="search__input"
+          placeholder="Buscar modelo, marca ou cilindrada"
+          autocomplete="off"
+          enterkeyhint="search"
+        />
+        <button type="submit" class="search__btn" aria-label="Buscar">
+          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+        </button>
+      </form>
+      <button type="button" class="icon-btn search-dialog__close" aria-label="Fechar busca">
+        <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
+      </button>
+    </dialog>
+
+    <main id="conteudo" class="container not-found" aria-labelledby="nao-encontrada-titulo">
+      <div class="state not-found__state">
+        <img class="state__img not-found__img" src="./img/ilustracoes/pagina-nao-encontrada.svg" alt="" width="160" height="160" />
+        <span class="eyebrow">Erro 404</span>
+        <h1 id="nao-encontrada-titulo" class="not-found__title">Página não <span class="highlight">encontrada</span></h1>
+        <p class="state__text">O endereço pode ter mudado ou a moto saiu do catálogo. Use a busca ou volte para o início.</p>
+        <div class="not-found__actions">
+          <a class="btn btn--primary" href="./">Ir para o início</a>
+          <a class="btn btn--outline" href="./catalogo.html">Ver catálogo</a>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= Rodapé ================= -->
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <div class="site-footer__brand">
+          <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+            <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
+          </a>
+          <p>[Endereço completo]<br />CNPJ [00.000.000/0000-00]</p>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Atendimento</h2>
+          <ul class="site-footer__list" role="list">
+            <li><a class="site-footer__strong" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp [(81) 9 0000-0000]</a></li>
+            <li>Seg a sex, 8h–18h · Sáb, 8h–12h</li>
+            <li>Pix, cartão, financiamento</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title">Ajuda</h2>
+          <ul class="site-footer__list" role="list">
+            <li><a href="./ajuda-como-comprar.html">Como comprar</a></li>
+            <li><a href="./ajuda-reservas.html">Reservas e prazos</a></li>
+            <li><a href="./ajuda-privacidade.html">Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="container site-footer__bottom">© 2026 Netto Motos · todos os direitos reservados</p>
+    </footer>
+
+    <!-- ================= Barra inferior (celular) ================= -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <ul class="bottom-nav__list" role="list">
+        <li><a class="bottom-nav__link" href="./"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-home" /></svg>Início</a></li>
+        <li><a class="bottom-nav__link" href="./catalogo.html"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-catalog" /></svg>Motos</a></li>
+        <li><a class="bottom-nav__link" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></li>
+        <li><a class="bottom-nav__link" href="./conta.html"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>Conta</a></li>
+      </ul>
+    </nav>
+
+    <!-- Região única de toasts -->
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+    <!-- ================= Moldes (templates) ================= -->
+
+    <template id="toast-tpl">
+      <div class="toast">
+        <div class="toast__body">
+          <strong class="toast__title"></strong>
+          <span class="toast__text"></span>
+        </div>
+        <button type="button" class="icon-btn toast__close" aria-label="Fechar">
+          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
+        </button>
+      </div>
+    </template>
+  </body>
+</html>

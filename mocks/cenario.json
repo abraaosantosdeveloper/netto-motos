@@ -1,0 +1,5 @@
+{
+  "_comment": "Só para os mocks. session: \"owner\", \"staff\", \"staff-mfa\" (staff com MFA pendente), \"customer\" ou null (visitante). failures: rota do contrato → status forçado (401, 403, 403-csrf, 404, 409, 412, 422, 429 ou 500). Ex.: { \"POST /orders\": 409 }.",
+  "session": "owner",
+  "failures": {}
+}

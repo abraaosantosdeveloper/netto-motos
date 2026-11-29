@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "0192f1c4-7a40-7001-9c4d-5b0e2a7f0001",
+      "modelId": "6650a1f0c2b4e8a1d3f00005",
+      "modelTitle": "Bicicleta elétrica [Modelo] 350W",
+      "orderCode": "NM-0031",
+      "authorName": "Carla M.",
+      "rating": 5,
+      "title": "Leve e prática",
+      "comment": "Uso para ir ao trabalho e não preciso de habilitação. Bateria dura a semana.",
+      "createdAt": "2026-11-27T19:00:00Z",
+      "status": "pending"
+    }
+  ]
+}

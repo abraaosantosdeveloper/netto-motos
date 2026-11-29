@@ -130,18 +130,8 @@
   gap: var(--space-2);
 }
 
-.product-card__reserve {
-  flex: 1;
-  min-height: 44px;
+.product-card__details {
   padding: 0 var(--space-2);
-}
-
-.icon-btn--outline {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--color-border-field);
-  background: var(--color-bg-surface);
 }
 
 /* esqueleto: mesma estrutura do card */

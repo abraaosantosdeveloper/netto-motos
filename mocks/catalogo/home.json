@@ -1,0 +1,9 @@
+{
+  "_comment": "GET /home. featured, categories e typeCounts são montados pelo mock a partir do catálogo.",
+  "hero": {
+    "title": "Sua próxima moto, elétrica ou a combustão"
+  },
+  "stats": {
+    "delivered": 0
+  }
+}

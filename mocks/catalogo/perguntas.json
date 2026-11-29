@@ -1,0 +1,66 @@
+{
+  "items": [
+    {
+      "id": "0192f1c4-7b11-7401-9c4d-5b0e2a7f0401",
+      "modelId": "6650a1f0c2b4e8a1d3f00001",
+      "authorName": "Lucas F.",
+      "body": "Precisa de habilitação e emplacamento?",
+      "createdAt": "2026-11-02T10:00:00Z",
+      "answer": {
+        "body": "Sim, acima de 32 km/h é veículo automotor. Ajudamos com a documentação.",
+        "createdAt": "2026-11-02T11:00:00Z"
+      }
+    },
+    {
+      "id": "0192f1c4-7b11-7402-9c4d-5b0e2a7f0402",
+      "modelId": "6650a1f0c2b4e8a1d3f00001",
+      "authorName": "Carla M.",
+      "body": "Carrega em tomada comum?",
+      "createdAt": "2026-10-20T10:00:00Z",
+      "answer": {
+        "body": "Sim, o carregador acompanha a moto.",
+        "createdAt": "2026-10-20T10:30:00Z"
+      }
+    },
+    {
+      "id": "0192f1c4-7b11-7403-9c4d-5b0e2a7f0403",
+      "modelId": "6650a1f0c2b4e8a1d3f00001",
+      "authorName": "Bianca L.",
+      "body": "Tem na cor branca?",
+      "createdAt": "2026-10-01T10:00:00Z",
+      "answer": {
+        "body": "Tem, sob encomenda em 20 dias.",
+        "createdAt": "2026-10-01T12:00:00Z"
+      }
+    },
+    {
+      "id": "0192f1c4-7b11-7404-9c4d-5b0e2a7f0404",
+      "modelId": "6650a1f0c2b4e8a1d3f00002",
+      "authorName": "Diego L.",
+      "body": "Aceitam moto usada na troca?",
+      "createdAt": "2026-11-10T10:00:00Z",
+      "answer": {
+        "body": "Avaliamos sim, é só mandar fotos no WhatsApp.",
+        "createdAt": "2026-11-10T11:00:00Z"
+      }
+    },
+    {
+      "id": "0192f1c4-7b11-7405-9c4d-5b0e2a7f0405",
+      "modelId": "6650a1f0c2b4e8a1d3f00002",
+      "authorName": "Ana P.",
+      "body": "Já vem emplacada?",
+      "createdAt": "2026-11-05T10:00:00Z",
+      "answer": {
+        "body": "O emplacamento é feito antes da retirada; o custo é combinado no WhatsApp.",
+        "createdAt": "2026-11-05T10:40:00Z"
+      }
+    },
+    {
+      "id": "0192f1c4-7b11-7406-9c4d-5b0e2a7f0406",
+      "modelId": "6650a1f0c2b4e8a1d3f00002",
+      "authorName": "Marina C.",
+      "body": "Tem freio ABS?",
+      "createdAt": "2026-11-27T10:00:00Z"
+    }
+  ]
+}

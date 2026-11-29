@@ -1,0 +1,66 @@
+{
+  "_comment": "GET /models/{id}/reviews (itens publicados). O resumo vem de ratingDist do modelo.",
+  "items": [
+    {
+      "id": "0192f1c4-7a3e-7301-9c4d-5b0e2a7f0301",
+      "modelId": "6650a1f0c2b4e8a1d3f00001",
+      "authorName": "Marcos A.",
+      "rating": 5,
+      "title": "Reservei de manhã e retirei no sábado",
+      "comment": "Fiz a reserva pelo site, acertei o financiamento no WhatsApp e a loja cuidou do emplacamento. A moto veio revisada.",
+      "photos": [
+        {
+          "url": "img/placeholders/produto-1x1.svg",
+          "alt": "Foto 1 da avaliação de Marcos A."
+        },
+        {
+          "url": "img/placeholders/produto-1x1.svg",
+          "alt": "Foto 2 da avaliação de Marcos A."
+        }
+      ],
+      "verified": true,
+      "helpfulCount": 14,
+      "createdAt": "2026-10-12T15:00:00Z"
+    },
+    {
+      "id": "0192f1c4-7a3e-7302-9c4d-5b0e2a7f0302",
+      "modelId": "6650a1f0c2b4e8a1d3f00001",
+      "authorName": "Juliana R.",
+      "rating": 4,
+      "title": "Ótima para a cidade",
+      "comment": "Confortável e econômica no dia a dia. Só achei o banco do garupa um pouco curto.",
+      "photos": [],
+      "verified": true,
+      "helpfulCount": 6,
+      "createdAt": "2026-09-28T15:00:00Z",
+      "reply": {
+        "body": "Obrigado, Juliana! Temos banco com encosto como acessório.",
+        "createdAt": "2026-09-28T18:00:00Z"
+      }
+    },
+    {
+      "id": "0192f1c4-7a3e-7303-9c4d-5b0e2a7f0303",
+      "modelId": "6650a1f0c2b4e8a1d3f00001",
+      "authorName": "Paulo S.",
+      "rating": 3,
+      "title": "Autonomia menor na subida",
+      "comment": "Anda bem no plano, mas em ladeira a bateria cai mais rápido do que eu esperava.",
+      "photos": [],
+      "verified": true,
+      "helpfulCount": 2,
+      "createdAt": "2026-08-03T15:00:00Z"
+    },
+    {
+      "id": "0192f1c4-7a3e-7304-9c4d-5b0e2a7f0304",
+      "modelId": "6650a1f0c2b4e8a1d3f00002",
+      "authorName": "Rafael T.",
+      "rating": 5,
+      "title": "Econômica e fácil de pilotar",
+      "comment": "Uso todo dia para o trabalho. A loja avaliou minha moto usada na troca pelo WhatsApp e resolveu tudo rápido.",
+      "photos": [],
+      "verified": true,
+      "helpfulCount": 9,
+      "createdAt": "2026-10-30T15:00:00Z"
+    }
+  ]
+}

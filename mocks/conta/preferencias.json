@@ -1,0 +1,77 @@
+[
+  {
+    "type": "order_status",
+    "channel": "email",
+    "enabled": true
+  },
+  {
+    "type": "order_status",
+    "channel": "whatsapp",
+    "enabled": true
+  },
+  {
+    "type": "order_status",
+    "channel": "app",
+    "enabled": true
+  },
+  {
+    "type": "question_answer",
+    "channel": "email",
+    "enabled": true
+  },
+  {
+    "type": "question_answer",
+    "channel": "whatsapp",
+    "enabled": false
+  },
+  {
+    "type": "question_answer",
+    "channel": "app",
+    "enabled": true
+  },
+  {
+    "type": "review_reminder",
+    "channel": "email",
+    "enabled": true
+  },
+  {
+    "type": "review_reminder",
+    "channel": "whatsapp",
+    "enabled": false
+  },
+  {
+    "type": "review_reminder",
+    "channel": "app",
+    "enabled": false
+  },
+  {
+    "type": "promotions",
+    "channel": "email",
+    "enabled": false
+  },
+  {
+    "type": "promotions",
+    "channel": "whatsapp",
+    "enabled": false
+  },
+  {
+    "type": "promotions",
+    "channel": "app",
+    "enabled": false
+  },
+  {
+    "type": "new_login",
+    "channel": "email",
+    "enabled": true
+  },
+  {
+    "type": "new_login",
+    "channel": "whatsapp",
+    "enabled": false
+  },
+  {
+    "type": "new_login",
+    "channel": "app",
+    "enabled": false
+  }
+]

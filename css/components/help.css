@@ -1,0 +1,542 @@
+/* =========================================================
+   Páginas de ajuda (ajuda-como-comprar, ajuda-reservas, ajuda-privacidade)
+   Artboards "Ajuda", "Ajuda-Reservas" e "Ajuda-Privacidade" do canvas.
+   Celular primeiro: menu em pílulas com rolagem no topo e o card
+   "Ainda com dúvida?" no fim; no desktop, menu lateral fixo com o card embaixo.
+   ========================================================= */
+
+/* ---------- Faixa do topo ---------- */
+.help-hero {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-section);
+}
+
+.help-hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+}
+
+.help-hero .breadcrumb {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.help-hero__title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.help-hero__lead {
+  max-width: 720px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+
+/* ---------- Estrutura: menu + conteúdo ---------- */
+.help-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-block: var(--space-4) 72px;
+}
+
+.help-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* celular: fileira de pílulas com rolagem horizontal */
+.help-nav__list {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter) var(--space-1);
+  overflow-x: auto;
+  scrollbar-width: none; /* a rolagem continua; só some a barra cinza */
+  list-style: none;
+}
+
+.help-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-field);
+  border-radius: var(--radius);
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  font: 600 var(--text-sm) / 1 var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.help-nav__link:hover {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.help-nav__link[aria-current="page"] {
+  border-color: var(--color-bg-dark);
+  background: var(--color-bg-dark);
+  color: var(--color-text-on-dark);
+}
+
+.help-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+  max-width: 800px;
+}
+
+/* ---------- Blocos comuns (o .card mora em base.css) ---------- */
+.help-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.help-h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.help-h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.help-text {
+  font-size: var(--text-md);
+  line-height: 1.65;
+}
+
+.help-muted {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* grade que vira uma coluna no celular */
+.help-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.help-grid > .help-h2 {
+  grid-column: 1 / -1;
+}
+
+/* número em círculo vermelho (passos e linha do tempo) */
+.help-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font: 700 var(--text-lg) / 1 var(--font-title);
+}
+
+/* ---------- Como comprar ---------- */
+.help-step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+}
+
+.help-option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 22px;
+  border-top: 3px solid var(--color-accent);
+}
+
+.help-option--whatsapp {
+  border-top-color: var(--color-whatsapp);
+}
+
+.help-option__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.help-option .icon-circle {
+  width: 48px;
+  height: 48px;
+}
+
+.help-option--whatsapp .icon-circle {
+  background: var(--color-success-bg);
+  color: var(--color-whatsapp);
+}
+
+.help-option .help-h3 {
+  font-size: var(--text-lg);
+}
+
+.help-option .help-text {
+  font-size: 15px;
+}
+
+.help-option__link,
+.help-option__note {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+}
+
+.help-option__link {
+  gap: 6px;
+  font-weight: 600;
+}
+
+.help-option__note {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+/* chips de pagamento: um pouco maiores que os da ficha técnica */
+.help-chips {
+  gap: var(--space-2);
+}
+
+.help-chips .chip {
+  padding: 6px 10px;
+  font-size: var(--text-xs);
+}
+
+.help-place {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 20px;
+}
+
+.help-place .help-h3 {
+  font: 700 var(--text-md) / 1.5 var(--font-body);
+}
+
+/* ---------- Perguntas frequentes: details/summary nativos ---------- */
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq .help-h2 {
+  margin-bottom: 6px;
+}
+
+.faq__item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: var(--space-2) 18px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+/* sinal de mais e menos feito em CSS */
+.faq__question::after {
+  content: "+";
+  flex: none;
+  color: var(--color-accent-text);
+  font: 600 22px / 1 var(--font-title);
+}
+
+.faq__item[open] .faq__question::after {
+  content: "–";
+}
+
+.faq__answer {
+  padding: 0 18px 18px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.faq__item[open] .faq__answer {
+  animation: fade-up 0.2s ease-out;
+}
+
+/* ---------- Reservas e prazos ---------- */
+.help-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+}
+
+.help-fact__value {
+  color: var(--color-accent-text);
+  font: 700 28px / 1.2 var(--font-title);
+}
+
+.help-fact__title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.help-fact .help-muted {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.timeline__item {
+  display: flex;
+  gap: 14px;
+}
+
+.timeline .help-number {
+  width: 32px;
+  height: 32px;
+  font-size: 15px;
+}
+
+.timeline__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+}
+
+.timeline__title {
+  font: 700 var(--text-md) / 1.5 var(--font-body);
+}
+
+.deadlines {
+  padding: var(--space-1) 22px var(--space-2);
+}
+
+.deadlines .help-h2 {
+  padding: var(--space-4) 0 var(--space-3);
+}
+
+.deadlines__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 14px 0;
+  border-top: 1px solid var(--color-border);
+  font-size: 15px;
+}
+
+.deadlines__row dd {
+  font-weight: 700;
+  text-align: right;
+}
+
+.help-note {
+  padding: 14px var(--space-4);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  background: var(--color-accent-subtle);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* ---------- Privacidade ---------- */
+.help-updated {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.toc {
+  padding: var(--space-4) 20px;
+}
+
+.toc__title {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.toc__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 20px;
+  list-style: none;
+}
+
+.toc__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.toc__link:hover {
+  text-decoration: underline;
+}
+
+.policy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* o cabeçalho é fixo: a âncora não fica escondida atrás dele */
+  scroll-margin-top: calc(var(--header-h) + var(--space-5));
+}
+
+.policy .help-h2 {
+  font-size: 20px;
+}
+
+.policy__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 20px;
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+
+.help-dpo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 20px;
+  background: var(--color-bg-section);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* ---------- "Ainda com dúvida?" ---------- */
+.help-contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 20px;
+}
+
+.help-contact .help-muted {
+  font-size: var(--text-sm);
+}
+
+.help-contact--side {
+  display: none; /* no celular o card fica no fim do conteúdo */
+}
+
+/* ---------- Telas maiores ---------- */
+@media (min-width: 768px) {
+  .help-hero__inner {
+    padding-block: var(--space-7);
+  }
+
+  .help-hero__title {
+    font-size: var(--text-2xl);
+  }
+
+  .help-hero__lead {
+    font-size: var(--text-lg);
+  }
+
+  .help-grid--steps,
+  .help-grid--facts {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  }
+
+  .help-grid--pair {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .help-layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+    padding-top: var(--space-7);
+  }
+
+  /* menu lateral fixo enquanto a página rola */
+  .help-aside {
+    position: sticky;
+    top: calc(var(--header-h) + 44px);
+    flex: 0 0 260px;
+  }
+
+  .help-nav {
+    overflow: hidden;
+    padding: var(--space-2) 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-bg-surface);
+  }
+
+  .help-nav__list {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .help-nav__link {
+    display: flex;
+    min-height: 48px;
+    border: 0;
+    border-left: 3px solid transparent;
+    border-radius: 0;
+    background: none;
+    font-size: 15px;
+  }
+
+  .help-nav__link:hover {
+    background: var(--color-bg-section);
+  }
+
+  .help-nav__link[aria-current="page"] {
+    border-left-color: var(--color-accent);
+    background: var(--color-accent-subtle);
+    color: var(--color-accent-text);
+  }
+
+  .help-contact--side {
+    display: flex;
+  }
+
+  .help-contact--end {
+    display: none;
+  }
+}

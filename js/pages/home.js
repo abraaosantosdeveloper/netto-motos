@@ -1,26 +1,32 @@
-// Página inicial
+// Página inicial: destaques, contagens por tipo e por categoria vêm de GET /home.
 import { http } from '../lib/http.js';
+import { plural } from '../lib/format.js';
 import { loadProductList } from '../components/product-list.js';
-import { updateCartBadge } from '../components/cart-badge.js';
-import { showToast } from '../components/toast.js';
-import { initSearchDialog } from '../components/search-dialog.js';
-import { initAdminEntry } from '../components/admin-entry.js';
+import { initSiteHeader } from '../components/site-header.js';
 
 const featured = document.getElementById('best-sellers');
-let cartQuantity = 0;
 
-// Um único ouvinte na grade, em vez de um por botão
-featured.addEventListener('click', (event) => {
-  const button = event.target.closest('.product-card__add');
-  if (!button) return;
+/** Links e contadores das categorias: o HTML marca cada um pelo ícone da categoria. */
+function applyHome(home) {
+  const byIcon = new Map((home.categories ?? []).map((c) => [c.icon, c]));
+  document.querySelectorAll('[data-category-icon]').forEach((link) => {
+    const category = byIcon.get(link.dataset.categoryIcon);
+    if (!category) return;
+    link.href = `./catalogo.html?category=${encodeURIComponent(category.id)}`;
+    const count = link.querySelector('[data-category-count]');
+    if (count) count.textContent = plural(category.count, 'modelo', 'modelos');
+  });
+  document.querySelectorAll('[data-type-count]').forEach((el) => {
+    const count = home.typeCounts?.[el.dataset.typeCount];
+    if (count != null) el.firstChild.textContent = `Ver ${plural(count, 'modelo', 'modelos')}`;
+  });
+  const delivered = document.querySelector('[data-delivered]');
+  if (delivered && home.stats?.delivered) delivered.textContent = `${home.stats.delivered}+`;
+}
 
-  // TODO(US: carrinho): POST /cart/items com o modelId e a cor; por enquanto só simula
-  cartQuantity += 1;
-  updateCartBadge(cartQuantity);
-  showToast({ title: 'Moto adicionada ao carrinho', text: 'Escolha a cor e finalize quando quiser.' });
+initSiteHeader();
+loadProductList(featured, async () => {
+  const home = await http.get('/home');
+  applyHome(home);
+  return { items: home.featured };
 });
-
-initSearchDialog();
-initAdminEntry();
-updateCartBadge(cartQuantity);
-loadProductList(featured, () => http.get('/models?status=published&sort=most_viewed&size=8'));

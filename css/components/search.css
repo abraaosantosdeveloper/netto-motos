@@ -103,6 +103,61 @@ html:has(.search-dialog[open]) {
   overflow: hidden;
 }
 
+/* ---------- Sugestões (GET /search/suggest) ---------- */
+.search--suggest {
+  position: relative;
+}
+
+.search-suggest {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  max-height: 360px;
+  margin: 0;
+  padding: var(--space-1) 0;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-card);
+  list-style: none;
+}
+
+.search-suggest[hidden] {
+  display: none;
+}
+
+.search-suggest__option {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+}
+
+.search-suggest__option:hover,
+.search-suggest__option[aria-selected="true"] {
+  background: var(--color-accent-subtle);
+}
+
+.search-suggest__title {
+  font-weight: 600;
+}
+
+.search-suggest__meta,
+.search-suggest__empty {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.search-suggest__empty {
+  padding: var(--space-3) var(--space-4);
+}
+
 /* ---------- Tablet e desktop ---------- */
 @media (min-width: 768px) {
   .search--header {

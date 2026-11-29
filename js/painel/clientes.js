@@ -1,105 +1,125 @@
-// Clientes: lista com busca e ficha do cliente (compras, totais e observações).
+// Clientes: lista com busca (GET /admin/customers?q=) e ficha do cliente
+// (GET /admin/customers/{id}) com totais, compras e a observação interna,
+// salva com PUT /admin/customers/{id}/note + If-Match.
 import { cloneTemplate, setText } from '../lib/dom.js';
 import { formatBRL, formatDayMonth, formatMonthYear, plural } from '../lib/format.js';
-import { state, ORDER_STATUS, customerOrders, confirmPayment } from './store.js';
+import { reportApiError } from '../components/api-feedback.js';
+import { showToast } from '../components/toast.js';
+import { state, ORDER_STATUS, ORDER_KIND, loadCustomers, getCustomer, saveCustomerNote } from './store.js';
+import { openPayment } from './pedidos.js';
 
 const listEl = document.getElementById('customers');
 const emptyEl = document.getElementById('customers-empty');
 const searchEl = document.getElementById('bc');
 const detailOrdersEl = document.getElementById('cd-orders');
+const noteForm = document.getElementById('note-form');
 
-let currentId = null;
+let current = null; // { customer, etag }
+let searchTimer = null;
 
 function initials(name) {
   const parts = name.trim().split(/\s+/);
   return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
 }
 
-function normalize(text) {
-  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+export function renderClientes() {
+  emptyEl.hidden = state.customers.length > 0;
+  listEl.replaceChildren(...state.customers.map((c) => {
+    const row = cloneTemplate('customer-tpl');
+    row.href = `#clientes/${encodeURIComponent(c.id)}`;
+    setText(row, '.customer__initials', initials(c.name));
+    setText(row, '.customer__name', c.name);
+    const last = c.lastOrderAt ? formatDayMonth(c.lastOrderAt) : '—';
+    setText(row, '.customer__meta', `${c.interest ? `Interesse: ${c.interest} · ` : ''}${plural(c.ordersCount, 'pedido', 'pedidos')} · último em ${last}`);
+    setText(row, '.customer__total', formatBRL(c.totalSpentCents));
+    setText(row, '.customer__pending', c.pendingCount ? `${c.pendingCount} a confirmar` : '');
+    return row;
+  }));
 }
 
-/** Totais do cliente: cancelados e reservas expiradas não contam. */
-function summary(customer) {
-  const orders = customerOrders(customer);
-  const counted = orders.filter((o) => o.status !== 'cancel' && o.status !== 'expirada');
-  const total = counted.reduce((sum, o) => sum + Number(o.total), 0);
-  return {
-    orders,
-    total,
-    pending: orders.filter((o) => o.status === 'aguard').length,
-    ticket: orders.length ? total / orders.length : null,
-  };
+/**
+ * Abre a ficha do cliente. Toda leitura de cliente no painel vai para o audit_log da API.
+ * @returns {Promise<string|null>} o nome (para o título) ou null se não existe
+ */
+export async function renderCliente(id) {
+  const status = noteForm.querySelector('[data-note-saved]');
+  status.textContent = '';
+  noteForm.querySelector('.form-error').hidden = true;
+  try {
+    const { data: c, etag } = await getCustomer(id);
+    current = { customer: c, etag };
+    setText(document, '#cd-initials', initials(c.name));
+    setText(document, '#cd-name', c.name);
+    setText(document, '#cd-contact', `${c.phone} · ${c.email}`);
+    setText(document, '#cd-interest', `${c.interest ? `Interesse: ${c.interest} · ` : ''}cliente desde ${formatMonthYear(c.createdAt)}`);
+    document.getElementById('cd-whatsapp').href = `https://wa.me/55${c.phone.replace(/\D/g, '')}`;
+
+    const counted = c.history.filter((o) => !['cancelled', 'expired', 'awaiting_payment'].includes(o.status));
+    setText(document, '#cd-total', formatBRL(c.totalSpentCents));
+    setText(document, '#cd-count', String(c.ordersCount));
+    setText(document, '#cd-ticket', counted.length ? formatBRL(Math.round(c.totalSpentCents / counted.length)) : '—');
+    setText(document, '#cd-reviews', String(c.reviewsCount ?? 0));
+    setText(document, '#hc', `O que ${c.name.split(' ')[0]} comprou`);
+
+    detailOrdersEl.replaceChildren(...c.history.map((o) => {
+      const row = cloneTemplate('customer-order-tpl');
+      row.dataset.id = o.id ?? '';
+      const st = ORDER_STATUS[o.status];
+      setText(row, '.customer-order__title', `#${o.code} · ${formatDayMonth(o.createdAt)}`);
+      setText(row, '.customer-order__items', `${ORDER_KIND[o.kind] ?? ''} · ${o.title}`);
+      setText(row, '.customer-order__total', formatBRL(o.totalCents));
+      const badge = row.querySelector('.customer-order__status');
+      badge.textContent = st.label;
+      badge.classList.add(`badge--${st.tone}`);
+      row.querySelector('[data-action="pay"]').hidden = o.status !== 'awaiting_payment' || !o.id;
+      return row;
+    }));
+    noteForm.elements.namedItem('body').value = c.note?.body ?? '';
+    return c.name;
+  } catch (error) {
+    if (error.status === 404) return null;
+    reportApiError(error, { title: 'Não foi possível abrir o cliente' });
+    return 'Cliente';
+  }
 }
 
 export function findCustomer(id) {
   return state.customers.find((c) => c.id === id) ?? null;
 }
 
-export function renderClientes() {
-  const query = normalize(searchEl.value.trim());
-  const digits = query.replace(/\D/g, '');
-  const customers = state.customers.filter((c) => !query ||
-    normalize(`${c.name} ${c.email} ${c.interest}`).includes(query) ||
-    (digits && c.phone.replace(/\D/g, '').includes(digits)));
-
-  emptyEl.hidden = customers.length > 0;
-  listEl.replaceChildren(...customers.map((c) => {
-    const s = summary(c);
-    const row = cloneTemplate('customer-tpl');
-    row.href = `#clientes/${encodeURIComponent(c.id)}`;
-    setText(row, '.customer__initials', initials(c.name));
-    setText(row, '.customer__name', c.name);
-    const last = s.orders.length ? formatDayMonth(s.orders[0].date) : '—';
-    setText(row, '.customer__meta', `Interesse: ${c.interest} · ${plural(s.orders.length, 'pedido', 'pedidos')} · último em ${last}`);
-    setText(row, '.customer__total', formatBRL(s.total));
-    setText(row, '.customer__pending', s.pending ? `${s.pending} a confirmar` : '');
-    return row;
-  }));
-}
-
-/** @param {string} id */
-export function renderCliente(id) {
-  const c = findCustomer(id);
-  if (!c) return;
-  if (currentId !== id) document.getElementById('obs').value = ''; // TODO(US: clientes): GET/PUT da observação
-  currentId = id;
-
-  const s = summary(c);
-  setText(document, '#cd-initials', initials(c.name));
-  setText(document, '#cd-name', c.name);
-  setText(document, '#cd-contact', `${c.phone} · ${c.email}`);
-  setText(document, '#cd-interest', `Interesse: ${c.interest} · cliente desde ${formatMonthYear(c.since)}`);
-  document.getElementById('cd-whatsapp').href = `https://wa.me/55${c.phone.replace(/\D/g, '')}`;
-
-  setText(document, '#cd-total', formatBRL(s.total));
-  setText(document, '#cd-count', String(s.orders.length));
-  setText(document, '#cd-ticket', s.ticket == null ? '—' : formatBRL(s.ticket));
-  setText(document, '#cd-reviews', String(c.reviews));
-  setText(document, '#hc', `O que ${c.name.split(' ')[0]} comprou`);
-
-  detailOrdersEl.replaceChildren(...s.orders.map((o) => {
-    const row = cloneTemplate('customer-order-tpl');
-    row.dataset.id = o.id;
-    const status = ORDER_STATUS[o.status];
-    setText(row, '.customer-order__title', `${o.id} · ${formatDayMonth(o.date)}`);
-    setText(row, '.customer-order__items', o.summary);
-    setText(row, '.customer-order__total', formatBRL(o.total));
-    const badge = row.querySelector('.customer-order__status');
-    badge.textContent = status.label;
-    badge.classList.add(`badge--${status.tone}`);
-    row.querySelector('[data-action="pay"]').hidden = o.status !== 'aguard';
-    return row;
-  }));
-}
-
 export function initClientes() {
-  searchEl.addEventListener('input', renderClientes);
+  searchEl.addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      loadCustomers(searchEl.value.trim()).catch((error) => reportApiError(error, { title: 'Busca indisponível' }));
+    }, 300);
+  });
+
+  // "Confirmar pagamento" na ficha leva para Pedidos com a escolha da forma de pagamento aberta
   detailOrdersEl.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-action="pay"]');
     if (!btn) return;
-    const order = state.orders.find((o) => o.id === btn.closest('[data-id]').dataset.id);
-    // TODO(US: painel pedidos): abrir a escolha da forma de pagamento, como em Pedidos
-    confirmPayment(order.id, { method: 'Pix', amount: order.total });
+    openPayment(btn.closest('[data-id]').dataset.id);
+    location.hash = '#pedidos';
+  });
+
+  noteForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!current) return;
+    const error = noteForm.querySelector('.form-error');
+    const status = noteForm.querySelector('[data-note-saved]');
+    const button = noteForm.querySelector('[type="submit"]');
+    error.hidden = true;
+    status.textContent = '';
+    button.disabled = true;
+    try {
+      current.etag = await saveCustomerNote(current.customer.id, noteForm.elements.namedItem('body').value.trim(), current.etag);
+      status.textContent = '✓ Observação salva';
+    } catch (err) {
+      reportApiError(err, { form: noteForm, button, inline: error, title: 'Observação não salva' });
+      if (err?.status === 412) showToast({ type: 'error', title: 'Recarregue a ficha', text: 'Outra pessoa da equipe salvou uma observação antes.' });
+    } finally {
+      if (!button.hasAttribute('aria-disabled')) button.disabled = false;
+    }
   });
 }
