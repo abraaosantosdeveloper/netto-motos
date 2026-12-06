@@ -5,550 +5,230 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' https://api.nettomotos.com.br; form-action 'self'; base-uri 'self'; object-src 'none'" />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Painel do lojista · Netto Motos</title>
+    <title>Painel de veículos · Netto Motos</title>
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#1B1F2A" />
 
     <!-- Fontes: Google Fonts só no desenvolvimento. Antes de produção, servir os woff2 pelo próprio domínio (guia §8.2). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
-    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" />
 
     <link rel="stylesheet" href="./css/painel.css" />
     <script type="module" src="./js/pages/painel.js"></script>
   </head>
 
-  <body class="painel-page" data-auth="pending">
+  <body class="admin-page" data-auth="pending">
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <div class="painel">
-      <!-- ================= Menu lateral (desktop) ================= -->
-      <nav class="painel-sidebar" aria-label="Painel">
-        <a href="./" class="painel-brand">
-          <svg class="logo" role="img" aria-label="Netto Motos"><use href="./img/logo.svg#logo" /></svg>
-          <span class="painel-brand__caption">Painel do lojista</span>
+    <header class="panel-header">
+      <div class="container panel-header__bar">
+        <a href="./" class="logo-link" aria-label="Netto Motos — ver a loja">
+          <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
         </a>
-        <div class="painel-nav">
-          <a class="painel-nav__item" href="#geral" data-nav="geral">Visão geral</a>
-          <a class="painel-nav__item" href="#pedidos" data-nav="pedidos">Pedidos<span class="painel-nav__badge" data-pending-badge hidden></span></a>
-          <a class="painel-nav__item" href="#modelos" data-nav="modelos">Modelos</a>
-          <a class="painel-nav__item" href="#clientes" data-nav="clientes">Clientes</a>
-          <a class="painel-nav__item" href="#avaliacoes" data-nav="avaliacoes">Avaliações<span class="painel-nav__badge" data-reviews-badge hidden></span></a>
-          <a class="painel-nav__item" href="#perguntas" data-nav="perguntas">Perguntas<span class="painel-nav__badge" data-questions-badge hidden></span></a>
-          <a class="painel-nav__item" href="#configuracoes" data-nav="configuracoes" data-owner-only hidden>Configurações</a>
-        </div>
-        <a class="painel-nav__item painel-sidebar__store" href="./" target="_blank" rel="noopener">Ver a loja<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-external-link" /></svg><span class="sr-only"> (abre em nova aba)</span></a>
-      </nav>
-
-      <div class="painel-content">
-        <!-- ================= Barra do topo (celular) ================= -->
-        <header class="painel-topbar">
-          <a class="icon-btn painel-topbar__back" id="topbar-back" href="#clientes" aria-label="Voltar para clientes" hidden>
-            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-chevron-left" /></svg>
-          </a>
-          <span class="painel-topbar__text">
-            <span class="painel-topbar__caption">Netto Motos · Painel</span>
-            <span class="painel-topbar__title" data-view-title>Visão geral</span>
-          </span>
-        </header>
-
-        <!-- só esta área rola; menu lateral, barra do topo e abas ficam parados -->
-        <div class="painel-scroll" id="painel-scroll">
-        <main class="painel-main" id="conteudo" tabindex="-1">
-          <div class="painel-head">
-            <div>
-              <h1 class="painel-head__title" data-view-title>Visão geral</h1>
-              <span class="painel-head__meta"><span id="period-label">Novembro de 2026</span> · atualizado agora</span>
-            </div>
-            <label class="painel-period">
-              Período
-              <select id="period">
-                <option value="month">Este mês</option>
-                <option value="7d">Últimos 7 dias</option>
-                <option value="30d">Últimos 30 dias</option>
-                <option value="90d">Últimos 90 dias</option>
-                <option value="year">Este ano</option>
-              </select>
-            </label>
-          </div>
-
-          <p class="painel-loading" id="painel-loading" role="status">Carregando o painel…</p>
-
-          <!-- cliente (role customer) logado: o painel não abre -->
-          <section class="p-card p-card--pad painel-denied" data-denied hidden>
-            <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-lock" /></svg></span>
-            <h2 class="p-title">Acesso restrito</h2>
-            <p class="p-muted">O painel é só para a equipe da loja. Sua conta é de cliente.</p>
-            <div class="form-actions"><a class="btn btn--primary btn--sm" href="./conta.html">Ir para minha conta</a><a class="btn btn--outline btn--sm" href="./">Voltar para a loja</a></div>
-          </section>
-
-          <!-- ================= Visão geral ================= -->
-          <div class="painel-view" data-view="geral" hidden>
-            <nav class="painel-shortcuts" aria-label="Mais telas do painel">
-              <a class="btn btn--outline btn--sm" href="#avaliacoes">Avaliações</a>
-              <a class="btn btn--outline btn--sm" href="#perguntas">Perguntas</a>
-              <a class="btn btn--outline btn--sm" href="#configuracoes" data-owner-only hidden>Configurações</a>
-            </nav>
-            <section class="kpis" id="kpis" aria-label="Indicadores"></section>
-
-            <div class="p-row">
-              <section class="p-card p-card--pad revenue" aria-labelledby="ft">
-                <div class="section-head"><h2 id="ft" class="p-title">Faturamento</h2><span class="p-muted p-small">últimos 6 meses</span></div>
-                <div class="chart" id="chart" role="img"></div>
-                <div class="chart__months" id="chart-months" aria-hidden="true"></div>
-              </section>
-              <section class="p-card p-card--pad top-categories" aria-labelledby="ct">
-                <h2 id="ct" class="p-title">Categorias com mais vendas</h2>
-                <div id="categories"></div>
-              </section>
-            </div>
-
-            <section class="p-card p-card--clip" aria-labelledby="pm">
-              <div class="p-card__head"><h2 id="pm" class="p-title">Modelos mais vendidos</h2></div>
-              <div class="table-wrap">
-                <table class="p-table p-table--560">
-                  <thead><tr><th scope="col">#</th><th scope="col">Modelo</th><th scope="col">Tipo</th><th scope="col">Vendidas</th><th scope="col">Faturamento</th><th scope="col">Estoque</th></tr></thead>
-                  <tbody id="top-models"></tbody>
-                </table>
-              </div>
-            </section>
-
-            <section class="p-card p-card--clip" aria-labelledby="hv">
-              <div class="p-card__head">
-                <h2 id="hv" class="p-title">Histórico de vendas</h2>
-                <button type="button" class="btn btn--outline btn--sm" id="export-sales" data-owner-only hidden>Exportar planilha</button>
-              </div>
-              <div class="table-wrap">
-                <table class="p-table p-table--620">
-                  <thead><tr><th scope="col">Pedido</th><th scope="col">Data</th><th scope="col">Cliente</th><th scope="col">Moto</th><th scope="col">Pagamento</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
-                  <tbody id="sales-history"></tbody>
-                </table>
-              </div>
-            </section>
-          </div>
-
-          <!-- ================= Pedidos ================= -->
-          <div class="painel-view" data-view="pedidos" hidden>
-            <div class="seg-group" role="group" aria-label="Filtrar pedidos" id="order-filters">
-              <button type="button" class="seg" data-filter="pend" aria-pressed="true">Aguardando pagamento</button>
-              <button type="button" class="seg" data-filter="and" aria-pressed="false">Em andamento</button>
-              <button type="button" class="seg" data-filter="todos" aria-pressed="false">Todos</button>
-            </div>
-            <section class="p-card p-card--clip" aria-label="Pedidos" id="orders" aria-live="polite"></section>
-          </div>
-
-          <!-- ================= Modelos: lista ================= -->
-          <div class="painel-view" data-view="modelos" hidden>
-            <div class="p-toolbar">
-              <label class="sr-only" for="bm">Buscar modelo</label>
-              <input id="bm" class="p-search" type="search" placeholder="Buscar por modelo, marca ou categoria" autocomplete="off" />
-              <div class="seg-group seg-group--tight" role="group" aria-label="Filtrar por tipo" id="model-filters">
-                <button type="button" class="seg" data-filter="todos" aria-pressed="true">Todos</button>
-                <button type="button" class="seg" data-filter="electric" aria-pressed="false">Elétricas</button>
-                <button type="button" class="seg" data-filter="combustion" aria-pressed="false">A combustão</button>
-              </div>
-              <a class="btn btn--primary btn--sm" href="#modelos/novo">+ Cadastrar modelo</a>
-            </div>
-            <div class="p-status" role="status" id="model-saved" hidden></div>
-            <section class="p-card p-card--clip" aria-label="Modelos cadastrados">
-              <div class="table-wrap">
-                <table class="p-table p-table--720">
-                  <thead><tr><th scope="col">Modelo</th><th scope="col">Tipo</th><th scope="col">Ficha resumida</th><th scope="col">Preço</th><th scope="col">Estoque</th><th scope="col">Avaliações</th><th scope="col">Status</th></tr></thead>
-                  <tbody id="models"></tbody>
-                </table>
-              </div>
-              <p class="p-empty" id="models-empty" hidden>Nenhum modelo encontrado com esse filtro.</p>
-            </section>
-          </div>
-
-          <!-- ================= Modelos: cadastro ================= -->
-          <div class="painel-view" data-view="modelos/novo" hidden>
-            <a class="p-back" href="#modelos">‹ Todos os modelos</a>
-            <form class="model-form" id="model-form" novalidate>
-              <fieldset class="p-card p-card--pad">
-                <legend class="p-title">Tipo de motocicleta</legend>
-                <div class="type-options">
-                  <label class="type-option">
-                    <input class="sr-only" type="radio" name="type" value="electric" checked />
-                    <span class="type-option__icon"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-electric" /></svg></span>
-                    <span class="type-option__text">
-                      <span class="type-option__name">Elétrica</span>
-                      <span class="type-option__desc">Pede voltagem e velocidade máxima.</span>
-                    </span>
-                  </label>
-                  <label class="type-option">
-                    <input class="sr-only" type="radio" name="type" value="combustion" />
-                    <span class="type-option__icon"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-combustion" /></svg></span>
-                    <span class="type-option__text">
-                      <span class="type-option__name">A combustão</span>
-                      <span class="type-option__desc">Pede cilindrada, potência, torque, tanque, autonomia e mais.</span>
-                    </span>
-                  </label>
-                </div>
-                <span class="p-hint">Trocar o tipo muda as características pedidas abaixo. Título, descrição, fotos e avaliações valem para os dois.</span>
-              </fieldset>
-
-              <section class="p-card p-card--pad" aria-labelledby="mf-geral">
-                <h2 class="p-title" id="mf-geral">Informações gerais</h2>
-                <div class="form-grid">
-                  <label class="fld form-grid__full">Título do anúncio *
-                    <input type="text" name="title" required maxlength="120" placeholder="Moto elétrica [Modelo] 3000W" />
-                    <span class="p-hint">Como aparece na loja. Ex.: marca, modelo e versão.</span>
-                  </label>
-                  <label class="fld">Marca *
-                    <select name="brandId" id="mf-brand" required></select>
-                  </label>
-                  <label class="fld">Categoria *
-                    <select name="categoryId" id="mf-category" required></select>
-                  </label>
-                  <label class="fld">Ano / modelo<input type="text" name="modelYear" value="2026/2026" maxlength="9" /></label>
-                  <label class="fld">Preço (R$) *<input type="text" name="priceCents" inputmode="decimal" required placeholder="0,00" /></label>
-                  <label class="fld form-grid__full">Descrição *
-                    <textarea name="description" required placeholder="Para quem é indicada, uso na cidade ou na estrada, itens inclusos e garantia."></textarea>
-                  </label>
-                </div>
-              </section>
-
-              <section class="p-card p-card--pad p-card--gap12" aria-labelledby="mf-fotos">
-                <div class="section-head"><h2 class="p-title" id="mf-fotos">Fotos</h2><span class="p-hint">Até 12 fotos · JPG, PNG ou WebP · a primeira é a capa</span></div>
-                <div class="photos">
-                  <div class="photo-tile"><img src="./img/placeholders/produto-4x3.svg" alt="Foto padrão do anúncio" width="160" height="120" /><span class="badge badge--dark">Capa</span></div>
-                </div>
-                <span class="p-hint">O envio de fotos chega com a integração de imagens. Até lá, o anúncio usa a foto padrão.</span>
-              </section>
-
-              <section class="p-card p-card--pad spec-section" data-specs="electric" aria-labelledby="mf-el">
-                <div><h2 class="p-title" id="mf-el">Características · Elétrica</h2><span class="p-hint">Motos elétricas pedem só estas duas informações.</span></div>
-                <fieldset class="spec-fields">
-                <div class="form-grid">
-                  <label class="fld">Voltagem (V) *
-                    <select name="voltageV" required>
-                      <option value="48">48 V</option><option value="60">60 V</option><option value="72" selected>72 V</option><option value="96">96 V</option>
-                    </select>
-                  </label>
-                  <label class="fld">Velocidade máxima (km/h) *<input type="text" name="topSpeedKmh" inputmode="numeric" required placeholder="85" /></label>
-                </div>
-                </fieldset>
-              </section>
-
-              <section class="p-card p-card--pad spec-section" data-specs="combustion" aria-labelledby="mf-cb" hidden>
-                <div><h2 class="p-title" id="mf-cb">Características · A combustão</h2><span class="p-hint">Campos com * são obrigatórios; os demais aparecem na ficha técnica quando preenchidos.</span></div>
-                <fieldset class="spec-fields" disabled>
-                <div class="form-grid form-grid--200">
-                  <label class="fld">Cilindrada (cc) *<input type="text" name="displacementCc" inputmode="numeric" required placeholder="160" /></label>
-                  <label class="fld">Potência (cv) *<input type="text" name="powerHp" inputmode="decimal" required placeholder="15" /></label>
-                  <label class="fld">Torque (kgf·m)<input type="text" name="torqueKgfm" inputmode="decimal" placeholder="1,4" /></label>
-                  <label class="fld">Velocidade máxima (km/h) *<input type="text" name="topSpeedKmh" inputmode="numeric" required placeholder="115" /></label>
-                  <label class="fld">Tanque (litros) *<input type="text" name="tankL" id="mf-tank" inputmode="decimal" required placeholder="14" /></label>
-                  <label class="fld">Consumo médio (km/L)<input type="text" name="consumptionKmL" id="mf-consumption" inputmode="decimal" placeholder="40" /></label>
-                  <label class="fld">Autonomia (km)
-                    <input type="text" name="rangeKm" id="mf-range" class="fld__calc" inputmode="numeric" placeholder="560" />
-                    <span class="p-hint">Calculada: tanque × consumo. Pode editar.</span>
-                  </label>
-                  <label class="fld">Câmbio<select name="transmission"><option>5 marchas</option><option>6 marchas</option><option>Automático (CVT)</option></select></label>
-                  <label class="fld">Partida<select name="starter"><option>Elétrica</option><option>Elétrica e pedal</option><option>Pedal</option></select></label>
-                  <label class="fld">Refrigeração<select name="cooling"><option>Ar</option><option>Líquida</option><option>Óleo</option></select></label>
-                  <label class="fld">Freios<select name="brakes"><option>CBS</option><option>ABS</option><option>Tambor</option><option>Disco</option></select></label>
-                  <label class="fld">Combustível<select name="fuel"><option>Flex</option><option>Gasolina</option></select></label>
-                </div>
-                </fieldset>
-              </section>
-
-              <section class="p-card p-card--pad" aria-labelledby="mf-cores">
-                <h2 class="p-title" id="mf-cores">Cores e estoque</h2>
-                <span class="p-hint">Unidades em estoque por cor. Sem unidade, a loja mostra "Sob encomenda" com o prazo informado.</span>
-                <div id="colors" class="colors-list"></div>
-                <button type="button" class="btn btn--outline btn--sm p-self-start" id="add-color">+ Adicionar cor</button>
-              </section>
-
-              <section class="p-card reviews-note">
-                <span class="reviews-note__star" aria-hidden="true">★</span>
-                <span><strong>Avaliações</strong> aparecem na página do modelo depois que clientes compram e são moderadas pela loja. Não precisam ser cadastradas aqui.</span>
-              </section>
-
-              <p class="form-error" role="alert" data-model-error hidden></p>
-              <div class="form-actions">
-                <button type="submit" class="btn btn--primary btn--sm" value="published">Publicar modelo</button>
-                <button type="submit" class="btn btn--outline btn--sm" value="draft" formnovalidate>Salvar rascunho</button>
-                <a class="btn btn--outline btn--sm" href="#modelos">Cancelar</a>
-                <button type="button" class="btn btn--danger btn--sm" data-archive hidden>Arquivar modelo</button>
-              </div>
-            </form>
-          </div>
-
-          <!-- ================= Clientes: lista ================= -->
-          <div class="painel-view" data-view="clientes" hidden>
-            <div class="p-toolbar">
-              <label class="sr-only" for="bc">Buscar cliente</label>
-              <input id="bc" class="p-search" type="search" placeholder="Buscar por nome, CPF, telefone ou modelo" autocomplete="off" />
-            </div>
-            <section class="p-card p-card--clip" aria-label="Clientes">
-              <div id="customers"></div>
-              <p class="p-empty" id="customers-empty" hidden>Nenhum cliente encontrado.</p>
-            </section>
-          </div>
-
-          <!-- ================= Clientes: detalhe ================= -->
-          <div class="painel-view" data-view="clientes/detalhe" hidden>
-            <a class="p-back painel-desktop-only" href="#clientes">‹ Todos os clientes</a>
-            <section class="p-card customer-head">
-              <div class="customer-head__who">
-                <span class="avatar avatar--lg" id="cd-initials"></span>
-                <div class="customer-head__text">
-                  <h2 class="customer-head__name" id="cd-name"></h2>
-                  <span class="p-muted p-small" id="cd-contact"></span>
-                  <span class="p-muted p-small" id="cd-interest"></span>
-                </div>
-              </div>
-              <a class="btn btn--whatsapp btn--sm" id="cd-whatsapp" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
-            </section>
-            <div class="stats">
-              <div class="p-card stat"><span class="stat__label">Total gasto</span><strong class="stat__value" id="cd-total"></strong></div>
-              <div class="p-card stat"><span class="stat__label">Pedidos</span><strong class="stat__value" id="cd-count"></strong></div>
-              <div class="p-card stat"><span class="stat__label">Ticket médio</span><strong class="stat__value" id="cd-ticket"></strong></div>
-              <div class="p-card stat"><span class="stat__label">Avaliações feitas</span><strong class="stat__value" id="cd-reviews"></strong></div>
-            </div>
-            <section class="p-card p-card--clip" aria-labelledby="hc">
-              <div class="p-card__head"><h2 id="hc" class="p-title"></h2></div>
-              <div id="cd-orders"></div>
-            </section>
-            <section class="p-card p-card--pad notes">
-              <h2 class="p-title">Observações internas</h2>
-              <label class="sr-only" for="obs">Observação sobre o cliente</label>
-              <form class="notes__form" id="note-form">
-                <textarea id="obs" name="body" class="p-textarea" rows="3" maxlength="2000" placeholder="Ex.: quer simular financiamento em 36x; tem moto usada para dar na troca"></textarea>
-                <span class="p-hint">Só a equipe da loja vê.</span>
-                <p class="form-error" role="alert" hidden></p>
-                <div class="form-actions"><button type="submit" class="btn btn--primary btn--sm">Salvar observação</button><span class="p-hint" role="status" data-note-saved></span></div>
-              </form>
-            </section>
-          </div>
-
-          <!-- ================= Avaliações (moderação) ================= -->
-          <div class="painel-view" data-view="avaliacoes" hidden>
-            <p class="p-muted">Avaliações de clientes que receberam a moto. Só aparecem na loja depois de publicadas.</p>
-            <section class="mod-list" id="reviews-list" aria-label="Avaliações para moderar" aria-busy="true">
-              <div class="p-card p-card--pad" aria-hidden="true"><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div><div class="skeleton skeleton--line"></div></div>
-            </section>
-          </div>
-
-          <!-- ================= Perguntas (respostas) ================= -->
-          <div class="painel-view" data-view="perguntas" hidden>
-            <p class="p-muted">Perguntas sem resposta. A resposta aparece na página da moto e o cliente é avisado.</p>
-            <section class="mod-list" id="questions-list" aria-label="Perguntas sem resposta" aria-busy="true">
-              <div class="p-card p-card--pad" aria-hidden="true"><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div></div>
-            </section>
-          </div>
-
-          <!-- ================= Configurações da loja (só owner) ================= -->
-          <div class="painel-view" data-view="configuracoes" hidden>
-            <form class="p-card p-card--pad settings-form" id="settings-form" novalidate aria-busy="true">
-              <h2 class="p-title">Prazos e limites</h2>
-              <div class="form-grid">
-                <label class="fld">Reserva prende a moto por (horas)<input type="number" name="reservationHoldHours" min="1" max="168" required /></label>
-                <label class="fld">Pedido pelo WhatsApp prende por (horas)<input type="number" name="whatsappHoldHours" min="1" max="168" required /></label>
-                <label class="fld">Pedidos em aberto por cliente<input type="number" name="maxOpenOrdersPerCustomer" min="1" max="10" required /></label>
-              </div>
-              <h2 class="p-title">Contato e endereço</h2>
-              <div class="form-grid">
-                <label class="fld">WhatsApp da loja<input type="text" name="whatsappNumber" inputmode="numeric" pattern="55[0-9]{10,11}" required /><span class="p-hint">Só dígitos, com 55 e DDD. Ex.: 5581900000000</span></label>
-                <label class="fld">Horário de atendimento<input type="text" name="storeHours" maxlength="120" required /></label>
-                <label class="fld form-grid__full">Endereço da loja<input type="text" name="address" maxlength="200" required /></label>
-              </div>
-              <p class="form-error" role="alert" hidden></p>
-              <div class="form-actions"><button type="submit" class="btn btn--primary btn--sm">Salvar configurações</button><span class="p-hint" role="status" data-settings-saved></span></div>
-            </form>
-          </div>
-        </main>
-        </div>
-
-        <!-- ================= Abas (celular) ================= -->
-        <nav class="painel-tabs" aria-label="Painel">
-          <a class="painel-tab" href="#geral" data-nav="geral"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-dashboard" /></svg>Visão geral</a>
-          <a class="painel-tab" href="#pedidos" data-nav="pedidos"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-orders" /></svg>Pedidos</a>
-          <a class="painel-tab" href="#modelos" data-nav="modelos"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-motorcycle" /></svg>Modelos</a>
-          <a class="painel-tab" href="#clientes" data-nav="clientes"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-users" /></svg>Clientes</a>
-        </nav>
+        <span class="panel-header__caption">Painel</span>
+        <span class="panel-header__links">
+          <a href="./">Ver loja</a>
+          <button type="button" id="sign-out">Sair</button>
+        </span>
       </div>
-    </div>
+    </header>
+
+    <main id="conteudo" class="container panel-main" tabindex="-1">
+      <!-- ================= Lista de veículos ================= -->
+      <section class="panel-view" id="view-list" aria-labelledby="list-title">
+        <div class="panel-head">
+          <div class="panel-head__text">
+            <h1 class="panel-head__title" id="list-title">Veículos</h1>
+            <span class="panel-head__sub" id="summary" aria-live="polite">Carregando…</span>
+          </div>
+          <button type="button" class="btn btn--primary" id="new-vehicle"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-plus" /></svg>Cadastrar veículo</button>
+        </div>
+
+        <p class="notice" id="notice" role="status" hidden></p>
+
+        <div class="panel-toolbar">
+          <label class="panel-search"><span class="sr-only">Buscar no estoque</span><input type="search" id="panel-q" placeholder="Buscar marca ou modelo" autocomplete="off" /></label>
+        </div>
+
+        <div class="panel-filterbar">
+          <button type="button" class="filter-bar__chips" data-open-filters aria-haspopup="dialog"><ul class="applied" id="panel-applied" role="list"></ul></button>
+          <button type="button" class="filter-bar__btn" data-open-filters aria-haspopup="dialog" aria-label="Abrir filtros"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-filter" /></svg></button>
+        </div>
+
+        <!-- desktop: tabela -->
+        <div class="card" id="table-wrap">
+          <table class="vtable">
+            <thead>
+              <tr><th scope="col">Veículo</th><th scope="col">Ano · km</th><th scope="col">Preço</th><th scope="col">WhatsApp (30 dias)</th><th scope="col">Situação</th><th scope="col"><span class="sr-only">Ações</span></th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <!-- celular: cartões -->
+        <ul class="vcards" id="cards" role="list"></ul>
+        <p class="card panel-empty" id="list-empty" hidden>Nenhum veículo com esses filtros.</p>
+      </section>
+
+      <!-- ================= Cadastro e edição ================= -->
+      <section class="panel-view" id="view-form" aria-labelledby="form-title" hidden>
+        <button type="button" class="back-btn" id="back-to-list">← Voltar para veículos</button>
+        <div class="form-head">
+          <span class="eyebrow" id="form-eyebrow">Novo veículo</span>
+          <h1 class="panel-head__title" id="form-title">Cadastrar veículo</h1>
+        </div>
+
+        <form class="form-layout" id="vehicle-form" novalidate>
+          <p class="form-error" role="alert" id="form-error" hidden></p>
+          <div class="form-col">
+            <section class="card panel-card" aria-labelledby="tipo-h">
+              <h2 id="tipo-h">Tipo</h2>
+              <div class="type-row">
+                <label class="field">Tipo de veículo<select name="kind"><option value="moto">Moto</option><option value="carro">Carro</option></select></label>
+                <div class="group" id="g-powertrain"><label class="field">Motorização<select name="powertrain"><option value="combustao">A combustão</option><option value="eletrica">Elétrica</option></select></label></div>
+              </div>
+              <ul class="chips" role="list"><li class="applied__chip" id="type-chip"></li></ul>
+            </section>
+
+            <section class="card panel-card" aria-labelledby="dados-h">
+              <h2 id="dados-h">Dados do veículo</h2>
+              <div class="grid-2">
+                <label class="field">Marca<input name="brand" autocomplete="off" /></label><label class="field">Modelo<input name="model" autocomplete="off" /></label>
+                <label class="field">Versão<input name="version" autocomplete="off" /></label><label class="field">Cor<input name="color" autocomplete="off" /></label>
+                <label class="field">Ano de fabricação<input name="yearManufacture" inputmode="numeric" autocomplete="off" /></label><label class="field">Ano do modelo<input name="yearModel" inputmode="numeric" autocomplete="off" /></label>
+                <label class="field">Quilometragem<input name="km" inputmode="numeric" autocomplete="off" /></label><label class="field">Preço (R$)<input name="priceCents" inputmode="decimal" autocomplete="off" /></label>
+
+                <div class="group" data-group="carro">
+                  <label class="field">Motor<input name="engine" autocomplete="off" /></label>
+                  <label class="field">Câmbio<select name="gearboxCar"><option value="Manual">Manual</option><option value="Automático">Automático</option><option value="CVT">CVT</option></select></label>
+                  <label class="field">Combustível<select name="fuelCar"><option value="Flex">Flex</option><option value="Gasolina">Gasolina</option><option value="Diesel">Diesel</option><option value="Elétrica">Elétrico</option></select></label>
+                  <label class="field">Portas<select name="doors"><option value="4">4</option><option value="2">2</option></select></label>
+                </div>
+                <div class="group" data-group="combustao">
+                  <label class="field">Cilindrada (cc)<input name="displacementCc" inputmode="decimal" autocomplete="off" /></label>
+                  <label class="field">Combustível<select name="fuelBike"><option value="Flex">Flex</option><option value="Gasolina">Gasolina</option></select></label>
+                  <label class="field">Câmbio<input name="gearboxBike" autocomplete="off" /></label>
+                  <label class="field">Partida<select name="starter"><option value="Elétrica">Elétrica</option><option value="Pedal">Pedal</option><option value="Elétrica e pedal">Elétrica e pedal</option></select></label>
+                </div>
+                <div class="group" data-group="eletrica">
+                  <label class="field">Potência do motor (W)<input name="motorW" inputmode="numeric" autocomplete="off" /></label>
+                  <label class="field">Bateria (V)<input name="batteryV" inputmode="numeric" autocomplete="off" /></label>
+                  <label class="field">Velocidade máxima (km/h)<input name="topSpeedKmh" inputmode="numeric" autocomplete="off" /></label>
+                  <label class="field">Autonomia (km)<input name="rangeKm" inputmode="numeric" autocomplete="off" /></label>
+                </div>
+
+                <label class="field">Final da placa<input name="plateEnd" inputmode="numeric" autocomplete="off" /><span class="hint">Mostramos só o último número, nunca a placa inteira.</span></label>
+              </div>
+              <label class="field">Descrição<textarea name="description"></textarea></label>
+              <div class="field">Itens e opcionais
+                <div class="chip-list" id="options-list"></div>
+                <div class="chip-add-form" id="option-form" hidden><input id="option-input" aria-label="Novo item ou opcional" maxlength="40" /><button type="button" class="btn btn--outline btn--sm" id="option-add">Adicionar</button></div>
+              </div>
+            </section>
+
+            <section class="card panel-card" aria-labelledby="fotos-h">
+              <h2 id="fotos-h">Fotos</h2>
+              <div class="photo-grid" id="photo-grid"></div>
+              <input type="file" id="photo-input" accept="image/jpeg,image/png" multiple hidden />
+              <span class="hint">A primeira foto é a capa. Arraste para reordenar. JPG ou PNG até 8 MB.</span>
+            </section>
+          </div>
+
+          <aside class="form-aside">
+            <section class="card panel-card" aria-labelledby="promo-h">
+              <h2 id="promo-h">Promoção</h2>
+              <label class="check check--lg"><input type="checkbox" id="promo-on" />Colocar em promoção</label>
+              <div class="group" id="promo-fields" hidden>
+                <label class="field">Preço promocional (R$)<input name="promoPrice" inputmode="decimal" autocomplete="off" /></label>
+                <label class="field">Válida até<input type="date" name="promoEnds" /></label>
+              </div>
+            </section>
+            <section class="card panel-card" aria-labelledby="pub-h">
+              <h2 id="pub-h">Publicação</h2>
+              <label class="check check--lg"><input type="checkbox" name="showInLatest" />Mostrar em Últimas novidades</label>
+              <button type="submit" class="btn btn--primary" id="publish">Publicar na loja</button>
+              <button type="button" class="btn btn--outline" id="save-draft">Salvar rascunho</button>
+            </section>
+          </aside>
+        </form>
+      </section>
+    </main>
+
+    <!-- ================= Ações do veículo ================= -->
+    <dialog class="sheet sheet--wide" id="actions-dialog" aria-labelledby="act-title">
+      <div class="sheet__inner">
+        <div class="sheet__head">
+          <button type="button" class="icon-btn" id="act-back" aria-label="Voltar às ações" hidden><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-chevron-left" /></svg></button>
+          <span class="act-who">
+            <span class="act-who__thumb"><img src="./img/placeholders/produto-4x3.svg" alt="" width="56" height="42" /></span>
+            <span class="act-who__text"><strong id="act-title">Ações do veículo</strong><span id="act-sub"></span></span>
+          </span>
+          <button type="button" class="icon-btn" data-close-actions aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg></button>
+        </div>
+
+        <div class="sheet-step sheet-step--list" id="step-acoes">
+          <button type="button" class="act" id="act-edit"><span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-edit" /></svg></span>Editar dados e fotos</button>
+          <button type="button" class="act" id="act-promo"><span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-tag" /></svg></span><span class="act__text"><span id="act-promo-label">Criar promoção</span><small id="act-promo-note" hidden></small></span></button>
+          <button type="button" class="act" id="act-sold"><span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-check" /></svg></span><span id="act-sold-label">Marcar como vendido</span></button>
+          <a class="act" id="act-view" href="./veiculo.html" target="_blank" rel="noopener"><span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-external-link" /></svg></span>Ver na loja<span class="sr-only"> (abre em nova aba)</span></a>
+        </div>
+
+        <form class="sheet-step" id="step-promo" novalidate hidden>
+          <span class="hint" id="promo-intro"></span>
+          <div class="field">Tipo de desconto
+            <div class="seg-row" role="group" aria-label="Tipo de desconto" id="promo-modes"></div>
+          </div>
+          <p class="form-error" role="alert" id="promo-error" hidden></p>
+          <label class="field"><span id="promo-value-label">Preço promocional (R$)</span><input name="value" inputmode="decimal" autocomplete="off" /></label>
+          <div class="field-row">
+            <label class="field">Começa em<input type="date" name="startsAt" /></label>
+            <label class="field">Termina em<input type="date" name="endsAt" /></label>
+          </div>
+          <div class="promo-preview" aria-live="polite">
+            <span class="promo-preview__label">Na loja vai aparecer assim:</span>
+            <span class="badge-off" id="pp-off"></span><span class="price-old" id="pp-old"></span><strong id="pp-price"></strong><span class="price-until" id="pp-until"></span>
+          </div>
+          <span class="hint">No fim do prazo a promoção sai sozinha e o preço normal volta.</span>
+          <div class="step-actions">
+            <button type="submit" class="btn btn--primary">Salvar promoção</button>
+            <button type="button" class="btn btn--outline" id="promo-remove" hidden>Remover</button>
+          </div>
+        </form>
+
+        <div class="sheet-step" id="step-vendido" hidden>
+          <p id="sold-text"></p>
+          <div class="step-actions">
+            <button type="button" class="btn btn--primary" id="sold-confirm"></button>
+            <button type="button" class="btn btn--outline" id="sold-cancel">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ================= Filtros da lista ================= -->
+    <dialog class="sheet" id="filters-dialog" aria-labelledby="ft-t">
+      <div class="sheet__inner">
+        <div class="sheet__head">
+          <strong class="sheet__title" id="ft-t">Filtros</strong>
+          <button type="button" class="icon-btn" data-close-filters aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg></button>
+        </div>
+        <div class="sheet-group">
+          <span class="sheet-group__label" id="p-kind-l">Tipo</span>
+          <div class="sheet-group__pills" role="group" aria-labelledby="p-kind-l" id="p-kind"></div>
+        </div>
+        <div class="sheet-group">
+          <span class="sheet-group__label" id="p-status-l">Situação</span>
+          <div class="sheet-group__pills" role="group" aria-labelledby="p-status-l" id="p-status"></div>
+        </div>
+        <div class="sheet__foot">
+          <button type="button" class="btn btn--outline" id="p-clear">Limpar</button>
+          <button type="button" class="btn btn--primary" id="p-apply">Ver veículos</button>
+        </div>
+      </div>
+    </dialog>
 
     <!-- Região única de toasts -->
     <div class="toast-region" id="toast-region" aria-live="polite"></div>
-
-    <!-- ================= Moldes (templates) ================= -->
-    <template id="kpi-tpl">
-      <div class="p-card kpi">
-        <span class="kpi__label"></span>
-        <span class="kpi__value"></span>
-        <span class="kpi__note"></span>
-      </div>
-    </template>
-
-    <template id="bar-tpl">
-      <div class="chart__col"><span class="chart__value"></span><span class="chart__bar"></span></div>
-    </template>
-
-    <template id="category-tpl">
-      <div class="cat-share">
-        <div class="cat-share__line"><span class="p-strong cat-share__name"></span><span class="p-muted cat-share__value"></span></div>
-        <span class="cat-share__track"><span class="cat-share__fill"></span></span>
-      </div>
-    </template>
-
-    <template id="top-model-tpl">
-      <tr>
-        <td class="p-bold" data-col="rank"></td>
-        <td class="p-strong" data-col="title"></td>
-        <td data-col="type"></td>
-        <td data-col="sold"></td>
-        <td class="p-strong" data-col="revenue"></td>
-        <td><span class="badge" data-col="stock"></span></td>
-      </tr>
-    </template>
-
-    <template id="sale-tpl">
-      <tr>
-        <td class="p-strong" data-col="id"></td>
-        <td data-col="date"></td>
-        <td data-col="customer"></td>
-        <td data-col="items"></td>
-        <td data-col="payment"></td>
-        <td class="p-strong" data-col="total"></td>
-        <td><span class="badge" data-col="status"></span></td>
-      </tr>
-    </template>
-
-    <template id="order-tpl">
-      <div class="order">
-        <div class="order__top">
-          <div class="order__who">
-            <strong class="order__title"></strong>
-            <span class="p-muted p-small"><span class="order__desc"></span> · <span class="order__time"></span></span>
-          </div>
-          <div class="order__actions">
-            <strong class="order__total"></strong>
-            <span class="badge order__status"></span>
-            <button type="button" class="btn btn--outline btn--sm" data-action="open-pay">Confirmar pagamento</button>
-            <button type="button" class="btn btn--outline btn--sm" data-action="next"></button>
-            <button type="button" class="btn btn--outline btn--sm" data-action="open-revert">Desfazer pagamento</button>
-          </div>
-        </div>
-        <form class="pay-confirm revert-form" hidden>
-          <label class="pay-confirm__amount">Por que o pagamento foi desfeito?<input type="text" name="reason" class="revert-form__reason" maxlength="200" required placeholder="Ex.: Pix estornado pelo banco" /></label>
-          <div class="pay-confirm__buttons">
-            <button type="submit" class="btn btn--danger btn--sm">Desfazer pagamento</button>
-            <button type="button" class="btn btn--outline btn--sm" data-action="cancel-revert">Voltar</button>
-          </div>
-          <span class="p-hint">O pedido volta para "Aguardando pagamento". Fica registrado quem desfez e o motivo.</span>
-        </form>
-        <div class="pay-confirm" hidden>
-          <fieldset>
-            <legend>Como o cliente pagou?</legend>
-            <div class="seg-group">
-              <button type="button" class="seg seg--soft" data-method="pix" aria-pressed="true">Pix</button>
-              <button type="button" class="seg seg--soft" data-method="card" aria-pressed="false">Cartão</button>
-              <button type="button" class="seg seg--soft" data-method="financing" aria-pressed="false">Financiamento</button>
-              <button type="button" class="seg seg--soft" data-method="consortium" aria-pressed="false">Consórcio</button>
-            </div>
-          </fieldset>
-          <label class="pay-confirm__amount">Valor recebido<input type="text" inputmode="decimal" class="pay-confirm__value" /></label>
-          <div class="pay-confirm__buttons">
-            <button type="button" class="btn btn--whatsapp btn--sm" data-action="confirm-pay">Confirmar pagamento</button>
-            <button type="button" class="btn btn--outline btn--sm" data-action="cancel-pay">Cancelar</button>
-          </div>
-          <span class="p-hint">O cliente é avisado e o pedido passa para "Pago". Fica registrado quem confirmou e quando.</span>
-        </div>
-      </div>
-    </template>
-
-    <template id="model-tpl">
-      <tr>
-        <td>
-          <span class="model-cell">
-            <span class="model-cell__thumb"></span>
-            <span class="model-cell__text"><strong data-col="title"></strong><span class="model-cell__meta" data-col="meta"></span></span>
-          </span>
-        </td>
-        <td><span class="badge" data-col="type"></span></td>
-        <td data-col="specs"></td>
-        <td class="p-strong" data-col="price"></td>
-        <td data-col="stock"></td>
-        <td data-col="rating"></td>
-        <td><span class="badge" data-col="status"></span></td>
-      </tr>
-    </template>
-
-    <template id="color-tpl">
-      <div class="form-grid form-grid--160 color-row">
-        <label class="fld">Cor<input type="text" name="colorLabel" maxlength="30" placeholder="Preta" /></label>
-        <label class="fld">Tom<input type="color" name="colorHex" value="#1b1f2a" /></label>
-        <label class="fld">Unidades<input type="text" name="colorStock" inputmode="numeric" placeholder="0" /></label>
-        <label class="fld">Prazo sob encomenda (dias)<input type="text" name="colorLeadDays" inputmode="numeric" placeholder="15" /></label>
-        <button type="button" class="btn btn--outline btn--sm color-row__remove" data-remove-color>Remover</button>
-      </div>
-    </template>
-
-    <template id="customer-tpl">
-      <a class="customer">
-        <span class="avatar customer__initials"></span>
-        <span class="customer__body">
-          <strong class="customer__name"></strong>
-          <span class="p-muted p-small customer__meta"></span>
-        </span>
-        <span class="customer__side">
-          <strong class="customer__total"></strong>
-          <span class="badge badge--warning customer__pending"></span>
-        </span>
-        <span class="customer__chevron" aria-hidden="true">›</span>
-      </a>
-    </template>
-
-    <template id="customer-order-tpl">
-      <div class="customer-order">
-        <div class="order__who">
-          <strong class="customer-order__title"></strong>
-          <span class="p-muted p-small customer-order__items"></span>
-        </div>
-        <div class="order__actions">
-          <strong class="customer-order__total"></strong>
-          <span class="badge customer-order__status"></span>
-          <button type="button" class="btn btn--whatsapp btn--sm" data-action="pay">Confirmar pagamento</button>
-        </div>
-      </div>
-    </template>
-
-    <template id="review-mod-tpl">
-      <article class="p-card p-card--pad mod-card">
-        <div class="mod-card__head"><strong class="mod-card__model"></strong><span class="p-muted p-small mod-card__meta"></span></div>
-        <p class="mod-card__stars"></p>
-        <strong class="mod-card__title"></strong>
-        <p class="mod-card__text"></p>
-        <form class="mod-card__form">
-          <label class="fld">Resposta da loja (opcional)<textarea name="reply" class="p-textarea" rows="2" maxlength="1000"></textarea></label>
-          <p class="form-error" role="alert" hidden></p>
-          <div class="form-actions">
-            <button type="submit" class="btn btn--primary btn--sm" value="approved">Publicar</button>
-            <button type="submit" class="btn btn--outline btn--sm" value="rejected" formnovalidate>Recusar</button>
-          </div>
-        </form>
-      </article>
-    </template>
-
-    <template id="question-mod-tpl">
-      <article class="p-card p-card--pad mod-card">
-        <div class="mod-card__head"><strong class="mod-card__model"></strong><span class="p-muted p-small mod-card__meta"></span></div>
-        <p class="mod-card__text"></p>
-        <form class="mod-card__form">
-          <label class="fld">Resposta<textarea name="body" class="p-textarea" rows="2" maxlength="1000" required></textarea></label>
-          <p class="form-error" role="alert" hidden></p>
-          <div class="form-actions"><button type="submit" class="btn btn--primary btn--sm">Responder</button></div>
-        </form>
-      </article>
-    </template>
-
     <template id="toast-tpl">
       <div class="toast">
         <div class="toast__body">

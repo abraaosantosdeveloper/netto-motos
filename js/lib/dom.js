@@ -40,3 +40,33 @@ export function safeUrl(url) {
     return '#';
   }
 }
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/**
+ * Cria um elemento só com textContent e atributos (nada de innerHTML).
+ * @param {string} tag
+ * @param {Record<string, string | number | boolean | null | undefined> & { class?: string, text?: string }} [attrs]
+ * @param {(Node | string | null | false | undefined)[]} [children]
+ */
+export function h(tag, attrs = {}, children = []) {
+  const el = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value == null || value === false) continue;
+    if (key === 'text') el.textContent = String(value);
+    else el.setAttribute(key, value === true ? '' : String(value));
+  }
+  el.append(...children.filter((c) => c != null && c !== false));
+  return el;
+}
+
+/** Ícone do sprite: <svg class="icon icon--sm"><use href="./img/sprite.svg#i-NOME"/></svg> */
+export function icon(name, size = '') {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', `icon ${size}`.trim());
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(SVG_NS, 'use');
+  use.setAttribute('href', `./img/sprite.svg#${name}`);
+  svg.append(use);
+  return svg;
+}

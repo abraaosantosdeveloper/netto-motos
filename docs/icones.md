@@ -43,6 +43,8 @@ Desenhados para a loja (26/11/2026): `i-helmet` (Capacetes), `i-tire` (Pneus), `
 
 `i-electric` (Elétrica) e `i-combustion` (A combustão), enviados em 27/11/2026. Usados no hero, nos cards de tipo e nas etiquetas dos cards de moto.
 
+`i-car` (Carro, tipo de veículo), enviado em 06/12/2026 para a vitrine de seminovos (protótipo 3), que também vende carros. Sólido, três formas unidas num único `<path>`. Usado na etiqueta "Carro" dos cards e no botão "Ver carros".
+
 ## Ícones das categorias de moto
 
 Enviados em 27/11/2026: `i-motorcycle-electric` (Motos elétricas), `i-scooter-electric` (Scooters elétricas), `i-bike-electric` (Bicicletas elétricas), `i-street` (Street), `i-trail` (Trail), `i-scooter` (Scooters), `i-motorcycle-combustion` (Moto a combustão) e `i-sport` (Esportiva). Os desenhos em grades menores (20 × 18, 20 × 16, 14 × 10, 22 × 20) ficaram centralizados com folga num `viewBox` quadrado, para terem o mesmo tamanho visual dos ícones de 24 × 24.
