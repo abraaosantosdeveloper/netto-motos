@@ -126,3 +126,7 @@
 .not-found[hidden],
 .buy-bar[hidden],
 .related[hidden] { display: none; }
+
+/* o conteúdo fica dentro de #vehicle-view, então o espaçamento entre blocos mora aqui */
+#vehicle-view { display: flex; flex-direction: column; gap: var(--space-6); }
+#vehicle-view[hidden] { display: none; }
