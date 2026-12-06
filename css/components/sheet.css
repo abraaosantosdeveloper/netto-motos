@@ -1,5 +1,7 @@
 /* Janela centrada que sobe (filtros no celular, ações do painel): <dialog class="sheet"> */
 .sheet {
+  /* o reset do base.css zera a margem automática do <dialog>; sem ela a janela vai para o canto */
+  margin: auto;
   width: calc(100% - 32px);
   max-width: 420px;
   max-height: 86vh;
