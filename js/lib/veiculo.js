@@ -1,0 +1,43 @@
+// Textos de um veículo, iguais em todas as telas da vitrine.
+import { CATEGORIAS, FICHA_TECNICA, MARCAS } from './catalogo.js'
+import { formatarDiaMes, formatarKm, formatarPreco } from './formato.js'
+
+/** A API já manda precoPromocionalCentavos = null quando a promoção venceu. */
+export const estaEmOferta = (veiculo) => veiculo.precoPromocionalCentavos !== null
+
+export const precoAtual = (veiculo) => veiculo.precoPromocionalCentavos ?? veiculo.precoCentavos
+
+export const nomeDaMarca = (slug) => MARCAS[slug] ?? slug
+
+/** "Shineray Jet 125 SS" */
+export const nomeDoVeiculo = (veiculo) => [nomeDaMarca(veiculo.marca), veiculo.modelo, veiculo.versao].filter(Boolean).join(' ')
+
+/** Carro usado mostra ano e km; moto e bike novas, só o ano. */
+export const linhaDeApoio = (veiculo) => veiculo.categoria === 'carro' ? `${veiculo.ano} · ${formatarKm(veiculo.km)}` : String(veiculo.ano)
+
+/** "-12%" */
+export function seloDeDesconto(veiculo) {
+  const desconto = 1 - veiculo.precoPromocionalCentavos / veiculo.precoCentavos
+  return `-${Math.round(desconto * 100)}%`
+}
+
+/** "Oferta até 19/12" */
+export const validadeDaOferta = (veiculo) => `Oferta até ${formatarDiaMes(veiculo.promocaoAte)}`
+
+export const precoFormatado = (veiculo) => formatarPreco(precoAtual(veiculo))
+
+export const categoriaDe = (veiculo) => CATEGORIAS[veiculo.categoria]
+
+export const enderecoDoVeiculo = (veiculo) => `./veiculo.html?slug=${encodeURIComponent(veiculo.slug)}`
+
+/** Linhas [rótulo, valor] da ficha técnica, sem os campos que ainda não foram preenchidos. */
+export function linhasDaFicha(veiculo) {
+  const ficha = veiculo.fichaTecnica ?? {}
+  const linhasBase = [['Marca', nomeDaMarca(veiculo.marca)], ['Modelo', veiculo.modelo], ['Ano', String(veiculo.ano)]]
+  // só o carro é usado; moto e bike novas não mostram "0 km" na ficha
+  if (veiculo.categoria === 'carro') linhasBase.push(['Quilometragem', formatarKm(veiculo.km)])
+  const linhasDaCategoria = FICHA_TECNICA[veiculo.categoria]
+    .filter(({ campo }) => ficha[campo] !== undefined && ficha[campo] !== null && ficha[campo] !== '')
+    .map(({ campo, rotulo, formatar }) => [rotulo, formatar(ficha[campo])])
+  return [...linhasBase, ...linhasDaCategoria]
+}

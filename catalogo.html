@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' http://localhost:3000 https://service.nettomotos.com.br; form-action 'self'; base-uri 'self'; object-src 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catálogo · Netto Motos</title>
+    <meta name="description" content="Motos novas, bikes elétricas e carros usados à venda. Filtre por categoria, preço e marca." />
+    <meta name="theme-color" content="#E02B2B" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" />
+
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script type="module" src="./js/paginas/catalogo.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="container site-header__bar">
+        <a href="./" class="logo-link" aria-label="Netto Motos, página inicial">
+          <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
+        </a>
+        <nav class="header-nav" aria-label="Categorias">
+          <a class="nav-link" href="./catalogo.html?categoria=moto">Motos novas</a>
+          <a class="nav-link" href="./catalogo.html?categoria=bike_eletrica">Bikes elétricas</a>
+          <a class="nav-link" href="./catalogo.html?categoria=carro">Carros usados</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn--whatsapp btn--sm header-actions__whatsapp" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>Falar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+          <a class="icon-btn icon-btn--whatsapp" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp (abre em nova aba)">
+            <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo" class="container page">
+      <nav class="breadcrumb" aria-label="Você está em"><a href="./">Início</a> / <span id="trilha">Catálogo</span></nav>
+
+      <div class="page-head">
+        <h1 class="page-head__title" id="titulo-catalogo">Catálogo</h1>
+        <span class="page-head__count" id="contagem" aria-live="polite">Carregando…</span>
+      </div>
+
+      <!-- celular: chips do filtro atual e o funil, que abrem a janela de filtros -->
+      <div class="filter-bar">
+        <button type="button" class="filter-bar__chips" data-abrir-filtros aria-haspopup="dialog" aria-label="Alterar filtros"><ul class="applied" id="chips-celular" role="list"></ul></button>
+        <button type="button" class="filter-bar__btn" data-abrir-filtros aria-haspopup="dialog" aria-label="Abrir filtros"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-filter" /></svg></button>
+      </div>
+
+      <div class="stock">
+        <!-- desktop: lateral com as opções, aplicadas na hora -->
+        <aside class="filters card" aria-label="Filtros">
+          <form class="filters__body" id="filtros-lateral">
+            <fieldset><legend>Categoria</legend><div id="lateral-categoria"></div></fieldset>
+            <fieldset><legend>Preço</legend><div id="lateral-faixa"></div></fieldset>
+            <fieldset><legend>Marca</legend><div id="lateral-marca"></div></fieldset>
+          </form>
+        </aside>
+
+        <div class="stock__main">
+          <div class="toolbar">
+            <ul class="applied" id="chips-desktop" role="list"></ul>
+            <button type="button" class="btn btn--link" id="limpar-lateral" hidden>Limpar filtros</button>
+          </div>
+
+          <ul class="vehicle-grid vehicle-grid--stock" id="grade" role="list" aria-busy="true" aria-describedby="contagem"></ul>
+          <button type="button" class="btn btn--outline load-more" id="carregar-mais" hidden>Carregar mais</button>
+        </div>
+      </div>
+    </main>
+
+    <dialog class="sheet" id="janela-filtros" aria-labelledby="janela-filtros-titulo">
+      <div class="sheet__inner">
+        <div class="sheet__head">
+          <h2 class="sheet__title" id="janela-filtros-titulo">Filtros</h2>
+          <button type="button" class="icon-btn" data-fechar aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg></button>
+        </div>
+        <div class="sheet-group">
+          <span class="sheet-group__label" id="janela-categoria-rotulo">Categoria</span>
+          <div class="sheet-group__pills" role="group" aria-labelledby="janela-categoria-rotulo" id="janela-categoria"></div>
+        </div>
+        <div class="sheet-group">
+          <span class="sheet-group__label" id="janela-faixa-rotulo">Preço</span>
+          <div class="sheet-group__pills" role="group" aria-labelledby="janela-faixa-rotulo" id="janela-faixa"></div>
+        </div>
+        <div class="sheet-group">
+          <span class="sheet-group__label" id="janela-marca-rotulo">Marca</span>
+          <div class="sheet-group__pills" role="group" aria-labelledby="janela-marca-rotulo" id="janela-marca"></div>
+        </div>
+        <div class="sheet__foot">
+          <button type="button" class="btn btn--outline" id="janela-limpar">Limpar</button>
+          <button type="button" class="btn btn--primary" id="janela-aplicar">Ver veículos</button>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <div class="site-footer__brand">
+          <a href="./" class="logo-link" aria-label="Netto Motos, página inicial">
+            <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
+          </a>
+          <p>[Endereço completo]<br />Seg a sex, 8h às 18h · sáb, 8h às 12h</p>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title">Catálogo</h2>
+          <a href="./catalogo.html?categoria=moto">Motos novas</a>
+          <a href="./catalogo.html?categoria=bike_eletrica">Bikes elétricas</a>
+          <a href="./catalogo.html?categoria=carro">Carros usados</a>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title">Atendimento</h2>
+          <span>Compra, troca e financiamento pelo WhatsApp.</span>
+          <a class="site-footer__strong" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer">(81) 9180-5542<span class="sr-only"> (WhatsApp, abre em nova aba)</span></a>
+        </div>
+      </div>
+      <div class="container site-footer__bottom">
+        <span>© 2026 Netto Motos · CNPJ [00.000.000/0000-00]</span>
+        <a href="https://service.nettomotos.com.br/admin/" data-painel rel="nofollow">Área do lojista</a>
+      </div>
+    </footer>
+
+    <a class="whatsapp-fab" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp (abre em nova aba)">
+      <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>
+    </a>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <ul class="bottom-nav__list" role="list">
+        <li><a class="bottom-nav__link" href="./"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-home" /></svg>Início</a></li>
+        <li><a class="bottom-nav__link" href="./catalogo.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-catalog" /></svg>Catálogo</a></li>
+        <li><a class="bottom-nav__link bottom-nav__link--whatsapp" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></li>
+      </ul>
+    </nav>
+  </body>
+</html>

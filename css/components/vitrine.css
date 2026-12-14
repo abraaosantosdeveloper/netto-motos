@@ -1,0 +1,170 @@
+/* =========================================================
+   Peças da vitrine simplificada (protótipo 3, PADROES_DE_INTERFACE §8)
+   ========================================================= */
+
+/* ---------- Topo do Início: categorias em pílulas ---------- */
+.category-pills { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--color-border-field);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  font: 600 14px / 1 var(--font-body);
+  text-decoration: none;
+}
+
+.category-pill:hover { border-color: var(--color-text); }
+
+/* ---------- Mais procurados: carrossel de cartões deitados ---------- */
+.carousel {
+  display: grid;
+  grid-auto-columns: minmax(260px, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0 0 var(--space-2);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel::-webkit-scrollbar { display: none; }
+.carousel-controls { display: none; gap: var(--space-1); }
+
+.spotlight-card {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-placeholder);
+  box-shadow: var(--shadow-card);
+  scroll-snap-align: start;
+}
+
+.spotlight-card__link { position: absolute; inset: 0; display: block; color: var(--white); text-decoration: none; }
+.spotlight-card__img { width: 100%; height: 100%; object-fit: cover; }
+
+/* vinheta: sombra interna e gradiente de baixo para cima, para o texto claro ficar legível */
+.spotlight-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(27, 31, 42, 0.85) 0%, rgba(27, 31, 42, 0) 60%);
+  box-shadow: inset 0 0 60px rgba(27, 31, 42, 0.35);
+}
+
+.spotlight-card__text {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-4);
+}
+
+.spotlight-card__type { font: 600 12px / 1.3 var(--font-body); opacity: 0.85; }
+.spotlight-card__name { font: 600 17px / 1.3 var(--font-title); }
+.spotlight-card__price { font: 700 16px / 1.3 var(--font-body); }
+
+/* ---------- Marcas ---------- */
+.brand-list {
+  display: grid;
+  grid-auto-columns: 120px;
+  grid-auto-flow: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.brand-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.brand-tile:hover { border-color: var(--color-text); }
+
+.brand-tile__mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-section);
+  font: 700 16px / 1 var(--font-title);
+}
+
+.brand-tile__name { font: 600 13px / 1.3 var(--font-body); }
+
+/* ---------- Catálogo ---------- */
+.btn--link { min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--color-link); font-weight: 600; }
+.btn--link:hover { color: var(--color-link-hover); }
+.btn--link[hidden], .load-more[hidden] { display: none; }
+.load-more { align-self: center; }
+.filters .check input { accent-color: var(--color-text); }
+
+/* ---------- Página do veículo: seletor de cor ---------- */
+.color-picker { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; border: 0; }
+.color-picker legend { margin-bottom: 10px; padding: 0; font-size: 14px; }
+.color-picker__list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.color-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--color-border-field);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  font: 500 14px / 1 var(--font-body);
+  cursor: pointer;
+}
+
+.color-chip[aria-pressed="true"] { border-color: var(--color-text); font-weight: 700; }
+
+/* esgotada: visível, mas sem clique (PADROES §8) */
+.color-chip[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+.color-chip__out { color: var(--color-text-secondary); font-size: 12px; }
+
+.skeleton--title { height: 2em; width: 80%; }
+
+/* o conteúdo fica dentro de #veiculo, então o espaçamento entre blocos mora aqui */
+#veiculo { display: flex; flex-direction: column; gap: var(--space-6); }
+#veiculo[hidden], #esqueleto[hidden], .gallery__thumbs[hidden] { display: none; }
+
+/* a barra de compra ocupa o lugar da navegação inferior */
+.has-buy-bar .bottom-nav { display: none; }
+
+/* ---------- Janela de financiamento ---------- */
+.sheet__sub { margin-top: -12px; color: var(--color-text-secondary); font-size: 14px; }
+.form-stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.form-stack[hidden] { display: none; }
+
+@media (min-width: 768px) {
+  .carousel { grid-auto-columns: calc((100% - 2 * var(--space-4)) / 3); }
+  .carousel-controls { display: flex; }
+  .brand-list { grid-auto-columns: auto; grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); overflow: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel { scroll-behavior: auto; }
+}

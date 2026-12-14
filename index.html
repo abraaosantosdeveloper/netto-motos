@@ -2,53 +2,36 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' https://api.nettomotos.com.br; form-action 'self'; base-uri 'self'; object-src 'none'" />
-    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' http://localhost:3000 https://service.nettomotos.com.br; form-action 'self'; base-uri 'self'; object-src 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Netto Motos · Motos e carros seminovos</title>
-    <meta name="description" content="Motos e carros seminovos em Pernambuco. Veja fotos, ficha e preço e negocie direto no WhatsApp, sem cadastro." />
+    <title>Netto Motos · Motos novas, bikes elétricas e carros usados</title>
+    <meta name="description" content="Motos novas, bikes elétricas e carros usados em Pernambuco. Veja fotos, ficha e preço e negocie direto no WhatsApp." />
     <meta name="theme-color" content="#E02B2B" />
 
-    <!-- Fontes: Google Fonts só no desenvolvimento. Antes de produção, servir os woff2 pelo próprio domínio (guia §8.2). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" />
 
     <link rel="stylesheet" href="./css/styles.css" />
-    <script type="module" src="./js/pages/home.js"></script>
+    <script type="module" src="./js/paginas/inicio.js"></script>
   </head>
 
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- ================= Cabeçalho ================= -->
     <header class="site-header">
       <div class="container site-header__bar">
-        <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+        <a href="./" class="logo-link" aria-label="Netto Motos, página inicial">
           <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
         </a>
-
-        <!-- busca fixa no cabeçalho (tablet e desktop): leva para o estoque -->
-        <form class="search search--header" role="search" action="./estoque.html" method="get">
-          <label for="q" class="sr-only">Buscar veículos</label>
-          <input id="q" name="q" type="search" class="search__input" placeholder="Buscar marca, modelo ou ano" autocomplete="off" enterkeyhint="search" />
-          <button type="submit" class="search__btn" aria-label="Buscar">
-            <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
-          </button>
-        </form>
-
+        <nav class="header-nav" aria-label="Categorias">
+          <a class="nav-link" href="./catalogo.html?categoria=moto">Motos novas</a>
+          <a class="nav-link" href="./catalogo.html?categoria=bike_eletrica">Bikes elétricas</a>
+          <a class="nav-link" href="./catalogo.html?categoria=carro">Carros usados</a>
+        </nav>
         <div class="header-actions">
-          <nav class="header-nav" aria-label="Principal">
-            <a class="nav-link" href="./estoque.html">Estoque</a>
-            <a class="nav-link" href="./estoque.html?tipo=moto">Motos</a>
-            <a class="nav-link" href="./estoque.html?tipo=carro">Carros</a>
-            <a class="nav-link" href="./#promocoes">Promoções</a>
-            <a class="btn btn--whatsapp btn--sm" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
-          </nav>
-          <!-- celular: a busca abre numa modal e o WhatsApp vira só o ícone -->
-          <button type="button" class="icon-btn search-toggle" id="search-toggle" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="Buscar veículos">
-            <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
-          </button>
+          <a class="btn btn--whatsapp btn--sm header-actions__whatsapp" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>Falar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
           <a class="icon-btn icon-btn--whatsapp" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp (abre em nova aba)">
             <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>
           </a>
@@ -56,159 +39,88 @@
       </div>
     </header>
 
-    <!-- ================= Modal de busca (celular) ================= -->
-    <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
-      <h2 id="search-dialog-title" class="sr-only">Buscar veículos</h2>
-      <form class="search" role="search" action="./estoque.html" method="get">
-        <label for="q-dialog" class="sr-only">Buscar veículos</label>
-        <input id="q-dialog" name="q" type="search" class="search__input" placeholder="Buscar marca, modelo ou ano" autocomplete="off" enterkeyhint="search" />
-        <button type="submit" class="search__btn" aria-label="Buscar">
-          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
-        </button>
-      </form>
-      <button type="button" class="icon-btn search-dialog__close" aria-label="Fechar busca">
-        <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
-      </button>
-    </dialog>
-
     <main id="conteudo">
-      <!-- ================= Hero ================= -->
       <section class="hero" aria-labelledby="hero-titulo">
         <div class="container hero__inner">
           <div class="hero__content">
-            <span class="eyebrow">Motos e carros seminovos</span>
-            <h1 id="hero-titulo" class="hero__title">Escolha o seu veículo e <span class="highlight">negocie direto no WhatsApp</span></h1>
-            <p class="hero__text">Sem cadastro e sem senha. Veja fotos, ficha e preço, e fale com o vendedor em um toque.</p>
-            <div class="hero__actions" role="group" aria-label="Tipo de veículo">
-              <a class="btn btn--primary" href="./estoque.html?tipo=moto"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-motorcycle" /></svg>Ver motos</a>
-              <a class="btn btn--outline" href="./estoque.html?tipo=carro"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-car" /></svg>Ver carros</a>
-            </div>
+            <span class="eyebrow">Netto Motos</span>
+            <h1 id="hero-titulo" class="hero__title">Motos novas, bikes elétricas e carros usados</h1>
+            <p class="hero__text">Escolha o veículo e negocie direto com a loja pelo WhatsApp. Financiamento e troca também.</p>
+            <ul class="category-pills" role="list">
+              <li><a class="category-pill" href="./catalogo.html?categoria=moto"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-motorcycle" /></svg>Motos novas</a></li>
+              <li><a class="category-pill" href="./catalogo.html?categoria=bike_eletrica"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-bike-electric" /></svg>Bikes elétricas</a></li>
+              <li><a class="category-pill" href="./catalogo.html?categoria=carro"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-car" /></svg>Carros usados</a></li>
+            </ul>
           </div>
-          <div class="hero__media"><img src="./img/placeholders/banner-16x9.svg" alt="" width="1600" height="900" fetchpriority="high" /></div>
+          <div class="hero__media"><img src="./img/placeholders/banner-16x9.svg" alt="Fachada da loja Netto Motos" width="1600" height="900" fetchpriority="high" /></div>
         </div>
       </section>
 
-      <!-- ================= Vantagens (cards sobre a faixa vermelha) ================= -->
-      <section class="perks" aria-label="Vantagens">
-        <ul class="container perks__list" role="list">
-          <li class="perk">
-            <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-check" /></svg></span>
-            <span class="perk__body">
-              <strong class="perk__title">Sem cadastro</strong>
-              <span class="perk__text">Escolha e fale direto com a loja</span>
-            </span>
-          </li>
-          <li class="perk">
-            <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-check" /></svg></span>
-            <span class="perk__body">
-              <strong class="perk__title">Revisados</strong>
-              <span class="perk__text">Procedência e laudo na entrega</span>
-            </span>
-          </li>
-          <li class="perk">
-            <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-check" /></svg></span>
-            <span class="perk__body">
-              <strong class="perk__title">Troca e financiamento</strong>
-              <span class="perk__text">Simule pelo WhatsApp</span>
-            </span>
-          </li>
-        </ul>
-      </section>
-
-      <!-- ================= Promoções ================= -->
-      <section class="home-section" id="promocoes" aria-labelledby="promocoes-titulo">
+      <section class="home-section" id="secao-ofertas" aria-labelledby="ofertas-titulo">
         <div class="container">
           <div class="section__header">
-            <div class="section__heading">
-              <span class="eyebrow">Promoções</span>
-              <h2 id="promocoes-titulo" class="section__title">Ofertas por tempo limitado</h2>
-            </div>
-            <a class="section__link" href="./estoque.html?promo=1">Ver todas as ofertas</a>
+            <h2 id="ofertas-titulo" class="section__title">Ofertas</h2>
+            <a class="section__link" href="./catalogo.html">Ver todos<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-chevron-right" /></svg></a>
           </div>
-          <ul class="vehicle-grid" id="promos" role="list" aria-busy="true"></ul>
+          <ul class="vehicle-grid" id="ofertas" role="list" aria-busy="true"></ul>
         </div>
       </section>
 
-      <!-- ================= Mais procurados ================= -->
-      <section class="home-section home-section--alt" aria-labelledby="top-titulo">
-        <div class="container">
-          <div class="section__heading">
-            <span class="eyebrow">Mais procurados</span>
-            <h2 id="top-titulo" class="section__title">Os que mais geraram conversa esta semana</h2>
-            <p class="home-section__note">Ranking pelos cliques em “Negociar no WhatsApp” dos últimos 7 dias.</p>
-          </div>
-          <ol class="top-list" id="top" aria-busy="true"></ol>
-        </div>
-      </section>
-
-      <!-- ================= Últimas novidades ================= -->
-      <section class="home-section" aria-labelledby="novidades-titulo">
+      <section class="home-section home-section--alt" id="secao-mais-procurados" aria-labelledby="procurados-titulo">
         <div class="container">
           <div class="section__header">
-            <div class="section__heading">
-              <span class="eyebrow">Últimas novidades</span>
-              <h2 id="novidades-titulo" class="section__title">Acabaram de chegar</h2>
+            <h2 id="procurados-titulo" class="section__title">Mais procurados</h2>
+            <div class="carousel-controls">
+              <button type="button" class="icon-btn" data-rolar="-1" aria-controls="mais-procurados" aria-label="Anteriores"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-chevron-left" /></svg></button>
+              <button type="button" class="icon-btn" data-rolar="1" aria-controls="mais-procurados" aria-label="Próximos"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-chevron-right" /></svg></button>
             </div>
-            <a class="btn btn--outline" href="./estoque.html">Ver todo o estoque</a>
           </div>
-          <ul class="vehicle-grid" id="latest" role="list" aria-busy="true"></ul>
+          <ul class="carousel" id="mais-procurados" role="list" aria-busy="true"></ul>
         </div>
       </section>
 
-      <!-- ================= Não achou? ================= -->
-      <section class="home-section home-section--last" aria-label="Fale com a loja">
+      <section class="home-section" aria-labelledby="marcas-titulo">
         <div class="container">
-          <div class="cta">
-            <div class="cta__text">
-              <strong class="cta__title">Não achou o que procura?</strong>
-              <span class="cta__sub">Diga o modelo e o orçamento. A gente avisa quando chegar.</span>
-            </div>
-            <a class="btn btn--whatsapp" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>Falar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
-          </div>
+          <h2 id="marcas-titulo" class="section__title">Marcas</h2>
+          <ul class="brand-list" id="marcas" role="list"></ul>
         </div>
       </section>
     </main>
 
-    <!-- ================= Rodapé ================= -->
     <footer class="site-footer">
       <div class="container site-footer__grid">
         <div class="site-footer__brand">
-          <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+          <a href="./" class="logo-link" aria-label="Netto Motos, página inicial">
             <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
           </a>
-          <p>[Endereço completo]<br />CNPJ [00.000.000/0000-00]</p>
+          <p>[Endereço completo]<br />Seg a sex, 8h às 18h · sáb, 8h às 12h</p>
+        </div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title">Catálogo</h2>
+          <a href="./catalogo.html?categoria=moto">Motos novas</a>
+          <a href="./catalogo.html?categoria=bike_eletrica">Bikes elétricas</a>
+          <a href="./catalogo.html?categoria=carro">Carros usados</a>
         </div>
         <div class="site-footer__col">
           <h2 class="site-footer__title">Atendimento</h2>
-          <a class="site-footer__strong" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp (81) 9180-5542</a>
-          <span>Seg a sex, 8h–18h · Sáb, 8h–12h</span>
-          <span>Aceitamos troca e financiamento</span>
-        </div>
-        <div class="site-footer__col">
-          <h2 class="site-footer__title">Veículos</h2>
-          <a href="./estoque.html">Todo o estoque</a>
-          <a href="./estoque.html?tipo=moto">Motos</a>
-          <a href="./estoque.html?tipo=carro">Carros</a>
-          <a href="./#promocoes">Promoções</a>
+          <span>Compra, troca e financiamento pelo WhatsApp.</span>
+          <a class="site-footer__strong" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer">(81) 9180-5542<span class="sr-only"> (WhatsApp, abre em nova aba)</span></a>
         </div>
       </div>
       <div class="container site-footer__bottom">
-        <span>© 2026 Netto Motos · todos os direitos reservados</span>
-        <a href="./entrar.html">Área do lojista</a>
+        <span>© 2026 Netto Motos · CNPJ [00.000.000/0000-00]</span>
+        <a href="https://service.nettomotos.com.br/admin/" data-painel rel="nofollow">Área do lojista</a>
       </div>
     </footer>
 
-    <!-- Botão flutuante do WhatsApp (tablet e desktop) -->
     <a class="whatsapp-fab" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp (abre em nova aba)">
       <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>
     </a>
 
-    <!-- ================= Barra inferior (celular) ================= -->
     <nav class="bottom-nav" aria-label="Navegação principal">
       <ul class="bottom-nav__list" role="list">
         <li><a class="bottom-nav__link" href="./" aria-current="page"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-home" /></svg>Início</a></li>
-        <li><a class="bottom-nav__link" href="./estoque.html"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-catalog" /></svg>Estoque</a></li>
-        <li><a class="bottom-nav__link" href="./#promocoes"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-tag" /></svg>Promoções</a></li>
+        <li><a class="bottom-nav__link" href="./catalogo.html"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-catalog" /></svg>Catálogo</a></li>
         <li><a class="bottom-nav__link bottom-nav__link--whatsapp" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></li>
       </ul>
     </nav>

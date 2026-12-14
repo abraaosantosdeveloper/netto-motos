@@ -1,72 +1,51 @@
-// Renderização segura: dados entram só por textContent e atributos (guia §8.1 e §8.3).
+// Montagem segura de HTML: dados da API entram só por textContent e atributos, nunca por innerHTML.
+// Referências: MDN Document.createElement, Node.textContent e Element.setAttribute.
+
+const SVG = 'http://www.w3.org/2000/svg'
 
 /**
- * Clona o primeiro elemento de um <template>.
- * @param {string} id
- * @returns {HTMLElement}
+ * criar('a', { class: 'btn', href: '/x', texto: 'Ver' }, [filho])
+ * Atributo null, undefined ou false não é escrito; true vira atributo vazio.
  */
-export function cloneTemplate(id) {
-  const template = document.getElementById(id);
-  if (!(template instanceof HTMLTemplateElement)) {
-    throw new Error(`Template #${id} não encontrado`);
+export function criar(tag, atributos = {}, filhos = []) {
+  const elemento = document.createElement(tag)
+  for (const [nome, valor] of Object.entries(atributos)) {
+    if (valor === null || valor === undefined || valor === false) continue
+    if (nome === 'texto') elemento.textContent = String(valor)
+    else elemento.setAttribute(nome, valor === true ? '' : String(valor))
   }
-  return /** @type {HTMLElement} */ (template.content.firstElementChild.cloneNode(true));
+  elemento.append(...filhos.filter(Boolean))
+  return elemento
 }
 
-/**
- * Preenche o texto de um elemento dentro de root. Texto vazio esconde o elemento.
- * @param {ParentNode} root
- * @param {string} selector
- * @param {string | number | null | undefined} text
- */
-export function setText(root, selector, text) {
-  const el = root.querySelector(selector);
-  if (!el) return;
-  el.textContent = text == null ? '' : String(text);
-  el.hidden = text == null || text === '';
+/** Ícone do sprite: <svg class="icon"><use href="./img/sprite.svg#i-car"/></svg> */
+export function icone(nome, tamanho = '') {
+  const svg = document.createElementNS(SVG, 'svg')
+  svg.setAttribute('class', `icon ${tamanho}`.trim())
+  svg.setAttribute('aria-hidden', 'true')
+  const uso = document.createElementNS(SVG, 'use')
+  uso.setAttribute('href', `./img/sprite.svg#${nome}`)
+  svg.append(uso)
+  return svg
 }
 
-/**
- * Aceita só caminhos internos e https. Nunca javascript: ou data: vindos da API.
- * @param {string} url
- * @returns {string}
- */
-export function safeUrl(url) {
+/** Aceita só https ou o próprio site. Nunca javascript: ou data: vindos da API. */
+export function urlSegura(url) {
   try {
-    const parsed = new URL(url, document.baseURI); // relativo à página, não à raiz do servidor
-    const sameOrigin = parsed.origin === location.origin;
-    return sameOrigin || parsed.protocol === 'https:' ? parsed.href : '#';
+    const endereco = new URL(url, document.baseURI)
+    return endereco.protocol === 'https:' || endereco.origin === location.origin ? endereco.href : '#'
   } catch {
-    return '#';
+    return '#'
   }
 }
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
-
-/**
- * Cria um elemento só com textContent e atributos (nada de innerHTML).
- * @param {string} tag
- * @param {Record<string, string | number | boolean | null | undefined> & { class?: string, text?: string }} [attrs]
- * @param {(Node | string | null | false | undefined)[]} [children]
- */
-export function h(tag, attrs = {}, children = []) {
-  const el = document.createElement(tag);
-  for (const [key, value] of Object.entries(attrs)) {
-    if (value == null || value === false) continue;
-    if (key === 'text') el.textContent = String(value);
-    else el.setAttribute(key, value === true ? '' : String(value));
-  }
-  el.append(...children.filter((c) => c != null && c !== false));
-  return el;
+/** Imagem que troca para o marcador cinza se a foto falhar ao carregar. */
+export function criarFoto(url, atributos = {}) {
+  const MARCADOR = './img/placeholders/produto-4x3.svg'
+  const foto = criar('img', { alt: '', decoding: 'async', ...atributos })
+  foto.addEventListener('error', () => { foto.src = MARCADOR }, { once: true })
+  foto.src = url ? urlSegura(url) : MARCADOR
+  return foto
 }
 
-/** Ícone do sprite: <svg class="icon icon--sm"><use href="./img/sprite.svg#i-NOME"/></svg> */
-export function icon(name, size = '') {
-  const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('class', `icon ${size}`.trim());
-  svg.setAttribute('aria-hidden', 'true');
-  const use = document.createElementNS(SVG_NS, 'use');
-  use.setAttribute('href', `./img/sprite.svg#${name}`);
-  svg.append(use);
-  return svg;
-}
+export const porId = (id) => document.getElementById(id)
