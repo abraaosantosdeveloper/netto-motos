@@ -57,5 +57,6 @@ export const FICHA_TECNICA = {
     { campo: 'cambio', rotulo: 'Câmbio', formatar: (valor) => CAMBIOS[valor] },
     { campo: 'combustivel', rotulo: 'Combustível', formatar: (valor) => COMBUSTIVEIS[valor] },
     { campo: 'portas', rotulo: 'Portas', formatar: (valor) => `${valor} portas` },
+    { campo: 'finalPlaca', rotulo: 'Final da placa', formatar: (valor) => valor },
   ],
 }
