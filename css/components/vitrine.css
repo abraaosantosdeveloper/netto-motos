@@ -193,8 +193,9 @@
 .pill .swatch { margin-right: 6px; vertical-align: -3px; }
 
 /* ---------- Logos das marcas (img/marcas/, 256 × 256 com fundo transparente) ---------- */
-img.brand-tile__mark { width: 56px; height: 56px; padding: 4px; object-fit: contain; }
+img.brand-tile__mark { width: 88px; height: 64px; padding: 0; border-radius: 0; background: none; object-fit: contain; }
 .filter-logo { flex: none; width: 20px; height: 20px; object-fit: contain; }
 .filter-logo--iniciais { display: inline-grid; place-items: center; border-radius: 50%; background: var(--color-bg-section); font: 700 8px / 1 var(--font-title); }
 .check .filter-logo { margin-right: 2px; }
 .pill .filter-logo { margin-right: 6px; vertical-align: -5px; }
+.brand-tile__mark--iniciais { width: 88px; height: 64px; border-radius: 0; background: none; font-size: 22px; }
