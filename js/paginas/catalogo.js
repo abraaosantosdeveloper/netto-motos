@@ -53,7 +53,12 @@ function mudarFiltro(escolha, nome, valor, categoriaDaMarca = '') {
 }
 
 /** [categoria, marcas] de cada grupo do contexto: só a categoria escolhida, ou todas divididas por categoria. */
-const gruposDeMarcas = (categoria) => (categoria ? [categoria] : Object.keys(MARCAS_POR_CATEGORIA)).map((chave) => [chave, MARCAS_POR_CATEGORIA[chave]])
+const gruposDeMarcas = (categoria) => (categoria ? [categoria] : Object.keys(MARCAS_POR_CATEGORIA))
+  .map((chave) => [chave, MARCAS_POR_CATEGORIA[chave]])
+  .filter(([, marcas]) => marcas.length > 0)
+
+/** Categoria sem marcas no filtro (bikes elétricas): o bloco "Marca" some. */
+const temFiltroDeMarca = (categoria) => gruposDeMarcas(categoria).length > 0
 
 /** As 5 primeiras da categoria, mais a escolhida se ela estiver além delas. */
 function marcasVisiveis(marcas, escolhida) {
@@ -172,6 +177,7 @@ function montarLateral() {
   ]).filter(Boolean)
   porId('lateral-marca').replaceChildren(criarOpcao('marca', '', 'Todas', !filtros.marca), ...grupos)
   porId('lateral-ver-marcas').hidden = !temMaisMarcas(filtros.categoria)
+  porId('lateral-marca').closest('fieldset').hidden = !temFiltroDeMarca(filtros.categoria)
 
   montarCoresDaLateral()
 }
@@ -247,6 +253,7 @@ function montarJanela() {
   ]).filter(Boolean)
   porId('janela-marca').replaceChildren(criarPilula('Todas', !rascunho.marca, () => trocarRascunho('marca', '')), ...grupos)
   porId('janela-ver-marcas').hidden = !temMaisMarcas(rascunho.categoria)
+  porId('janela-marca').closest('.sheet-group').hidden = !temFiltroDeMarca(rascunho.categoria)
 
   porId('janela-todas-marcas').replaceChildren(...criarListaDeMarcas(rascunho, 'etapa-marcas', (categoria, marca) => {
     trocarRascunho('marca', marca, categoria)
@@ -320,6 +327,7 @@ function prepararEventos() {
 
 prepararCabecalho()
 prepararEventos()
+gravarFiltrosNaUrl() // a URL fica igual ao filtro que vale (ex.: marca de bike sai)
 mostrarFiltrosEscolhidos()
 montarLateral()
 carregarPagina(1)

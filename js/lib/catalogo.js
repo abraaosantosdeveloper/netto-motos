@@ -23,10 +23,13 @@ export const MARCAS = {
   nissan: 'Nissan',
 }
 
-/** Marcas de cada categoria, na ordem em que aparecem nos filtros (nada de Ford em motos). Igual ao painel. */
+/**
+ * Marcas de cada categoria no filtro do catálogo, na ordem em que aparecem (nada de Ford em motos).
+ * Bikes elétricas não têm filtro de marca na 1ª versão (lista vazia). O painel tem a própria lista para o cadastro.
+ */
 export const MARCAS_POR_CATEGORIA = {
   moto: ['shineray', 'honda', 'yamaha'],
-  bike_eletrica: ['shineray'],
+  bike_eletrica: [],
   carro: ['chevrolet', 'volkswagen', 'fiat', 'ford', 'renault', 'toyota', 'hyundai', 'jeep', 'peugeot', 'nissan', 'honda'],
 }
 
