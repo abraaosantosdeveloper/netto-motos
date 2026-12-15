@@ -1,12 +1,16 @@
 // Netto Motos — PostgreSQL (dados transacionais)
-// Versão 3 · 28/11/2026 · sem carrinho: cada pedido é uma reserva ou uma finalização pelo WhatsApp, sempre com 1 moto.
+// Versão 3.3 · 05/12/2026 · pedido do painel pode nascer sem cliente, mas só é pago com o telefone do cliente cadastrado.
+// v3.2 · WhatsApp do site só redireciona; venda pelo WhatsApp é lançada no painel; MFA por SMS ou e-mail.
+// Base: v3.1 · sem carrinho; pedido pertence a um CLIENTE (customers), que existe mesmo sem conta.
+// O admin lança pedidos para clientes sem conta; quando a pessoa cria conta e confirma o telefone, os pedidos são ligados.
+// DDL correspondente: schema-postgres.sql (testado no PostgreSQL 16).
 // Cadastro, autenticação (sessão opaca em cookie HttpOnly), reservas/pedidos, pagamentos, estoque por unidade (chassi),
 // avaliações, perguntas, notificações, LGPD, auditoria, idempotência e outbox.
 // Os modelos de moto ficam no MongoDB (motorcycle_models): aqui aparecem como model_id / sku, sem FK entre bancos.
 // IDs uuid: gerados na aplicação como UUID v7 (ordenáveis); o default gen_random_uuid() é só reserva.
 // Dinheiro: numeric(12,2) no banco; a API converte para centavos (inteiro).
 // Extensões: citext, pg_trgm.
-// Mudanças da v2 → v3: ver BANCO_ALTERACOES_V3.md.
+// Mudanças: ver BANCO_ALTERACOES_V3.md (seções v3 e v3.1).
 
 Project netto_motos_pg {
   database_type: 'PostgreSQL'
@@ -22,8 +26,8 @@ Enum user_role {
 }
 
 Enum mfa_method {
-  totp
-  sms
+  sms   [note: 'código para o telefone confirmado']
+  email [note: 'código para o e-mail confirmado']
 }
 
 Enum motorcycle_type {
@@ -33,7 +37,12 @@ Enum motorcycle_type {
 
 Enum order_kind {
   reservation [note: 'botão "Reservar esta moto": unidade presa por store_settings.reservation_hold_hours (48 h)']
-  whatsapp    [note: 'botão "Finalizar pelo WhatsApp": pedido criado, unidade presa por whatsapp_hold_hours']
+  whatsapp    [note: 'venda combinada no WhatsApp; só o painel lança (CHECK kind <> whatsapp OR source = admin)']
+}
+
+Enum order_source {
+  site  [note: 'criado pelo cliente no site']
+  admin [note: 'lançado pela equipe no painel (venda pelo WhatsApp/balcão)']
 }
 
 Enum order_status {
@@ -104,11 +113,34 @@ Enum data_request_type {
   deletion [note: '"Excluir conta"']
 }
 
-Enum data_request_status {
+Enum request_status {
   pending
   processing
   done
   rejected
+}
+
+Enum link_review_reason {
+  cpf_mismatch [note: 'CPF do cliente sem conta difere do CPF da conta']
+  phone_in_use [note: 'telefone já confirmado em outra conta']
+  email_in_use [note: 'v3.3: e-mail já ligado a outra conta']
+}
+
+Enum link_review_status {
+  pending
+  approved
+  rejected
+}
+
+Enum otp_channel {
+  sms
+  email
+}
+
+Enum otp_purpose {
+  phone_verification [note: 'cadastro: confirma o celular e liga os pedidos antigos']
+  mfa_setup
+  mfa_login
 }
 
 // ---------- Configuração da loja ----------
@@ -116,7 +148,7 @@ Enum data_request_status {
 Table store_settings {
   id smallint [pk, note: 'linha única: CHECK (id = 1)']
   reservation_hold_hours smallint [not null, default: 48]
-  whatsapp_hold_hours smallint [not null, default: 24]
+  admin_order_hold_hours smallint [not null, default: 48, note: 'pedido lançado pelo painel']
   max_open_orders_per_customer smallint [not null, default: 3]
   whatsapp_number varchar(15) [not null, note: 'só dígitos com DDI; também vai para o front em config.js']
   store_hours varchar(120)
@@ -129,40 +161,75 @@ Table store_settings {
 // ---------- Cadastro e conta ----------
 
 Table users {
-  id uuid [pk, default: `gen_random_uuid()`]
-  full_name varchar(150) [not null]
-  display_name varchar(60)
-  cpf_encrypted bytea [not null, note: 'AES-256-GCM na aplicação (nonce||ciphertext||tag); API devolve só mascarado']
-  cpf_key_id smallint [not null, default: 1, note: 'qual chave cifrou; permite rotação']
-  cpf_hmac char(64) [unique, not null, note: 'HMAC-SHA256 com chave própria: login por CPF e unicidade sem expor o número']
-  email citext [unique, not null, note: 'citext: unicidade sem diferenciar maiúsculas']
+  id uuid [pk, default: `gen_random_uuid()`, note: 'CONTA de acesso: cliente com cadastro ou equipe da loja']
+  email citext [unique, not null]
   email_verified_at timestamptz
-  phone varchar(20) [not null, note: 'E.164; celular / WhatsApp']
-  birth_date date
-  city varchar(80)
-  avatar_url text
-  password_hash text [not null, note: 'argon2id (m=64MB, t=3, p=1)']
+  password_hash text [not null, note: 'argon2id']
   password_changed_at timestamptz [not null, default: `now()`]
   role user_role [not null, default: 'customer']
+  display_name varchar(60) [note: '"Como prefere ser chamada"']
+  staff_name varchar(150) [note: 'obrigatório quando role <> customer']
+  cpf_hmac char(64) [unique, note: 'login por CPF; obrigatório para customer']
+  phone_e164 varchar(16) [note: 'telefone da conta, formato E.164']
+  phone_verified_at timestamptz [note: 'preenchido após o código; só então os pedidos com o mesmo telefone são ligados']
   failed_login_count smallint [not null, default: 0]
-  locked_until timestamptz [note: 'bloqueio progressivo após falhas']
+  locked_until timestamptz
   accepted_terms_at timestamptz [not null]
-  terms_version varchar(20) [not null, note: 'versão dos termos/privacidade aceita']
+  terms_version varchar(20) [not null]
   version integer [not null, default: 0]
   created_at timestamptz [not null, default: `now()`]
   updated_at timestamptz [not null, default: `now()`]
-  deleted_at timestamptz [note: 'exclusão LGPD: anonimiza dados pessoais, mantém pedidos']
+  deleted_at timestamptz
 
   indexes {
-    role
-    created_at
-    full_name [type: gin, note: 'gin_trgm_ops: "Buscar cliente" no painel']
+    phone_e164 [unique, name: 'users_phone_verified_uk', note: 'parcial WHERE phone_verified_at IS NOT NULL: um telefone confirmado = uma conta']
+    role [note: 'parcial WHERE role <> customer']
+  }
+}
+
+Table customers {
+  id uuid [pk, default: `gen_random_uuid()`, note: 'PESSOA que compra; existe mesmo sem conta. Pedidos apontam para cá']
+  user_id uuid [unique, ref: - users.id, note: 'nulo = cliente sem conta (lançado pelo admin)']
+  full_name varchar(150) [not null]
+  phone_e164 varchar(16) [not null, note: 'contato/WhatsApp; chave da ligação automática']
+  email citext [note: 'v3.3: opcional, cadastrado pela equipe; liga pelo e-mail confirmado da conta']
+  cpf_encrypted bytea [note: 'AES-256-GCM na aplicação; nota fiscal e emplacamento']
+  cpf_key_id smallint
+  cpf_hmac char(64) [note: 'compara CPF na ligação sem decifrar']
+  birth_date date
+  city varchar(80)
+  merged_into_id uuid [ref: > customers.id, note: 'cliente sem conta absorvido pelo cliente da conta ao ligar']
+  created_by uuid [ref: > users.id, note: 'equipe que cadastrou; nulo = cadastro pelo site']
+  version integer [not null, default: 0]
+  created_at timestamptz [not null, default: `now()`]
+  updated_at timestamptz [not null, default: `now()`]
+  deleted_at timestamptz
+
+  indexes {
+    phone_e164 [name: 'customers_unlinked_phone_ix', note: 'parcial WHERE user_id IS NULL AND merged_into_id IS NULL AND deleted_at IS NULL']
+    cpf_hmac
+    full_name [type: gin, note: 'gin_trgm_ops: "Buscar cliente"']
+  }
+}
+
+Table customer_link_reviews {
+  id uuid [pk, default: `gen_random_uuid()`]
+  customer_id uuid [not null, ref: > customers.id, note: 'cliente sem conta encontrado pelo telefone']
+  user_id uuid [not null, ref: > users.id, note: 'conta que confirmou o telefone']
+  reason link_review_reason [not null]
+  status link_review_status [not null, default: 'pending']
+  resolved_by uuid [ref: > users.id]
+  created_at timestamptz [not null, default: `now()`]
+  resolved_at timestamptz
+
+  indexes {
+    (customer_id, user_id) [unique, note: 'parcial WHERE status = pending']
   }
 }
 
 Table addresses {
   id uuid [pk, default: `gen_random_uuid()`]
-  user_id uuid [not null, ref: > users.id]
+  customer_id uuid [not null, ref: > customers.id, note: 'v3.1: do cliente (o admin pode salvar endereço de quem não tem conta)']
   label varchar(40)
   recipient varchar(150)
   cep char(8) [not null]
@@ -174,11 +241,10 @@ Table addresses {
   state char(2) [not null]
   is_default boolean [not null, default: false]
   created_at timestamptz [not null, default: `now()`]
-  deleted_at timestamptz [note: 'soft delete: pedidos antigos guardam address_snapshot']
+  deleted_at timestamptz
 
   indexes {
-    user_id
-    user_id [unique, name: 'ux_addresses_default', note: 'índice parcial WHERE is_default AND deleted_at IS NULL']
+    customer_id [unique, name: 'addresses_one_default_uk', note: 'parcial WHERE is_default AND deleted_at IS NULL']
   }
 }
 
@@ -199,7 +265,7 @@ Table data_requests {
   id uuid [pk, default: `gen_random_uuid()`]
   user_id uuid [not null, ref: > users.id]
   type data_request_type [not null]
-  status data_request_status [not null, default: 'pending']
+  status request_status [not null, default: 'pending']
   requested_at timestamptz [not null, default: `now()`]
   completed_at timestamptz
   file_ref text [note: 'arquivo da exportação em bucket privado; apagado após download ou 24 h']
@@ -215,11 +281,8 @@ Table data_requests {
 
 Table user_mfa {
   user_id uuid [pk, ref: - users.id]
-  method mfa_method [not null]
-  totp_secret_encrypted bytea [note: 'AES-GCM com TOTP_ENC_KEY']
-  phone_for_sms varchar(20)
+  method mfa_method [not null, note: 'código por SMS (telefone confirmado) ou e-mail (e-mail confirmado)']
   confirmed_at timestamptz [note: 'nulo até o primeiro código válido']
-  last_used_step bigint [note: 'impede reuso do mesmo código TOTP']
   enabled_at timestamptz [not null, default: `now()`]
 }
 
@@ -293,6 +356,27 @@ Table user_tokens {
   }
 }
 
+Table otp_codes {
+  id uuid [pk, default: `gen_random_uuid()`]
+  user_id uuid [not null, ref: > users.id]
+  session_id uuid [ref: > sessions.id, note: 'obrigatório em mfa_login']
+  purpose otp_purpose [not null]
+  channel otp_channel [not null, note: 'phone_verification só por sms']
+  destination_hmac char(64) [not null, note: 'HMAC do telefone/e-mail: limite de envios sem guardar o texto']
+  phone_e164 varchar(16) [note: 'telefone confirmado em phone_verification']
+  code_hash char(64) [not null, note: 'HMAC-SHA256 do código de 6 dígitos; o código nunca é gravado']
+  attempts smallint [not null, default: 0, note: 'CHECK (attempts <= 5)']
+  ip_prefix inet
+  created_at timestamptz [not null, default: `now()`]
+  expires_at timestamptz [not null, note: '10 min']
+  consumed_at timestamptz
+
+  indexes {
+    (destination_hmac, created_at) [note: 'limite de envio por destino']
+    (ip_prefix, created_at) [note: 'limite de envio por IP']
+  }
+}
+
 Table login_attempts {
   id bigserial [pk]
   identifier_hmac char(64) [not null, note: 'HMAC do e-mail/CPF digitado: limita tentativas sem guardar o texto']
@@ -325,8 +409,8 @@ Table security_events {
 
 Table audit_log {
   id bigserial [pk]
-  actor_id uuid [not null, ref: > users.id, note: 'equipe da loja']
-  action varchar(60) [not null, note: 'order.payment_confirmed, order.status_changed, model.updated, customer.viewed, customer.note_updated, settings.updated, sales.exported']
+  actor_id uuid [ref: > users.id, note: 'equipe da loja; nulo = sistema (ex.: ligação automática)']
+  action varchar(60) [not null, note: 'order.created_by_admin, customer.linked, customer.link_undone, order.payment_confirmed, order.status_changed, model.updated, customer.viewed, customer.note_updated, settings.updated, sales.exported']
   entity_type varchar(30) [not null]
   entity_id varchar(40) [not null]
   diff jsonb [note: 'antes/depois, sem dados sensíveis']
@@ -416,7 +500,9 @@ Table orders {
   id uuid [pk, default: `gen_random_uuid()`]
   code varchar(12) [unique, not null, note: 'NM-0042: gerado por sequence order_code_seq; é o identificador mostrado ao cliente']
   kind order_kind [not null]
-  user_id uuid [not null, ref: > users.id]
+  source order_source [not null, default: 'site']
+  customer_id uuid [ref: > customers.id, note: 'v3.3: nulo só em pedido do painel ainda sem cliente; CHECK: sem cliente não vira paid/ready/delivered; pedido do site sempre tem cliente']
+  created_by uuid [not null, ref: > users.id, note: 'o próprio cliente (site) ou a equipe (admin)']
   status order_status [not null, default: 'awaiting_payment']
   fulfillment fulfillment_type [not null]
   address_id uuid [ref: > addresses.id]
@@ -439,8 +525,9 @@ Table orders {
   cancelled_at timestamptz
 
   indexes {
-    (user_id, created_at)
-    (user_id, status) [note: 'limite de pedidos em aberto por cliente']
+    (customer_id, created_at)
+    customer_id [note: 'parcial WHERE status = awaiting_payment: limite de pedidos em aberto']
+    created_at [name: 'orders_without_customer_ix', note: 'parcial WHERE customer_id IS NULL AND status = awaiting_payment: selo "Sem cliente"']
     hold_until [note: 'parcial WHERE status = awaiting_payment: job de expiração']
     (kind, status, created_at)
     paid_at
@@ -619,7 +706,7 @@ Table recently_viewed {
 }
 
 Table customer_notes {
-  customer_id uuid [pk, ref: - users.id, note: 'v3: uma observação por cliente, como no painel']
+  customer_id uuid [pk, ref: - customers.id, note: 'uma observação por cliente (com ou sem conta)']
   body text [not null, note: 'só a equipe vê; nunca sai em /me']
   version integer [not null, default: 0]
   updated_by uuid [not null, ref: > users.id]
@@ -648,9 +735,16 @@ Table outbox_events {
 // inventory_units.order_item_id (agora order_id), sessions.refresh_token_hash (agora token_hash + csrf_hash),
 // customer_notes com várias linhas (agora 1 por cliente), orders.reserved_until (agora hold_until).
 //
-// Criar pedido (reservation ou whatsapp), numa transação:
+// Ligação automática (após confirmar o telefone da conta), numa transação:
+//   (dispara ao confirmar o telefone OU o e-mail da conta)
+//   1) candidatos = customers sem conta com o mesmo phone_e164 (telefone confirmado) ou o mesmo email (e-mail confirmado), ativos (FOR UPDATE)
+//   2) CPF do candidato nulo ou igual ao da conta → merged_into_id = cliente da conta; orders.customer_id migra; audit_log
+//   3) CPF diferente → customer_link_reviews (cpf_mismatch); a equipe decide no painel
+//   Antes da confirmação, a API não revela se existem pedidos com o telefone.
+//
+// Criar pedido (reservation ou whatsapp, site ou admin), numa transação:
 //   0) idempotency_keys: INSERT ... ON CONFLICT DO NOTHING; se já existe, devolve a resposta salva
-//   1) conta pedidos em aberto do usuário (limite de store_settings)
+//   1) conta pedidos em aberto do cliente (limite de store_settings)
 //   2) escolhe a unidade: SELECT ... FROM inventory_units WHERE sku = ? AND status = 'available' FOR UPDATE SKIP LOCKED LIMIT 1
 //      nenhuma → 409 unit-unavailable
 //   3) unidade -> reserved (order_id); UPDATE inventory SET reserved = reserved + 1 WHERE sku = ? AND reserved < on_hand

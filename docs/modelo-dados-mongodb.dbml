@@ -1,11 +1,12 @@
 // Netto Motos — MongoDB (catálogo de motos)
-// Versão 3 · 28/11/2026 · loja de motos elétricas e a combustão, sem carrinho.
+// Versão 3.1 · 04/12/2026 · loja de motos elétricas e a combustão, sem carrinho.
+// Script de criação correspondente: schema-mongodb.js (validadores $jsonSchema + índices).
 // Peças, acessórios, oficina e compatibilidade com a moto do cliente ficaram de fora (em espera).
 // DBML não tem documento aninhado: subdocumentos e arrays embutidos aparecem como
 // tabelas "colecao_campo" com a nota [embutido]. Eles NÃO são coleções separadas.
 // Estoque, unidades (chassi), preço pago, pedidos, reservas e avaliações ficam no PostgreSQL.
 // O Mongo guarda só dados públicos do catálogo: nenhum dado pessoal de cliente entra aqui.
-// Mudanças da v2 → v3: ver BANCO_ALTERACOES_V3.md.
+// Mudanças: ver BANCO_ALTERACOES_V3.md. A v3.1 não muda o Mongo (clientes ficam só no PostgreSQL).
 
 Project netto_motos_mongo {
   database_type: 'MongoDB'

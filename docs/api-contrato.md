@@ -1,6 +1,6 @@
 # Netto Motos — Contrato da API v1
 
-Versão 1.0 · 28/11/2026. Este é o documento que o front-end e o back-end seguem para falar um com o outro.
+Versão 1.3 · 05/12/2026 (1.1: cliente com ou sem conta e pedidos lançados pelo painel · 1.2: "Comprar pelo WhatsApp" só redireciona; verificação em duas etapas por SMS ou e-mail · 1.3: cliente do pedido obrigatório antes do pagamento; ligação também pelo e-mail confirmado). Este é o documento que o front-end e o back-end seguem para falar um com o outro.
 Front-end: GitHub Pages (estático). API e bancos: Railway.
 Este documento manda sobre os mocks: se um JSON em `mocks/` discordar daqui, o mock está errado.
 
@@ -86,6 +86,7 @@ O front chama `fetch(url, { credentials: 'include' })`.
   font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com;
   connect-src 'self' https://api.nettomotos.com.br; form-action 'self'; base-uri 'self'; object-src 'none'
   ```
+  Enquanto não houver etapa de build, `connect-src` também lista `http://localhost:8080` para o desenvolvimento local. O risco é baixo (só a própria máquina do visitante), e o item sai do deploy assim que existir uma etapa de publicação.
   Toda página também leva `<meta name="referrer" content="no-referrer">`. Sem `onclick` inline e sem `<script>` inline.
   (`frame-ancestors` não funciona via meta. Se no futuro for preciso bloquear iframes, o caminho é Cloudflare na frente do Pages.)
 - **Nenhum dado sensível vai na URL.** Query string só leva filtros, ids públicos e códigos de pedido. O link de redefinir senha leva um token de uso único que vale 30 min; o front o envia por POST no corpo e **remove o token da URL na hora** com `history.replaceState`.
@@ -147,6 +148,8 @@ Sem stack trace e sem nome de classe ou de tabela.
 |---|---|
 | `POST /auth/login` | 5/min e 20/h por identificador; bloqueio progressivo |
 | `POST /auth/register`, `/auth/password/forgot` | 3/10 min por IP |
+| `POST /me/phone/verify`, `/me/mfa`, `/auth/mfa/send` | 3/h e 10/dia por destino; 10/dia por IP |
+| `GET /models/{id}/whatsapp-link` | 30/min por IP |
 | `POST /orders` | 10/h por usuário; no máximo **3 pedidos em aberto** por cliente |
 | `POST` de avaliações e perguntas | 10/dia por usuário |
 | Público (`GET /models...`) | 120/min por IP |
@@ -157,7 +160,8 @@ Sem stack trace e sem nome de classe ou de tabela.
 
 - `customer`: só `/me/*`, `/orders` e as rotas públicas. **Toda rota de cliente pega o usuário da sessão.** Não existe `userId` na URL nem no corpo, o que fecha a porta para IDOR.
 - `staff`: `/admin/*`, menos exclusão e exportação de dados de cliente.
-- `owner`: tudo, inclusive configurações da loja e exportação de vendas.
+- `owner`: tudo, inclusive configurações da loja, exportação de vendas e desfazer ligação de cliente.
+- **Pedido de cliente sem conta:** fica no cliente (`customers`). Ele aparece em "Minhas compras" só depois que a conta confirma o mesmo telefone ou o mesmo e-mail cadastrado pela equipe (ver `docs/banco-alteracoes-v3.md`, v3.1). Antes disso, a API não confirma nem nega a existência desses pedidos.
 - O front só esconde ou mostra elementos. Quem bloqueia de verdade é a API (403 em `/admin/*`).
 - Toda ação de escrita em `/admin/*` vai para o `audit_log`, com autor, ação, entidade, diferença, IP e horário.
 
@@ -172,19 +176,22 @@ Sem stack trace e sem nome de classe ou de tabela.
 |---|---|---|
 | `GET /auth/csrf` | pub | → `{ token }` (cria uma sessão anônima se não houver) |
 | `GET /auth/me` | pub | → `200 { id, name, displayName, role, mfaRequired, emailVerified }` ou `401` |
-| `POST /auth/register` | pub | `{ fullName, email, phone, cpf, city, password, acceptTerms: true, termsVersion }` → `201 Me` + `Set-Cookie` (o e-mail é verificado depois) |
+| `POST /auth/register` | pub | `{ fullName, email, phone, cpf, city, password, acceptTerms: true, termsVersion }` → `201 Me` + `Set-Cookie`. O e-mail e o telefone são confirmados depois; a resposta **nunca** diz se já existem pedidos com aquele telefone |
 | `POST /auth/login` | pub | `{ login (e-mail ou CPF), password }` → `200 Me` ou `200 { mfaRequired: true }` |
+| `POST /auth/mfa/send` | pub* | `{ channel?: 'sms'\|'email' }` → `202`. Envia o código da segunda etapa para o canal escolhido no cadastro do MFA (vale 10 min). *Só com uma sessão em `mfaRequired` |
 | `POST /auth/mfa/verify` | pub* | `{ code }` ou `{ recoveryCode }` → `200 Me` (rotaciona a sessão) |
 | `POST /auth/logout` | cli | → `204` + cookie apagado |
 | `POST /auth/password/forgot` | pub | `{ email }` → `202` |
 | `POST /auth/password/reset` | pub | `{ token, password }` → `204` (revoga todas as sessões) |
-| `POST /auth/email/verify` | pub | `{ token }` → `204` |
+| `POST /auth/email/verify` | pub | `{ token }` → `200 { emailVerified: true, linkedOrders: number, pendingReview: boolean }`. Liga os clientes sem conta com o mesmo e-mail **cadastrado pela equipe** (mesmas travas de CPF da confirmação de telefone) |
 | `POST /auth/passkeys/options` · `POST /auth/passkeys/login` | pub | WebAuthn (challenge com 5 min de validade, guardado no servidor) |
-| `GET /me` · `PATCH /me` | cli | `{ fullName, displayName, phone, birthDate, city }` (CPF e e-mail não mudam por aqui) |
+| `POST /me/phone/verify` | cli | → `202`. Envia por **SMS** o código de 6 dígitos para o telefone da conta (vale 10 min). Só existe para quem tem conta |
+| `POST /me/phone/verify/confirm` | cli | `{ code }` → `200 { phoneVerified: true, linkedOrders: number, pendingReview: boolean }`. Só aqui a API liga os pedidos de clientes sem conta com o mesmo telefone. 5 tentativas por código; depois `429` |
+| `GET /me` · `PATCH /me` | cli | `{ fullName, displayName, phone, birthDate, city }`. CPF e e-mail não mudam por aqui; trocar o telefone zera `phoneVerified` e não religa nada |
 | `PUT /me/password` | cli | `{ currentPassword, newPassword }` → `204` (rotaciona a sessão) |
 | `GET /me/sessions` · `DELETE /me/sessions/{id}` · `POST /me/sessions/revoke-others` | cli | "Dispositivos conectados" |
 | `GET /me/security-events?limit=10` | cli | "Atividade recente": `{ event, deviceLabel, city, createdAt }` |
-| `POST /me/mfa/totp` → `{ otpauthUri }` · `POST /me/mfa/totp/confirm { code }` → `{ recoveryCodes[] }` (mostrados uma vez só) · `DELETE /me/mfa` | cli | |
+| `POST /me/mfa` `{ method: 'sms'\|'email' }` → `202` (envia código) · `POST /me/mfa/confirm { code }` → `{ recoveryCodes[] }` (mostrados uma vez só) · `DELETE /me/mfa { password }` | cli | SMS exige telefone confirmado; e-mail exige e-mail confirmado |
 | `POST /me/passkeys/options` · `POST /me/passkeys` · `DELETE /me/passkeys/{id}` | cli | |
 | `GET/POST /me/addresses` · `PATCH/DELETE /me/addresses/{id}` · `POST /me/addresses/{id}/default` | cli | `{ label, recipient, cep, street, number, complement, district, city, state }` |
 | `GET/PUT /me/notification-preferences` | cli | `[{ type, channel, enabled }]` |
@@ -204,6 +211,7 @@ Sem stack trace e sem nome de classe ou de tabela.
 | `GET /models/{id}/reviews?sort=relevant\|recent\|critical&withPhotos=true&cursor` | `{ items[{ id, authorName, rating, title, comment, photos[], verified, helpfulCount, createdAt, reply? }], summary{ avg, count, dist, withPhotos } }` |
 | `GET /models/{id}/questions?cursor` | `{ items[{ id, authorName, body, createdAt, answer?{ body, createdAt } }], total }` |
 | `GET /search/suggest?q=` | até 6 itens `{ id, title, type, priceCents }`; `q` entre 2 e 60 caracteres |
+| `GET /models/{id}/whatsapp-link?color=<key>` | → `{ url }` com `https://wa.me/558191805542?text=<mensagem codificada>`. A mensagem cita o modelo (e a cor, se vier) e pede mais informações. Público, sem login, não cria pedido. O número vem de `store_settings` |
 
 ```ts
 ModelCard   = { id, slug, type: 'electric'|'combustion', title, categoryId, priceCents, coverUrl, coverAlt,
@@ -222,7 +230,7 @@ CombustionSpecs = { type: 'combustion', displacementCc, powerHp, torqueKgfm?, to
 ### 6.3 Pedidos e reservas (cliente)
 | Método e rota | Corpo e resposta |
 |---|---|
-| `POST /orders` `[cli]` + `Idempotency-Key` | `{ kind: 'reservation'\|'whatsapp', modelId, colorKey, fulfillment: 'pickup'\|'delivery', addressId?, tradeIn?, note? }` → `201 Order` · `409 unit-unavailable` · `409 too-many-open-orders` · `422` |
+| `POST /orders` `[cli]` + `Idempotency-Key` | **Só reserva** (`kind: 'reservation'`; `whatsapp` dá 422). `{ kind, modelId, colorKey, fulfillment: 'pickup'\|'delivery', addressId?, tradeIn?, note? }` → `201 Order` · `409 unit-unavailable` · `409 too-many-open-orders` · `422` |
 | `GET /me/orders?kind=&status=&q=&cursor` `[cli]` | "Minhas reservas" e "Minhas compras" |
 | `GET /me/orders/{code}` `[cli]` | `Order` com `timeline[]` |
 | `POST /me/orders/{code}/cancel` `[cli]` + `Idempotency-Key` | `{ reason? }` → `200 Order`. Só vale com `awaiting_payment`; senão `409 order-not-cancellable` |
@@ -232,11 +240,11 @@ CombustionSpecs = { type: 'combustion', displacementCc, powerHp, torqueKgfm?, to
 | `GET /me/questions` · `GET /me/reviews/pending` · `GET /me/recently-viewed` `[cli]` | blocos de "Minha conta" |
 
 ```ts
-Order = { id, code: 'NM-0042', kind, status: 'awaiting_payment'|'paid'|'ready'|'delivered'|'cancelled'|'expired',
+Order = { id, code: 'NM-0042', kind, source: 'site'|'admin', status: 'awaiting_payment'|'paid'|'ready'|'delivered'|'cancelled'|'expired',
           item: { modelId, title, colorLabel, specsSummary, unitPriceCents, coverUrl },
           fulfillment, address?: { label, line, city, state }, subtotalCents, shippingCents,
           registrationFeeCents, discountCents, totalCents, tradeIn?, note?,
-          holdUntil: string,              // até quando a unidade fica presa (reserva: 48 h; whatsapp: 24 h)
+          holdUntil: string,              // até quando a unidade fica presa (reserva do site ou pedido do painel)
           createdAt, paidAt?, deliveredAt?, cancelledAt?,
           whatsapp: { text: string },     // mensagem pronta; o front monta o wa.me com o número de config.js
           timeline?: [{ status, at }] }
@@ -247,20 +255,26 @@ Cada pedido tem **uma moto**. Os dois tipos prendem uma unidade física até `ho
 | Método e rota | Corpo e resposta |
 |---|---|
 | `GET /admin/dashboard?period=7d\|30d\|90d\|month\|year` | `{ revenueCents, ordersPaid, avgTicketCents, unitsSold, openReservations, pendingPayments, series[], topModels[], topCategories[] }` |
-| `GET /admin/orders?status=&kind=&q=&cursor` | `q` busca por código, nome ou e-mail |
+| `GET /admin/orders?status=&kind=&source=&missingCustomer=&q=&cursor` | `q` busca por código, nome, telefone ou e-mail |
+| `POST /admin/orders` + `Idempotency-Key` | Cliente **opcional** no lançamento. `{ kind, customerId?, newCustomer?: { fullName, phone, phoneConfirmed: true, email?, cpf? }, modelId, colorKey, fulfillment, address?, priceCents?, note? }` → `201 Order` (`source: 'admin'`). `phoneConfirmed` é obrigatório: o painel mostra o número e o admin confirma antes de salvar. Vale o mesmo `409 unit-unavailable` do site |
+| `PUT /admin/orders/{id}/customer` + `If-Match` | **"Cadastrar telefone do cliente".** `{ customerId }` ou `{ newCustomer: { fullName, phone, phoneConfirmed: true, email?, cpf? } }` → `200 Order`. Só com `awaiting_payment`; troca de cliente vai para o `audit_log` |
+| `GET /admin/customers/lookup?phone=` | → até 5 clientes com o telefone `{ id, name, hasAccount, ordersCount }`, para o admin reaproveitar o cadastro em vez de duplicar |
+| `POST /admin/customers` · `PATCH /admin/customers/{id}` + `If-Match` | `{ fullName, phone, email?, cpf?, birthDate?, city? }`. Cliente sem conta |
+| `GET /admin/link-reviews?status=pending` · `POST /admin/link-reviews/{id}/approve` · `POST /admin/link-reviews/{id}/reject` | Ligações que pararam por CPF diferente ou telefone já usado |
+| `POST /admin/customers/{id}/unlink` `[own]` | Desfaz uma ligação automática (os pedidos voltam para o cliente sem conta) |
 | `GET /admin/orders/{id}` | `Order` + `customer{ id, name, phone, email }` + `payments[]` + `history[]` + `ETag` |
-| `POST /admin/orders/{id}/payments` + `Idempotency-Key` | `{ method, amountCents, installments?, institution?, note? }` → muda para `paid` quando a soma chega ao total |
+| `POST /admin/orders/{id}/payments` + `Idempotency-Key` | `{ method, amountCents, installments?, institution?, note? }` → muda para `paid` quando a soma chega ao total. Sem cliente no pedido → `409 customer-required` |
 | `POST /admin/payments/{id}/revert` | `{ reason }` |
 | `PATCH /admin/orders/{id}/status` + `If-Match` | `{ to: 'ready'\|'delivered'\|'cancelled', note? }`. Só transições válidas; senão `409` |
 | `GET /admin/models?status=&type=&q=&cursor` · `GET /admin/models/{id}` | |
 | `POST /admin/models` · `PATCH /admin/models/{id}` + `If-Match` | `{ type, title, description, brandId, categoryId, modelYear, priceCents, specs, colors[{ key, label, hex, priceDeltaCents, stock, leadDays }], status: 'draft'\|'published' }`. O `specs` é validado pelo `type` |
 | `POST /admin/models/{id}/archive` | |
-| `GET /admin/customers?q=&cursor` · `GET /admin/customers/{id}` | `{ ..., totalSpentCents, ordersCount, history[] }` |
+| `GET /admin/customers?q=&hasAccount=&cursor` · `GET /admin/customers/{id}` | `{ ..., hasAccount, phoneVerified, totalSpentCents, ordersCount, history[] }` |
 | `PUT /admin/customers/{id}/note` + `If-Match` | `{ body }`. Observação interna, que o cliente nunca vê |
 | `GET /admin/reviews?status=pending` · `PATCH /admin/reviews/{id}` `{ status, reply? }` | moderação |
 | `GET /admin/questions?answered=false` · `POST /admin/questions/{id}/answer { body }` | |
 | `GET /admin/sales/export?period=` `[own]` | `text/csv`, gerado no servidor; não leva CPF |
-| `GET/PATCH /admin/settings` `[own]` | `{ reservationHoldHours, whatsappHoldHours, maxOpenOrdersPerCustomer, whatsappNumber, storeHours, address }` |
+| `GET/PATCH /admin/settings` `[own]` | `{ reservationHoldHours, adminOrderHoldHours, maxOpenOrdersPerCustomer, whatsappNumber, storeHours, address }` |
 
 ---
 
@@ -268,6 +282,6 @@ Cada pedido tem **uma moto**. Os dois tipos prendem uma unidade física até `ho
 - [ ] Domínio próprio `api.nettomotos.com.br` na API, com TLS automático do Railway.
 - [ ] PostgreSQL e Mongo **sem** TCP Proxy público; a API conecta por `*.railway.internal`.
 - [ ] Um usuário de banco só para a aplicação, com privilégio mínimo (sem DDL). As migrações (Flyway) rodam com outro usuário.
-- [ ] Segredos só em variáveis do Railway, nunca no repositório: `CPF_ENC_KEY` (AES-256-GCM, com `key_id` para rotação), `CPF_HMAC_KEY`, `TOTP_ENC_KEY`, credenciais dos bancos.
+- [ ] Segredos só em variáveis do Railway, nunca no repositório: `CPF_ENC_KEY` (AES-256-GCM, com `key_id` para rotação), `CPF_HMAC_KEY`, `OTP_HMAC_KEY`, credenciais dos bancos, credenciais do provedor de SMS e de e-mail.
 - [ ] Backup diário dos dois bancos, com teste de restauração.
 - [ ] Spring: `server.forward-headers-strategy=framework` (para enxergar HTTPS atrás do proxy); actuator fechado na rede pública.
