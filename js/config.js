@@ -1,10 +1,9 @@
 // Configuração pública do site. Tudo aqui vai para o navegador: nada de segredo.
+import { ENDERECO_DA_API } from './ambiente.js'
 
-const EM_DESENVOLVIMENTO = ['localhost', '127.0.0.1'].includes(location.hostname)
+export const ENDERECO_API = `${ENDERECO_DA_API}/api`
 
-export const ENDERECO_API = EM_DESENVOLVIMENTO ? 'http://localhost:3000/api' : 'https://administracao.nettomotos.com.br/api'
-
-export const ENDERECO_PAINEL = EM_DESENVOLVIMENTO ? 'http://localhost:3000/admin/' : 'https://administracao.nettomotos.com.br/admin/'
+export const ENDERECO_PAINEL = `${ENDERECO_DA_API}/admin/`
 
 /** WhatsApp da loja, só dígitos com DDI e DDD (formato de https://wa.me/). */
 export const WHATSAPP_DA_LOJA = '558191805542'
