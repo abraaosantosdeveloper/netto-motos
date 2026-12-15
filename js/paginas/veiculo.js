@@ -3,7 +3,7 @@
 // O link do WhatsApp de cada cor já vem pronto da API; a mensagem do financiamento é montada aqui (GUIA §5).
 import { buscarVeiculo, buscarVeiculos, registrarAcesso } from '../lib/api.js'
 import { criar, criarAmostra, criarFoto, porId, urlSegura } from '../lib/dom.js'
-import { formatarPreco } from '../lib/formato.js'
+import { celularValido, cpfValido, formatarCelular, formatarCpf, formatarPreco, lerValorEmCentavos } from '../lib/formato.js'
 import {
   categoriaDe, estaEmOferta, linhaDeApoio, linhasDaFicha, nomeDoVeiculo, precoFormatado, seloDeDesconto, validadeDaOferta,
 } from '../lib/veiculo.js'
@@ -96,9 +96,35 @@ function mostrarCores() {
 
 // ---------- Simular financiamento ----------
 
+/** Valor digitado ("5000", "R$ 5.000") no formato da loja; vazio vira R$ 0. */
+const valorEmReais = (texto) => formatarPreco(lerValorEmCentavos(texto))
+
+/** Mensagem do WhatsApp, uma informação por linha. Nada disso é salvo pelo site (LGPD: só o necessário para a simulação). */
 function mensagemDoFinanciamento(dados) {
-  const entrada = dados.get('entrada').trim() || 'R$ 0'
-  return `Olá! Sou ${dados.get('nome').trim()} e quero simular o financiamento do ${nomeDoVeiculo(veiculo)} na cor ${corEscolhida.nome} (${precoFormatado(veiculo)}). Entrada: ${entrada}, em ${dados.get('parcelas')} parcelas. ${TEXTO_DA_TROCA[dados.get('troca')]}`
+  return [
+    `Olá! Quero simular o financiamento do ${nomeDoVeiculo(veiculo)} na cor ${corEscolhida.nome} (${precoFormatado(veiculo)}).`,
+    `Nome: ${dados.get('nome').trim()}`,
+    `CPF: ${formatarCpf(dados.get('cpf'))}`,
+    `Celular: ${formatarCelular(dados.get('celular'))}`,
+    `Renda mensal aproximada: ${valorEmReais(dados.get('renda'))}`,
+    `Entrada: ${valorEmReais(dados.get('entrada'))}, em ${dados.get('parcelas')} parcelas.`,
+    TEXTO_DA_TROCA[dados.get('troca')],
+  ].join('\n')
+}
+
+/** Regra de cada campo conferido aqui, além do "required" do HTML. */
+const CONFERENCIAS = {
+  cpf: { valido: cpfValido, mensagem: 'Confira o CPF: os números não batem.', formatar: formatarCpf },
+  celular: { valido: celularValido, mensagem: 'Informe o celular com DDD, por exemplo (81) 99180-5542.', formatar: formatarCelular },
+  renda: { valido: (texto) => lerValorEmCentavos(texto) > 0, mensagem: 'Informe a sua renda mensal aproximada.', formatar: valorEmReais },
+}
+
+/** Marca o campo como inválido com a mensagem certa (MDN: setCustomValidity). Válido, mostra já formatado. */
+function conferirCampo(campo) {
+  const { valido, mensagem, formatar } = CONFERENCIAS[campo.name]
+  const ok = campo.value.trim() === '' || valido(campo.value)
+  campo.setCustomValidity(ok ? '' : mensagem)
+  if (ok && campo.value.trim() !== '') campo.value = formatar(campo.value)
 }
 
 function mostrarEtapaDoFinanciamento(etapa) {
@@ -121,8 +147,15 @@ function prepararFinanciamento() {
   })
   porId('financiamento-voltar').addEventListener('click', () => mostrarEtapaDoFinanciamento('formulario'))
 
+  Object.keys(CONFERENCIAS).forEach((nome) => {
+    const campo = formulario.elements[nome]
+    campo.addEventListener('change', () => conferirCampo(campo))
+    campo.addEventListener('input', () => campo.setCustomValidity(''))
+  })
+
   formulario.addEventListener('submit', (evento) => {
     evento.preventDefault()
+    Object.keys(CONFERENCIAS).forEach((nome) => conferirCampo(formulario.elements[nome]))
     if (!formulario.reportValidity()) return
     const mensagem = mensagemDoFinanciamento(new FormData(formulario))
     porId('financiamento-mensagem').textContent = mensagem
