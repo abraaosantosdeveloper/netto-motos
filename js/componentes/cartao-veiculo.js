@@ -6,9 +6,9 @@ import {
 } from '../lib/veiculo.js'
 
 /** Cartão em pé: foto com categoria e selo, nome, linha de apoio, preço e "Ver detalhes". */
-export function criarCartao(veiculo, posicao = 0) {
+export function criarCartao(veiculo, posicao = 0, cor = '') {
   const nome = nomeDoVeiculo(veiculo)
-  const endereco = enderecoDoVeiculo(veiculo)
+  const endereco = enderecoDoVeiculo(veiculo, cor)
   const categoria = categoriaDe(veiculo)
   const emOferta = estaEmOferta(veiculo)
 

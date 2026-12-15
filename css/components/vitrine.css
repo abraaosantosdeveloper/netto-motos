@@ -168,3 +168,33 @@
 @media (prefers-reduced-motion: reduce) {
   .carousel { scroll-behavior: auto; }
 }
+
+/* ---------- Catálogo: marcas por categoria, "Ver todas" e cor ---------- */
+.filters__group { margin: var(--space-2) 0 2px; color: var(--color-text-secondary); font: 600 12px / 1.3 var(--font-body); text-transform: uppercase; letter-spacing: 0.04em; }
+.filters__more { align-self: flex-start; padding: 0; color: var(--color-text); text-decoration: underline; }
+.filters__more:hover { color: var(--color-text); }
+.sheet-group__sub { flex-basis: 100%; color: var(--color-text-secondary); font: 600 12px / 1.3 var(--font-body); }
+.sheet-step { display: flex; flex-direction: column; gap: 18px; animation: step-in 0.22s ease-out; }
+@keyframes step-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .sheet-step { animation: none; } }
+.sheet-step[hidden], .sheet-group[hidden], .filters fieldset[hidden] { display: none; }
+
+/* bolinha da cor cadastrada no painel (--cor vem do hex, via CSSOM) */
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(27, 31, 42, 0.2);
+  border-radius: 50%;
+  background: var(--cor, transparent);
+}
+.check .swatch { margin-right: 2px; }
+.pill .swatch { margin-right: 6px; vertical-align: -3px; }
+
+/* ---------- Logos das marcas (img/marcas/, 256 × 256 com fundo transparente) ---------- */
+img.brand-tile__mark { width: 56px; height: 56px; padding: 4px; object-fit: contain; }
+.filter-logo { flex: none; width: 20px; height: 20px; object-fit: contain; }
+.filter-logo--iniciais { display: inline-grid; place-items: center; border-radius: 50%; background: var(--color-bg-section); font: 700 8px / 1 var(--font-title); }
+.check .filter-logo { margin-right: 2px; }
+.pill .filter-logo { margin-right: 6px; vertical-align: -5px; }

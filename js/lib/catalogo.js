@@ -23,6 +23,32 @@ export const MARCAS = {
   nissan: 'Nissan',
 }
 
+/** Marcas de cada categoria, na ordem em que aparecem nos filtros (nada de Ford em motos). Igual ao painel. */
+export const MARCAS_POR_CATEGORIA = {
+  moto: ['shineray', 'honda', 'yamaha'],
+  bike_eletrica: ['shineray'],
+  carro: ['chevrolet', 'volkswagen', 'fiat', 'ford', 'renault', 'toyota', 'hyundai', 'jeep', 'peugeot', 'nissan', 'honda'],
+}
+
+/** Arquivo do logo de cada marca em img/marcas/ (256 × 256, fundo transparente). Sem logo, a tela mostra as iniciais. */
+export const LOGOS_DAS_MARCAS = {
+  shineray: 'shineray.png',
+  honda: 'honda.svg',
+  chevrolet: 'chevrolet.png',
+  volkswagen: 'volkswagen.png',
+  fiat: 'fiat.png',
+  ford: 'ford.png',
+  renault: 'renault.png',
+  toyota: 'toyota.png',
+  hyundai: 'hyundai.png',
+  jeep: 'jeep.png',
+  peugeot: 'peugeot.png',
+  nissan: 'nissan.png',
+}
+
+/** Quantas marcas cada categoria mostra no filtro antes do "Ver todas". */
+export const MARCAS_NO_FILTRO = 5
+
 /** Faixas do filtro de preço, em centavos (a API compara com o preço atual, promocional quando vigente). */
 export const FAIXAS_DE_PRECO = {
   'ate-20-mil': { nome: 'Até R$ 20 mil', precoMaximo: 2000000 },

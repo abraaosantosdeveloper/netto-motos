@@ -48,4 +48,24 @@ export function criarFoto(url, atributos = {}) {
   return foto
 }
 
+/** Bolinha com a cor cadastrada (hex). Vai por CSSOM, porque a CSP não aceita o atributo style no HTML. */
+export function criarAmostra(hex) {
+  const amostra = criar('span', { class: 'swatch', 'aria-hidden': 'true' })
+  amostra.style.setProperty('--cor', hex)
+  return amostra
+}
+
+/**
+ * Logo da marca (decorativo: o nome sempre aparece ao lado). Sem arquivo, ou se ele falhar, ficam as iniciais.
+ * @param {string} nome  nome da marca, para as iniciais
+ * @param {string | undefined} arquivo  arquivo em img/marcas/
+ */
+export function criarLogoDaMarca(nome, arquivo, classe = 'brand-logo') {
+  const iniciais = criar('span', { class: `${classe} ${classe}--iniciais`, 'aria-hidden': 'true', texto: nome.slice(0, 2).toUpperCase() })
+  if (!arquivo) return iniciais
+  const logo = criar('img', { class: classe, src: `./img/marcas/${arquivo}`, alt: '', width: 256, height: 256, loading: 'lazy', decoding: 'async' })
+  logo.addEventListener('error', () => logo.replaceWith(iniciais), { once: true })
+  return logo
+}
+
 export const porId = (id) => document.getElementById(id)

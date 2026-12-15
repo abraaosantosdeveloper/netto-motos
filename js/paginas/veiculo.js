@@ -2,7 +2,7 @@
 // descrição, ficha técnica e "Veja também". Ao abrir, conta 1 acesso para "Mais procurados".
 // O link do WhatsApp de cada cor já vem pronto da API; a mensagem do financiamento é montada aqui (GUIA §5).
 import { buscarVeiculo, buscarVeiculos, registrarAcesso } from '../lib/api.js'
-import { criar, criarFoto, porId, urlSegura } from '../lib/dom.js'
+import { criar, criarAmostra, criarFoto, porId, urlSegura } from '../lib/dom.js'
 import { formatarPreco } from '../lib/formato.js'
 import {
   categoriaDe, estaEmOferta, linhaDeApoio, linhasDaFicha, nomeDoVeiculo, precoFormatado, seloDeDesconto, validadeDaOferta,
@@ -18,7 +18,9 @@ const TEXTO_DA_TROCA = {
   carro: 'Tenho um carro para dar na troca.',
 }
 
-const slug = new URLSearchParams(location.search).get('slug')
+const parametros = new URLSearchParams(location.search)
+const slug = parametros.get('slug')
+const corDoCatalogo = (parametros.get('cor') ?? '').toLowerCase()
 let veiculo = null
 let corEscolhida = null
 
@@ -40,12 +42,12 @@ function mostrarIndisponivel(erro) {
   }
 }
 
-// ---------- Galeria ----------
+// ---------- Galeria (cada cor tem as próprias fotos: as da bege só aparecem na bege) ----------
 
-function mostrarGaleria() {
+function mostrarGaleria(cor) {
   const principal = porId('foto-principal')
-  const fotos = veiculo.fotos.length ? veiculo.fotos : [{ url: null }]
-  const nome = nomeDoVeiculo(veiculo)
+  const fotos = cor.fotos.length ? cor.fotos : [{ url: null }]
+  const nome = `${nomeDoVeiculo(veiculo)} ${cor.nome}`
 
   const escolherFoto = (indice) => {
     principal.src = fotos[indice].url ? urlSegura(fotos[indice].url) : './img/placeholders/produto-4x3.svg'
@@ -68,6 +70,7 @@ function mostrarGaleria() {
 
 function escolherCor(cor) {
   corEscolhida = cor
+  mostrarGaleria(cor)
   porId('cor-escolhida').textContent = cor.nome
   porId('cores').querySelectorAll('.color-chip').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.cor === cor.nome)))
   const link = urlSegura(cor.linkWhatsapp)
@@ -83,11 +86,12 @@ function mostrarCores() {
       'data-cor': cor.nome,
       'aria-pressed': 'false',
       'aria-disabled': String(!cor.disponivel),
-    }, [cor.nome, !cor.disponivel && criar('span', { class: 'color-chip__out', texto: 'Esgotada' })])
+    }, [criarAmostra(cor.hex), cor.nome, !cor.disponivel && criar('span', { class: 'color-chip__out', texto: 'Esgotada' })])
     chip.addEventListener('click', () => cor.disponivel && escolherCor(cor))
     return chip
   }))
-  escolherCor(veiculo.cores.find((cor) => cor.disponivel))
+  const disponiveis = veiculo.cores.filter((cor) => cor.disponivel)
+  escolherCor(disponiveis.find((cor) => cor.nome.toLowerCase() === corDoCatalogo) ?? disponiveis[0])
 }
 
 // ---------- Simular financiamento ----------
@@ -184,7 +188,6 @@ async function iniciar() {
   }
 
   mostrarDados()
-  mostrarGaleria()
   mostrarCores()
   prepararFinanciamento()
   terminarCarregamento()

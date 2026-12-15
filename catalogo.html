@@ -59,7 +59,8 @@
           <form class="filters__body" id="filtros-lateral">
             <fieldset><legend>Categoria</legend><div id="lateral-categoria"></div></fieldset>
             <fieldset><legend>Preço</legend><div id="lateral-faixa"></div></fieldset>
-            <fieldset><legend>Marca</legend><div id="lateral-marca"></div></fieldset>
+            <fieldset><legend>Marca</legend><div id="lateral-marca"></div><button type="button" class="btn btn--link filters__more" id="lateral-ver-marcas" aria-haspopup="dialog" hidden>Ver todas</button></fieldset>
+            <fieldset hidden><legend>Cor</legend><div id="lateral-cor"></div></fieldset>
           </form>
         </aside>
 
@@ -75,28 +76,48 @@
       </div>
     </main>
 
-    <dialog class="sheet" id="janela-filtros" aria-labelledby="janela-filtros-titulo">
+    <dialog class="sheet" id="janela-filtros" role="dialog" aria-modal="true" aria-labelledby="janela-filtros-titulo">
       <div class="sheet__inner">
         <div class="sheet__head">
+          <button type="button" class="icon-btn" id="janela-voltar" aria-label="Voltar" hidden><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-arrow-left" /></svg></button>
           <h2 class="sheet__title" id="janela-filtros-titulo">Filtros</h2>
           <button type="button" class="icon-btn" data-fechar aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg></button>
         </div>
-        <div class="sheet-group">
-          <span class="sheet-group__label" id="janela-categoria-rotulo">Categoria</span>
-          <div class="sheet-group__pills" role="group" aria-labelledby="janela-categoria-rotulo" id="janela-categoria"></div>
+        <div class="sheet-step" data-etapa="filtros">
+          <div class="sheet-group">
+            <span class="sheet-group__label" id="janela-categoria-rotulo">Categoria</span>
+            <div class="sheet-group__pills" role="group" aria-labelledby="janela-categoria-rotulo" id="janela-categoria"></div>
+          </div>
+          <div class="sheet-group">
+            <span class="sheet-group__label" id="janela-faixa-rotulo">Preço</span>
+            <div class="sheet-group__pills" role="group" aria-labelledby="janela-faixa-rotulo" id="janela-faixa"></div>
+          </div>
+          <div class="sheet-group">
+            <span class="sheet-group__label" id="janela-marca-rotulo">Marca</span>
+            <div class="sheet-group__pills" role="group" aria-labelledby="janela-marca-rotulo" id="janela-marca"></div>
+            <button type="button" class="btn btn--link filters__more" id="janela-ver-marcas" hidden>Ver todas</button>
+          </div>
+          <div class="sheet-group" hidden>
+            <span class="sheet-group__label" id="janela-cor-rotulo">Cor</span>
+            <div class="sheet-group__pills" role="group" aria-labelledby="janela-cor-rotulo" id="janela-cor"></div>
+          </div>
         </div>
-        <div class="sheet-group">
-          <span class="sheet-group__label" id="janela-faixa-rotulo">Preço</span>
-          <div class="sheet-group__pills" role="group" aria-labelledby="janela-faixa-rotulo" id="janela-faixa"></div>
-        </div>
-        <div class="sheet-group">
-          <span class="sheet-group__label" id="janela-marca-rotulo">Marca</span>
-          <div class="sheet-group__pills" role="group" aria-labelledby="janela-marca-rotulo" id="janela-marca"></div>
-        </div>
+        <div class="sheet-step" data-etapa="marcas" id="janela-todas-marcas" hidden></div>
         <div class="sheet__foot">
           <button type="button" class="btn btn--outline" id="janela-limpar">Limpar</button>
           <button type="button" class="btn btn--primary" id="janela-aplicar">Ver veículos</button>
         </div>
+      </div>
+    </dialog>
+
+    <!-- desktop: "Ver todas" da lateral. Só as marcas do contexto da página (PADROES §3 e §5) -->
+    <dialog class="sheet" id="janela-marcas" role="dialog" aria-modal="true" aria-labelledby="janela-marcas-titulo">
+      <div class="sheet__inner">
+        <div class="sheet__head">
+          <h2 class="sheet__title" id="janela-marcas-titulo">Marcas</h2>
+          <button type="button" class="icon-btn" data-fechar aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg></button>
+        </div>
+        <div class="sheet-step" id="lista-todas-marcas"></div>
       </div>
     </dialog>
 

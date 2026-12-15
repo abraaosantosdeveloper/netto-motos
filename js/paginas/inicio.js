@@ -1,7 +1,7 @@
 // Início: Ofertas, Mais procurados (carrossel deitado) e Marcas, a partir de GET /api/inicio.
 import { buscarInicio } from '../lib/api.js'
-import { MARCAS } from '../lib/catalogo.js'
-import { criar, porId } from '../lib/dom.js'
+import { LOGOS_DAS_MARCAS, MARCAS } from '../lib/catalogo.js'
+import { criar, criarLogoDaMarca, porId } from '../lib/dom.js'
 import { prepararCabecalho } from '../componentes/cabecalho.js'
 import {
   criarCartao, criarCartaoDestaque, criarEsqueletos, criarEsqueletosDestaque, criarEstadoDeErro,
@@ -48,11 +48,11 @@ function prepararCarrossel() {
   })
 }
 
-/** Marcas da lista fixa, com as iniciais até os logos chegarem (img/marcas/). */
+/** Marcas da lista fixa, com o logo de img/marcas/ (ou as iniciais, para marca ainda sem logo). */
 function mostrarMarcas() {
   porId('marcas').replaceChildren(...Object.entries(MARCAS).map(([slug, nome]) => criar('li', {}, [
     criar('a', { class: 'brand-tile', href: `./catalogo.html?marca=${slug}` }, [
-      criar('span', { class: 'brand-tile__mark', 'aria-hidden': 'true', texto: nome.slice(0, 2).toUpperCase() }),
+      criarLogoDaMarca(nome, LOGOS_DAS_MARCAS[slug], 'brand-tile__mark'),
       criar('span', { class: 'brand-tile__name', texto: nome }),
     ]),
   ])))

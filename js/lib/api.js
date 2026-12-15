@@ -43,6 +43,9 @@ export function buscarVeiculos(filtros) {
   return pedir(`/veiculos?${parametros}`)
 }
 
+/** [{ nome, hex }] das cores com estoque, para o filtro de cor do catálogo. */
+export const buscarCores = (categoria) => pedir(categoria ? `/cores?categoria=${encodeURIComponent(categoria)}` : '/cores')
+
 export const buscarVeiculo = (slug) => pedir(`/veiculos/${encodeURIComponent(slug)}`)
 
 /** Conta 1 acesso para "Mais procurados". Falhar aqui não pode atrapalhar a página. */

@@ -28,7 +28,8 @@ export const precoFormatado = (veiculo) => formatarPreco(precoAtual(veiculo))
 
 export const categoriaDe = (veiculo) => CATEGORIAS[veiculo.categoria]
 
-export const enderecoDoVeiculo = (veiculo) => `./veiculo.html?slug=${encodeURIComponent(veiculo.slug)}`
+/** Com a cor do filtro do catálogo, a página do veículo já abre nela. */
+export const enderecoDoVeiculo = (veiculo, cor = '') => `./veiculo.html?${new URLSearchParams(cor ? { slug: veiculo.slug, cor } : { slug: veiculo.slug })}`
 
 /** Linhas [rótulo, valor] da ficha técnica, sem os campos que ainda não foram preenchidos. */
 export function linhasDaFicha(veiculo) {
