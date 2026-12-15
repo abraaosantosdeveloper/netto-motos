@@ -2,510 +2,127 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' https://api.nettomotos.com.br; form-action 'self'; base-uri 'self'; object-src 'none'" />
-    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' http://localhost:3000 https://service.nettomotos.com.br; form-action 'self'; base-uri 'self'; object-src 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Netto Motos · Motos elétricas e a combustão</title>
-    <meta
-      name="description"
-      content="Motos elétricas e a combustão em Pernambuco. Compare pela ficha técnica, reserve online e finalize pelo WhatsApp."
-    />
+    <title>Netto Motos · Motos novas, bikes elétricas e carros usados</title>
+    <meta name="description" content="Motos novas, bikes elétricas e carros usados em Pernambuco. Veja fotos, ficha e preço e negocie direto no WhatsApp." />
     <meta name="theme-color" content="#E02B2B" />
 
-    <!-- Fontes: Google Fonts só no desenvolvimento. Antes de produção, servir os woff2 pelo próprio domínio (guia §8.2). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap"
-    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" />
 
     <link rel="stylesheet" href="./css/styles.css" />
-    <script type="module" src="./js/pages/home.js"></script>
+    <script type="module" src="./js/paginas/inicio.js"></script>
   </head>
 
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- ================= Cabeçalho ================= -->
     <header class="site-header">
       <div class="container site-header__bar">
-        <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+        <a href="./" class="logo-link" aria-label="Netto Motos, página inicial">
           <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
         </a>
-
-        <!-- busca fixa no cabeçalho (tablet e desktop) -->
-        <form class="search search--header" role="search" action="./catalogo.html" method="get">
-          <label for="q" class="sr-only">Buscar motos</label>
-          <input
-            id="q"
-            name="q"
-            type="search"
-            class="search__input"
-            placeholder="Buscar modelo, marca ou cilindrada"
-            autocomplete="off"
-            enterkeyhint="search"
-          />
-          <button type="submit" class="search__btn" aria-label="Buscar">
-            <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
-          </button>
-        </form>
-
+        <nav class="header-nav" aria-label="Categorias">
+          <a class="nav-link" href="./catalogo.html?categoria=moto">Motos novas</a>
+          <a class="nav-link" href="./catalogo.html?categoria=bike_eletrica">Bikes elétricas</a>
+          <a class="nav-link" href="./catalogo.html?categoria=carro">Carros usados</a>
+        </nav>
         <div class="header-actions">
-          <!-- celular: a busca abre numa modal -->
-          <button
-            type="button"
-            class="icon-btn search-toggle"
-            id="search-toggle"
-            aria-haspopup="dialog"
-            aria-controls="search-dialog"
-            aria-label="Buscar motos"
-          >
-            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
-          </button>
-          <!-- só administradores (tablet e desktop) -->
-          <a href="./painel.html" class="admin-link" id="admin-link" hidden>
-            <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-admin-panel" /></svg>
-            Painel administrativo
+          <a class="btn btn--whatsapp btn--sm header-actions__whatsapp" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>Falar no WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+          <a class="icon-btn icon-btn--whatsapp" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp (abre em nova aba)">
+            <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>
           </a>
-          <!-- "Entrar" para visitante; "Olá, nome" com o menu da conta (js/components/site-header.js) -->
-          <div class="account-slot" id="account-slot">
-            <a href="./entrar.html" class="header-link">
-              <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>
-              <span>Entrar</span>
-            </a>
-          </div>
         </div>
       </div>
-
-      <nav class="category-nav" aria-label="Categorias">
-        <ul class="container category-nav__list" role="list">
-          <li><a class="category-nav__link" href="./" aria-current="page">Início</a></li>
-          <li><a class="category-nav__link" href="./catalogo.html">Todas as motos</a></li>
-          <li><a class="category-nav__link" href="./catalogo.html?type=electric">Elétricas</a></li>
-          <li><a class="category-nav__link" href="./catalogo.html?type=combustion">A combustão</a></li>
-          <li><a class="category-nav__link" href="./catalogo.html" data-category-icon="i-scooter">Scooters</a></li>
-          <li><a class="category-nav__link" href="./catalogo.html" data-category-icon="i-bike-electric">Bicicletas elétricas</a></li>
-          <li><a class="category-nav__link" href="#como-comprar">Como comprar</a></li>
-          <li><a class="category-nav__link" href="#sobre">Sobre</a></li>
-        </ul>
-      </nav>
     </header>
 
-    <!-- ================= Modal de busca (celular) ================= -->
-    <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
-      <h2 id="search-dialog-title" class="sr-only">Buscar motos</h2>
-      <form class="search" role="search" action="./catalogo.html" method="get">
-        <label for="q-dialog" class="sr-only">Buscar motos</label>
-        <input
-          id="q-dialog"
-          name="q"
-          type="search"
-          class="search__input"
-          placeholder="Buscar modelo, marca ou cilindrada"
-          autocomplete="off"
-          enterkeyhint="search"
-        />
-        <button type="submit" class="search__btn" aria-label="Buscar">
-          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
-        </button>
-      </form>
-      <button type="button" class="icon-btn search-dialog__close" aria-label="Fechar busca">
-        <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
-      </button>
-    </dialog>
-
     <main id="conteudo">
-      <!-- ================= Hero ================= -->
       <section class="hero" aria-labelledby="hero-titulo">
         <div class="container hero__inner">
           <div class="hero__content">
-            <h1 id="hero-titulo" class="hero__title">
-              Sua próxima moto, <span class="highlight">elétrica ou a combustão</span>
-            </h1>
-            <p class="hero__text">
-              Compare modelos pela ficha técnica, abra a ficha da moto e escolha: reservar em um minuto ou
-              finalizar direto pelo WhatsApp. A negociação, o financiamento e a documentação fecham com a gente no WhatsApp.
-            </p>
-            <div class="hero__actions">
-              <a class="btn btn--primary" href="./catalogo.html?type=electric"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-electric" /></svg>Ver elétricas</a>
-              <a class="btn btn--outline" href="./catalogo.html?type=combustion"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-combustion" /></svg>Ver a combustão</a>
-            </div>
-          </div>
-          <div class="hero__media"><img src="./img/placeholders/banner-16x9.svg" alt="" width="1600" height="900" fetchpriority="high" /></div>
-        </div>
-      </section>
-
-      <!-- ================= Vantagens (cards sobre a faixa vermelha) ================= -->
-      <section class="perks" aria-label="Vantagens">
-        <ul class="container perks__list" role="list">
-          <li class="perk">
-            <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-clock" /></svg></span>
-            <span class="perk__body">
-              <strong class="perk__title">Reserve em 1 minuto</strong>
-              <span class="perk__text">A moto fica separada para você por 48 h enquanto a gente conversa.</span>
-            </span>
-          </li>
-          <li class="perk">
-            <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg></span>
-            <span class="perk__body">
-              <strong class="perk__title">Negocie no WhatsApp</strong>
-              <span class="perk__text">Pix, cartão, financiamento ou consórcio, combinado direto com a loja.</span>
-            </span>
-          </li>
-          <li class="perk">
-            <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-clipboard-check" /></svg></span>
-            <span class="perk__body">
-              <strong class="perk__title">Documentação inclusa</strong>
-              <span class="perk__text">Emplacamento e nota fiscal resolvidos antes da retirada.</span>
-            </span>
-          </li>
-        </ul>
-      </section>
-
-      <!-- ================= Tipo de moto ================= -->
-      <section class="section section--first" aria-labelledby="tipo-titulo">
-        <div class="container">
-          <div class="section__header">
-            <div class="section__heading">
-              <span class="eyebrow">Escolha o tipo</span>
-              <h2 id="tipo-titulo" class="section__title">Elétrica ou <span class="highlight">a combustão?</span></h2>
-            </div>
-          </div>
-          <ul class="type-grid" role="list">
-            <li>
-              <a class="type-card" href="./catalogo.html?type=electric">
-                <span class="type-card__media"><img src="./img/placeholders/produto-4x3.svg" alt="" width="400" height="300" loading="lazy" /></span>
-                <span class="type-card__body">
-                  <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-electric" /></svg></span>
-                  <span class="type-card__title">Elétricas</span>
-                  <span class="type-card__text">Motos, scooters e bicicletas elétricas. Sem gasolina e sem troca de óleo, recarga na tomada.</span>
-                  <span class="chips"><span class="chip">Voltagem</span><span class="chip">Velocidade máxima</span></span>
-                  <span class="type-card__link" data-type-count="electric">Ver modelos<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-arrow-right" /></svg></span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="type-card" href="./catalogo.html?type=combustion">
-                <span class="type-card__media"><img src="./img/placeholders/produto-4x3.svg" alt="" width="400" height="300" loading="lazy" /></span>
-                <span class="type-card__body">
-                  <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-combustion" /></svg></span>
-                  <span class="type-card__title">A combustão</span>
-                  <span class="type-card__text">Street, trail e scooters para o dia a dia e para a estrada, das 125 às 300 cilindradas.</span>
-                  <span class="chips"><span class="chip">Cilindrada</span><span class="chip">Potência</span><span class="chip">Autonomia</span></span>
-                  <span class="type-card__link" data-type-count="combustion">Ver modelos<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-arrow-right" /></svg></span>
-                </span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ================= Categorias ================= -->
-      <section class="section section--tight" aria-labelledby="categorias-titulo">
-        <div class="container">
-          <div class="section__header">
-            <div class="section__heading">
-              <span class="eyebrow">Categorias</span>
-              <h2 id="categorias-titulo" class="section__title">Encontre pelo <span class="highlight">estilo</span></h2>
-            </div>
-            <a class="section__link" href="./catalogo.html">Ver todas<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-arrow-right" /></svg></a>
-          </div>
-          <ul class="category-grid" role="list">
-            <li>
-              <a class="category-card" href="./catalogo.html" data-category-icon="i-motorcycle-electric">
-                <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-motorcycle-electric" /></svg></span>
-                <span class="category-card__name">Motos elétricas</span>
-                <span class="category-card__count" data-category-count></span>
-              </a>
-            </li>
-            <li>
-              <a class="category-card" href="./catalogo.html" data-category-icon="i-scooter-electric">
-                <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-scooter-electric" /></svg></span>
-                <span class="category-card__name">Scooters elétricas</span>
-                <span class="category-card__count" data-category-count></span>
-              </a>
-            </li>
-            <li>
-              <a class="category-card" href="./catalogo.html" data-category-icon="i-bike-electric">
-                <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-bike-electric" /></svg></span>
-                <span class="category-card__name">Bicicletas elétricas</span>
-                <span class="category-card__count" data-category-count></span>
-              </a>
-            </li>
-            <li>
-              <a class="category-card" href="./catalogo.html" data-category-icon="i-street">
-                <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-street" /></svg></span>
-                <span class="category-card__name">Street</span>
-                <span class="category-card__count" data-category-count></span>
-              </a>
-            </li>
-            <li>
-              <a class="category-card" href="./catalogo.html" data-category-icon="i-trail">
-                <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-trail" /></svg></span>
-                <span class="category-card__name">Trail</span>
-                <span class="category-card__count" data-category-count></span>
-              </a>
-            </li>
-            <li>
-              <a class="category-card" href="./catalogo.html" data-category-icon="i-scooter">
-                <span class="icon-circle"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-scooter" /></svg></span>
-                <span class="category-card__name">Scooters</span>
-                <span class="category-card__count" data-category-count></span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ================= Destaques (esqueleto pré-renderizado) ================= -->
-      <section class="section section--alt" aria-labelledby="destaques-titulo">
-        <div class="container">
-          <div class="section__header">
-            <div class="section__heading">
-              <span class="eyebrow">Destaques</span>
-              <h2 id="destaques-titulo" class="section__title">Modelos mais <span class="highlight">procurados</span></h2>
-            </div>
-            <a class="section__link" href="./catalogo.html">Ver catálogo<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-arrow-right" /></svg></a>
-          </div>
-
-          <ul class="product-grid" id="best-sellers" role="list" aria-busy="true" aria-describedby="best-sellers-status">
-            <li class="product-card product-card--skeleton" aria-hidden="true">
-              <div class="skeleton skeleton--media"></div>
-              <div class="product-card__body">
-                <div class="skeleton skeleton--line"></div>
-                <div class="skeleton skeleton--chips"></div>
-                <div class="skeleton skeleton--line skeleton--short"></div>
-                <div class="skeleton skeleton--price"></div>
-                <div class="skeleton skeleton--btn"></div>
-              </div>
-            </li>
-            <li class="product-card product-card--skeleton" aria-hidden="true">
-              <div class="skeleton skeleton--media"></div>
-              <div class="product-card__body">
-                <div class="skeleton skeleton--line"></div>
-                <div class="skeleton skeleton--chips"></div>
-                <div class="skeleton skeleton--line skeleton--short"></div>
-                <div class="skeleton skeleton--price"></div>
-                <div class="skeleton skeleton--btn"></div>
-              </div>
-            </li>
-            <li class="product-card product-card--skeleton" aria-hidden="true">
-              <div class="skeleton skeleton--media"></div>
-              <div class="product-card__body">
-                <div class="skeleton skeleton--line"></div>
-                <div class="skeleton skeleton--chips"></div>
-                <div class="skeleton skeleton--line skeleton--short"></div>
-                <div class="skeleton skeleton--price"></div>
-                <div class="skeleton skeleton--btn"></div>
-              </div>
-            </li>
-            <li class="product-card product-card--skeleton" aria-hidden="true">
-              <div class="skeleton skeleton--media"></div>
-              <div class="product-card__body">
-                <div class="skeleton skeleton--line"></div>
-                <div class="skeleton skeleton--chips"></div>
-                <div class="skeleton skeleton--line skeleton--short"></div>
-                <div class="skeleton skeleton--price"></div>
-                <div class="skeleton skeleton--btn"></div>
-              </div>
-            </li>
-            <li class="product-card product-card--skeleton" aria-hidden="true">
-              <div class="skeleton skeleton--media"></div>
-              <div class="product-card__body">
-                <div class="skeleton skeleton--line"></div>
-                <div class="skeleton skeleton--chips"></div>
-                <div class="skeleton skeleton--line skeleton--short"></div>
-                <div class="skeleton skeleton--price"></div>
-                <div class="skeleton skeleton--btn"></div>
-              </div>
-            </li>
-            <li class="product-card product-card--skeleton" aria-hidden="true">
-              <div class="skeleton skeleton--media"></div>
-              <div class="product-card__body">
-                <div class="skeleton skeleton--line"></div>
-                <div class="skeleton skeleton--chips"></div>
-                <div class="skeleton skeleton--line skeleton--short"></div>
-                <div class="skeleton skeleton--price"></div>
-                <div class="skeleton skeleton--btn"></div>
-              </div>
-            </li>
-            <li class="product-card product-card--skeleton" aria-hidden="true">
-              <div class="skeleton skeleton--media"></div>
-              <div class="product-card__body">
-                <div class="skeleton skeleton--line"></div>
-                <div class="skeleton skeleton--chips"></div>
-                <div class="skeleton skeleton--line skeleton--short"></div>
-                <div class="skeleton skeleton--price"></div>
-                <div class="skeleton skeleton--btn"></div>
-              </div>
-            </li>
-            <li class="product-card product-card--skeleton" aria-hidden="true">
-              <div class="skeleton skeleton--media"></div>
-              <div class="product-card__body">
-                <div class="skeleton skeleton--line"></div>
-                <div class="skeleton skeleton--chips"></div>
-                <div class="skeleton skeleton--line skeleton--short"></div>
-                <div class="skeleton skeleton--price"></div>
-                <div class="skeleton skeleton--btn"></div>
-              </div>
-            </li>
-          </ul>
-          <p class="sr-only" id="best-sellers-status" aria-live="polite">Carregando motos…</p>
-        </div>
-      </section>
-
-      <!-- ================= Como comprar ================= -->
-      <section class="section" id="como-comprar" aria-labelledby="como-titulo">
-        <div class="container">
-          <div class="section__header section__header--center">
-            <div class="section__heading">
-              <span class="eyebrow">Como comprar</span>
-              <h2 id="como-titulo" class="section__title">Do site para a garagem em <span class="highlight">3 passos</span></h2>
-            </div>
-          </div>
-          <ol class="steps" role="list">
-            <li class="step">
-              <span class="step__number" aria-hidden="true">1</span>
-              <h3 class="step__title">Escolha a moto</h3>
-              <p class="step__text">Filtre por tipo, compare a ficha técnica e veja as avaliações de quem já comprou.</p>
-            </li>
-            <li class="step">
-              <span class="step__number" aria-hidden="true">2</span>
-              <h3 class="step__title">Reserve ou finalize no WhatsApp</h3>
-              <p class="step__text">Na página da moto, reserve e ela fica separada por 48 h, ou finalize pelo WhatsApp e combine o pagamento com a loja.</p>
-            </li>
-            <li class="step">
-              <span class="step__number" aria-hidden="true">3</span>
-              <h3 class="step__title">Finalize no WhatsApp</h3>
-              <p class="step__text">Combine pagamento, financiamento e documentação. A loja confirma e você acompanha em "Minhas compras".</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- ================= Sobre ================= -->
-      <section class="section section--alt about" id="sobre" aria-labelledby="sobre-titulo">
-        <div class="container about__inner">
-          <div class="about__media">
-            <span class="about__photo"><img src="./img/placeholders/banner-16x9.svg" alt="" width="1600" height="900" loading="lazy" /></span>
-            <span class="about__badge"><strong data-delivered>[X]+</strong>motos entregues</span>
-          </div>
-          <div class="about__content">
-            <span class="eyebrow">Sobre a loja</span>
-            <h2 id="sobre-titulo" class="section__title">Atendimento de perto, <span class="highlight">compra sem complicação</span></h2>
-            <p class="about__text">[História da loja: desde quando vende motos, marcas que trabalha e o que diferencia o atendimento.]</p>
-            <ul class="checklist" role="list">
-              <li><span class="checklist__mark" aria-hidden="true">✓</span>Nota fiscal e documentação em dia</li>
-              <li><span class="checklist__mark" aria-hidden="true">✓</span>Financiamento e consórcio negociados no WhatsApp</li>
-              <li><span class="checklist__mark" aria-hidden="true">✓</span>Retirada na loja com a moto revisada</li>
+            <span class="eyebrow">Netto Motos</span>
+            <h1 id="hero-titulo" class="hero__title">Motos novas, bikes elétricas e carros usados</h1>
+            <p class="hero__text">Escolha o veículo e negocie direto com a loja pelo WhatsApp. Financiamento e troca também.</p>
+            <ul class="category-pills" role="list">
+              <li><a class="category-pill" href="./catalogo.html?categoria=moto"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-motorcycle" /></svg>Motos novas</a></li>
+              <li><a class="category-pill" href="./catalogo.html?categoria=bike_eletrica"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-bike-electric" /></svg>Bikes elétricas</a></li>
+              <li><a class="category-pill" href="./catalogo.html?categoria=carro"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-car" /></svg>Carros usados</a></li>
             </ul>
-            <p class="about__address"><strong>Endereço e horário</strong>[Endereço da loja] · Seg a sex, 8h–18h · Sáb, 8h–12h</p>
           </div>
+          <div class="hero__media"><img src="./img/placeholders/banner-16x9.svg" alt="Fachada da loja Netto Motos" width="1600" height="900" fetchpriority="high" /></div>
+        </div>
+      </section>
+
+      <section class="home-section" id="secao-ofertas" aria-labelledby="ofertas-titulo">
+        <div class="container">
+          <div class="section__header">
+            <h2 id="ofertas-titulo" class="section__title">Ofertas</h2>
+            <a class="section__link" href="./catalogo.html">Ver todos<svg class="icon icon--sm" aria-hidden="true"><use href="./img/sprite.svg#i-chevron-right" /></svg></a>
+          </div>
+          <ul class="vehicle-grid" id="ofertas" role="list" aria-busy="true"></ul>
+        </div>
+      </section>
+
+      <section class="home-section home-section--alt" id="secao-mais-procurados" aria-labelledby="procurados-titulo">
+        <div class="container">
+          <div class="section__header">
+            <h2 id="procurados-titulo" class="section__title">Mais procurados</h2>
+            <div class="carousel-controls">
+              <button type="button" class="icon-btn" data-rolar="-1" aria-controls="mais-procurados" aria-label="Anteriores"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-chevron-left" /></svg></button>
+              <button type="button" class="icon-btn" data-rolar="1" aria-controls="mais-procurados" aria-label="Próximos"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-chevron-right" /></svg></button>
+            </div>
+          </div>
+          <ul class="carousel" id="mais-procurados" role="list" aria-busy="true"></ul>
+        </div>
+      </section>
+
+      <section class="home-section" aria-labelledby="marcas-titulo">
+        <div class="container">
+          <h2 id="marcas-titulo" class="section__title">Marcas</h2>
+          <ul class="brand-list" id="marcas" role="list"></ul>
         </div>
       </section>
     </main>
 
-    <!-- ================= Rodapé ================= -->
     <footer class="site-footer">
       <div class="container site-footer__grid">
         <div class="site-footer__brand">
-          <a href="./" class="logo-link" aria-label="Netto Motos — página inicial">
+          <a href="./" class="logo-link" aria-label="Netto Motos, página inicial">
             <svg class="logo" aria-hidden="true"><use href="./img/logo.svg#logo" /></svg>
           </a>
-          <p>[Endereço completo]<br />CNPJ [00.000.000/0000-00]</p>
+          <p>[Endereço completo]<br />Seg a sex, 8h às 18h · sáb, 8h às 12h</p>
         </div>
-        <div>
+        <div class="site-footer__col">
+          <h2 class="site-footer__title">Catálogo</h2>
+          <a href="./catalogo.html?categoria=moto">Motos novas</a>
+          <a href="./catalogo.html?categoria=bike_eletrica">Bikes elétricas</a>
+          <a href="./catalogo.html?categoria=carro">Carros usados</a>
+        </div>
+        <div class="site-footer__col">
           <h2 class="site-footer__title">Atendimento</h2>
-          <ul class="site-footer__list" role="list">
-            <li><a class="site-footer__strong" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener noreferrer">WhatsApp [(81) 9 0000-0000]</a></li>
-            <li>Seg a sex, 8h–18h · Sáb, 8h–12h</li>
-            <li>Pix, cartão, financiamento</li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="site-footer__title">Ajuda</h2>
-          <ul class="site-footer__list" role="list">
-            <li><a href="./ajuda-como-comprar.html">Como comprar</a></li>
-            <li><a href="./ajuda-reservas.html">Reservas e prazos</a></li>
-            <li><a href="./ajuda-privacidade.html">Privacidade</a></li>
-          </ul>
+          <span>Compra, troca e financiamento pelo WhatsApp.</span>
+          <a class="site-footer__strong" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer">(81) 9180-5542<span class="sr-only"> (WhatsApp, abre em nova aba)</span></a>
         </div>
       </div>
-      <p class="container site-footer__bottom">© 2026 Netto Motos · todos os direitos reservados</p>
+      <div class="container site-footer__bottom">
+        <span>© 2026 Netto Motos · CNPJ [00.000.000/0000-00]</span>
+        <a href="https://service.nettomotos.com.br/admin/" data-painel rel="nofollow">Área do lojista</a>
+      </div>
     </footer>
 
-    <!-- ================= Barra inferior (celular) ================= -->
+    <a class="whatsapp-fab" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp (abre em nova aba)">
+      <svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>
+    </a>
+
     <nav class="bottom-nav" aria-label="Navegação principal">
       <ul class="bottom-nav__list" role="list">
         <li><a class="bottom-nav__link" href="./" aria-current="page"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-home" /></svg>Início</a></li>
-        <li><a class="bottom-nav__link" href="./catalogo.html"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-catalog" /></svg>Motos</a></li>
-        <li><a class="bottom-nav__link" href="https://wa.me/5581900000000" data-whatsapp target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></li>
-        <li><a class="bottom-nav__link" href="./conta.html"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-user" /></svg>Conta</a></li>
+        <li><a class="bottom-nav__link" href="./catalogo.html"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-catalog" /></svg>Catálogo</a></li>
+        <li><a class="bottom-nav__link bottom-nav__link--whatsapp" href="https://wa.me/558191805542" data-whatsapp target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>WhatsApp<span class="sr-only"> (abre em nova aba)</span></a></li>
       </ul>
     </nav>
-
-    <!-- Região única de toasts -->
-    <div class="toast-region" id="toast-region" aria-live="polite"></div>
-
-    <!-- ================= Moldes (templates) ================= -->
-    <template id="product-card-tpl">
-      <li class="product-card">
-        <div class="product-card__media">
-          <img class="product-card__img" width="400" height="300" loading="lazy" decoding="async" alt="" />
-          <span class="product-card__type">
-            <svg class="icon icon--sm" aria-hidden="true"><use /></svg>
-            <span class="product-card__type-text"></span>
-          </span>
-        </div>
-        <div class="product-card__body">
-          <h3 class="product-card__name">
-            <a class="product-card__link"><span class="product-card__name-text"></span></a>
-          </h3>
-          <ul class="chips product-card__specs" role="list"></ul>
-          <p class="product-card__rating"></p>
-          <p class="product-card__prices">
-            <span class="product-card__price"></span>
-          </p>
-          <p class="product-card__stock"></p>
-          <div class="product-card__actions">
-            <a class="btn btn--primary btn--sm btn--block product-card__details">Ver detalhes</a>
-          </div>
-        </div>
-      </li>
-    </template>
-
-    <template id="empty-state-tpl">
-      <li class="state">
-        <img class="state__img" src="./img/ilustracoes/sem-resultados.svg" alt="" />
-        <p class="state__title">Nenhuma moto por aqui ainda</p>
-        <p class="state__text">Veja o catálogo completo ou fale com a loja no WhatsApp.</p>
-        <a class="btn btn--outline" href="./catalogo.html">Ver catálogo</a>
-      </li>
-    </template>
-
-    <template id="error-state-tpl">
-      <li class="state">
-        <img class="state__img" src="./img/ilustracoes/erro-conexao.svg" alt="" />
-        <p class="state__title">Não foi possível carregar as motos</p>
-        <p class="state__text">Verifique sua conexão e tente de novo.</p>
-        <button type="button" class="btn btn--primary" data-retry>
-          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-refresh" /></svg>
-          Tentar de novo
-        </button>
-      </li>
-    </template>
-
-    <template id="toast-tpl">
-      <div class="toast">
-        <div class="toast__body">
-          <strong class="toast__title"></strong>
-          <span class="toast__text"></span>
-        </div>
-        <button type="button" class="icon-btn toast__close" aria-label="Fechar">
-          <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-close" /></svg>
-        </button>
-      </div>
-    </template>
   </body>
 </html>

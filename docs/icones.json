@@ -63,6 +63,10 @@
   "categoria": "navegacao",
   "descricao": "Câmera / foto"
  },
+ "car": {
+  "categoria": "moto",
+  "descricao": "Carro (tipo de veículo)"
+ },
  "cash": {
   "categoria": "pagamento",
   "descricao": "Dinheiro"

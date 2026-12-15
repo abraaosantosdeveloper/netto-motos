@@ -7,7 +7,7 @@ Os DBMLs da v3 já trazem todas as mudanças descritas aqui.
 ## Decisões que precisam de confirmação
 | # | Decisão adotada | Por quê |
 |---|---|---|
-| D1 | Pedido pelo WhatsApp também **prende a unidade**, por `whatsapp_hold_hours` (padrão 24 h) | Sem isso, duas pessoas finalizam a mesma moto e a loja só descobre na conversa |
+| D1 | ~~Pedido pelo WhatsApp do site prende a unidade~~ → **v3.2:** o botão do site só abre a conversa; a venda é lançada no painel e prende a unidade por `admin_order_hold_hours` | Ver seção v3.2 |
 | D2 | No máximo **3 pedidos em aberto** por cliente (`max_open_orders_per_customer`) | Evita que uma conta bloqueie o estoque com reservas falsas |
 | D3 | Reservar é gratuito | As páginas de ajuda já dizem isso; confirmar com a loja |
 | D4 | Domínio próprio (`www.` e `api.nettomotos.com.br`) | Cookie de sessão primário e `SameSite=Strict` (ver o contrato da API, seção 1) |
@@ -103,12 +103,63 @@ Os DBMLs da v3 já trazem todas as mudanças descritas aqui.
 
 ---
 
-## Ordem de migração (Flyway, PostgreSQL)
-1. `V3_1`: extensões `citext` e `pg_trgm`; enums novos; `ALTER TYPE order_kind ADD VALUE 'whatsapp'`.
-2. `V3_2`: migra os pedidos `cart` antigos (só existem em teste) para `whatsapp`; recria o enum sem `cart`.
-3. `V3_3`: `DROP TABLE cart_items, carts`; ajustes em `order_items`, `inventory_units`, `orders`, `reviews`, `customer_notes`.
-4. `V3_4`: refaz `sessions` (as sessões atuais são descartadas e todos entram de novo); cria `user_tokens`, `login_attempts`, `webauthn_challenges`, `audit_log`, `idempotency_keys`, `consents`, `data_requests`, `store_settings`.
-5. `V3_5`: índices com `CREATE INDEX CONCURRENTLY`, em migração separada e sem transação.
-6. `V3_6`: `GRANT` do usuário da aplicação (sem DDL; `audit_log` só com INSERT e SELECT).
+## v3.1 — pedido do cliente, com ou sem conta (04/12/2026)
 
-No Mongo: script idempotente `migrate-v3.js` que atualiza o `$jsonSchema`, cria os índices, preenche `schema_version: 3`, `specs_summary`, `version: 0` e cria o documento `store_info`.
+**Problema:** a venda fechada no WhatsApp por alguém sem cadastro não tinha onde ficar, e quem criasse conta depois não via as compras antigas.
+
+**Solução:** separar **cliente** (quem compra) de **conta** (quem faz login). Pedidos pertencem ao cliente. A conta só se liga a clientes antigos depois de **confirmar o telefone** por código.
+
+| Mudança | Princípio | Detalhe |
+|---|---|---|
+| Tabela **`customers`** | Consistência | Nome, telefone (E.164), CPF cifrado + HMAC, nascimento, cidade, `user_id` (vazio sem conta), `merged_into_id`, `created_by` |
+| `users` vira só a conta | Consistência | Fica com e-mail, senha, papel, `cpf_hmac` (login), `phone_e164` + **`phone_verified_at`** e `staff_name`. Os dados pessoais saem de `users` e vão para `customers`, sem duplicar |
+| `orders.user_id` → **`customer_id`** + **`source`** (`site`/`admin`) + **`created_by`** | Consistência | O admin lança o pedido para um cliente sem conta; o rastro mostra quem lançou |
+| `addresses` e `customer_notes` passam a apontar para `customers` | Consistência | O admin salva endereço e observação de quem ainda não tem conta |
+| Tabela **`phone_verifications`** (v3.2: virou `otp_codes`) | Segurança | Código de 6 dígitos guardado só como HMAC; vale 10 min; no máximo 5 tentativas; índices para limitar envios por número e por IP |
+| Índice único parcial `users (phone_e164) WHERE phone_verified_at IS NOT NULL` | Segurança | Um telefone confirmado pertence a uma única conta |
+| Tabela **`customer_link_reviews`** | Segurança | CPF diferente ou telefone já usado: nada é ligado sozinho; a equipe aprova ou rejeita |
+| Índice parcial `customers (phone_e164) WHERE user_id IS NULL AND merged_into_id IS NULL` | Desempenho | Busca dos candidatos à ligação sem varrer a tabela |
+| `store_settings.admin_order_hold_hours` | Consistência | Prazo da unidade presa em pedido lançado pelo painel |
+| `audit_log.actor_id` aceita nulo | Segurança | Registra a ligação automática feita pelo sistema (`customer.linked`) e permite desfazer (`customer.link_undone`) |
+
+**Regras da ligação** (a API aplica e o banco sustenta):
+1. Só depois do código confirmado. Antes disso, a API não revela se existe pedido com o telefone.
+2. Candidatos: mesmo telefone, sem conta, ativos. Se o candidato tiver CPF, ele precisa ser igual ao da conta.
+3. Ligação: o cliente antigo recebe `merged_into_id` e os pedidos migram para o cliente da conta, numa transação com `FOR UPDATE`.
+4. Divergência vai para `customer_link_reviews`. Telefone trocado na conta não religa nada sozinho.
+5. No painel, o admin confirma o telefone antes de salvar o pedido e pede o CPF sempre que possível.
+
+## v3.2 — WhatsApp só redireciona e verificação em duas etapas por SMS ou e-mail (05/12/2026)
+
+| Mudança | Princípio | Detalhe |
+|---|---|---|
+| Botão "Comprar pelo WhatsApp" não cria pedido | Consistência | Abre a conversa com `+55 81 9180-5542` e uma mensagem pronta com o modelo. Quem fecha a venda é a loja, que **lança o pedido no painel** e liga ao cliente pelo telefone |
+| `CHECK (kind <> 'whatsapp' OR source = 'admin')` em `orders` | Consistência | O site só cria reservas; venda pelo WhatsApp sai só do painel |
+| `store_settings.whatsapp_hold_hours` removido | Consistência | Pedido do painel usa `admin_order_hold_hours` |
+| `store_settings.whatsapp_number = '+558191805542'` | Consistência | Número central: a API monta o link e o front nunca tem o número fixo no código |
+| `mfa_method` passa a ser `sms` ou `email`; `user_mfa` perde os campos de TOTP | Segurança | Código enviado ao telefone **ou** ao e-mail já confirmados. Obrigatório para a equipe, opcional para clientes |
+| `phone_verifications` → **`otp_codes`** (`purpose`: `phone_verification`, `mfa_setup`, `mfa_login`) | Segurança | Uma tabela para todo código de uso único: só o HMAC do código, 10 min, 5 tentativas, limite por destino (HMAC) e por IP; `mfa_login` preso à sessão |
+| Confirmação de telefone **só no cadastro** | Segurança | Cliente sem conta nunca recebe código; os pedidos dele só são ligados quando ele vira usuário e confirma o celular |
+
+## v3.3 — telefone do cliente obrigatório antes do pagamento (05/12/2026)
+
+**Fluxo:** a equipe pode lançar o pedido assim que a venda é combinada, mesmo sem ter os dados do cliente. No detalhe do pedido, a ação **"Cadastrar telefone do cliente"** liga o pedido a um cliente: busca pelo celular, ou cadastra nome, celular, e-mail e CPF opcionais, com a confirmação do número. **Sem isso, o pagamento não pode ser confirmado.**
+
+| Mudança | Princípio | Detalhe |
+|---|---|---|
+| `orders.customer_id` aceita nulo | Consistência | Só para `source = 'admin'` (`orders_customer_site_ck`) |
+| `orders_customer_paid_ck` | Consistência | Pedido sem cliente não vira `paid`, `ready` ou `delivered`. O banco impede mesmo que a API erre |
+| Índice parcial `orders (created_at) WHERE customer_id IS NULL AND status = 'awaiting_payment'` | Desempenho | Selo "Sem cliente" e fila de pendências no painel |
+| `customers.email` (citext, opcional) + índice parcial dos clientes sem conta | Consistência | A equipe pode registrar o e-mail que o cliente informou |
+| Ligação também pelo **e-mail confirmado** | Segurança | Ao confirmar o telefone, liga clientes sem conta com o mesmo telefone. Ao confirmar o e-mail, liga clientes sem conta com o mesmo e-mail **cadastrado pela equipe**. As travas de CPF e de revisão valem para os dois caminhos |
+| `link_review_reason.email_in_use` | Segurança | E-mail já ligado a outra conta vai para revisão, nunca é ligado sozinho |
+| `v_open_orders` com `LEFT JOIN` e `missing_customer` | Consistência | Pedidos em aberto sem cliente continuam aparecendo |
+
+**Por que e-mail não confirmado não liga nada:** qualquer pessoa pode digitar o e-mail ou o telefone de outra no cadastro. Só a confirmação, por código SMS ou link no e-mail, prova que a conta é dona daquele contato.
+
+## Criação dos bancos (sem migrations)
+Como o sistema ainda não está em produção, os bancos nascem direto na versão atual:
+- **PostgreSQL:** `schema-postgres.sql` (v3.3), em uma transação: extensões, enums, 36 tabelas, índices, view, materialized views, papel `netto_app` e a linha de `store_settings`. Testado no PostgreSQL 16, incluindo um pedido lançado pelo admin e a ligação por telefone.
+- **MongoDB:** `schema-mongodb.js` (`mongosh "<url>" --file schema-mongodb.js`): 5 coleções com `$jsonSchema` e 17 índices. Pode rodar de novo sem duplicar nada.
+
+Migrations (Flyway) passam a ser usadas só para alterações futuras, a partir desta base.

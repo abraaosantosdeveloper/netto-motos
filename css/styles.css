@@ -1,5 +1,5 @@
 /* =========================================================
-   Netto Motos — folha de estilo principal
+   Netto Motos — folha de estilo da vitrine
    Ordem: tokens → base → componentes. Cada arquivo cuida de uma coisa.
    (Em produção, dá para juntar tudo num arquivo só com um script simples.)
    ========================================================= */
@@ -7,18 +7,15 @@
 @import url("./base.css");
 
 @import url("./components/icon.css");
+@import url("./components/common.css");
 @import url("./components/button.css");
 @import url("./components/form.css");
-@import url("./components/header.css");
-@import url("./components/search.css");
-@import url("./components/admin-entry.css");
-@import url("./components/home.css");
-@import url("./components/product-card.css");
-@import url("./components/product-page.css");
-@import url("./components/checkout.css");
-@import url("./components/help.css");
-@import url("./components/catalog.css");
-@import url("./components/account.css");
+@import url("./components/sheet.css");
 @import url("./components/skeleton.css");
 @import url("./components/feedback.css");
-@import url("./components/footer.css");
+@import url("./components/site-chrome.css");
+@import url("./components/vehicle-card.css");
+@import url("./components/home.css");
+@import url("./components/estoque.css");
+@import url("./components/veiculo.css");
+@import url("./components/vitrine.css");

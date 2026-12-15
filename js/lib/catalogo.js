@@ -1,0 +1,88 @@
+// Listas fixas do catálogo: categorias, marcas, faixas de preço e rótulos da ficha técnica.
+// A API manda só as chaves (categoria 'bike_eletrica', marca 'shineray'); os nomes que o site mostra ficam aqui.
+
+export const CATEGORIAS = {
+  moto: { nome: 'Motos novas', singular: 'Moto nova', icone: 'i-motorcycle' },
+  bike_eletrica: { nome: 'Bikes elétricas', singular: 'Bike elétrica', icone: 'i-bike-electric' },
+  carro: { nome: 'Carros usados', singular: 'Carro usado', icone: 'i-car' },
+}
+
+export const MARCAS = {
+  shineray: 'Shineray',
+  honda: 'Honda',
+  yamaha: 'Yamaha',
+  chevrolet: 'Chevrolet',
+  volkswagen: 'Volkswagen',
+  fiat: 'Fiat',
+  ford: 'Ford',
+  renault: 'Renault',
+  toyota: 'Toyota',
+  hyundai: 'Hyundai',
+  jeep: 'Jeep',
+  peugeot: 'Peugeot',
+  nissan: 'Nissan',
+}
+
+/** Marcas de cada categoria, na ordem em que aparecem nos filtros (nada de Ford em motos). Igual ao painel. */
+export const MARCAS_POR_CATEGORIA = {
+  moto: ['shineray', 'honda', 'yamaha'],
+  bike_eletrica: ['shineray'],
+  carro: ['chevrolet', 'volkswagen', 'fiat', 'ford', 'renault', 'toyota', 'hyundai', 'jeep', 'peugeot', 'nissan', 'honda'],
+}
+
+/** Arquivo do logo de cada marca em img/marcas/ (256 × 256, fundo transparente). Sem logo, a tela mostra as iniciais. */
+export const LOGOS_DAS_MARCAS = {
+  shineray: 'shineray.png',
+  honda: 'honda.svg',
+  chevrolet: 'chevrolet.png',
+  volkswagen: 'volkswagen.png',
+  fiat: 'fiat.png',
+  ford: 'ford.png',
+  renault: 'renault.png',
+  toyota: 'toyota.png',
+  hyundai: 'hyundai.png',
+  jeep: 'jeep.png',
+  peugeot: 'peugeot.png',
+  nissan: 'nissan.png',
+}
+
+/** Quantas marcas cada categoria mostra no filtro antes do "Ver todas". */
+export const MARCAS_NO_FILTRO = 5
+
+/** Faixas do filtro de preço, em centavos (a API compara com o preço atual, promocional quando vigente). */
+export const FAIXAS_DE_PRECO = {
+  'ate-20-mil': { nome: 'Até R$ 20 mil', precoMaximo: 2000000 },
+  '20-a-50-mil': { nome: 'R$ 20 a 50 mil', precoMinimo: 2000001, precoMaximo: 5000000 },
+  '50-a-100-mil': { nome: 'R$ 50 a 100 mil', precoMinimo: 5000001, precoMaximo: 10000000 },
+  'acima-de-100-mil': { nome: 'Acima de R$ 100 mil', precoMinimo: 10000001 },
+}
+
+const COMBUSTIVEIS = { gasolina: 'Gasolina', flex: 'Flex', etanol: 'Etanol', diesel: 'Diesel', hibrido: 'Híbrido', eletrico: 'Elétrico' }
+const PARTIDAS = { eletrica: 'Elétrica', pedal: 'Pedal', eletrica_e_pedal: 'Elétrica e pedal' }
+const CAMBIOS = { manual: 'Manual', automatico: 'Automático' }
+
+/** Campos da ficha técnica de cada categoria, na ordem em que aparecem na página do veículo. */
+export const FICHA_TECNICA = {
+  moto: [
+    { campo: 'cilindradaCc', rotulo: 'Cilindrada', formatar: (valor) => `${valor} cc` },
+    { campo: 'potenciaCv', rotulo: 'Potência', formatar: (valor) => `${valor} cv` },
+    { campo: 'combustivel', rotulo: 'Combustível', formatar: (valor) => COMBUSTIVEIS[valor] },
+    { campo: 'partida', rotulo: 'Partida', formatar: (valor) => PARTIDAS[valor] },
+    { campo: 'tanqueLitros', rotulo: 'Tanque', formatar: (valor) => `${valor} litros` },
+  ],
+  bike_eletrica: [
+    { campo: 'potenciaW', rotulo: 'Motor', formatar: (valor) => `${valor} W` },
+    { campo: 'bateriaV', rotulo: 'Bateria', formatar: (valor) => `${valor} V` },
+    { campo: 'bateriaAh', rotulo: 'Capacidade da bateria', formatar: (valor) => `${valor} Ah` },
+    { campo: 'autonomiaKm', rotulo: 'Autonomia', formatar: (valor) => `até ${valor} km` },
+    { campo: 'velocidadeMaxKmh', rotulo: 'Velocidade máxima', formatar: (valor) => `${valor} km/h` },
+    { campo: 'recargaHoras', rotulo: 'Recarga', formatar: (valor) => `${valor} horas` },
+  ],
+  carro: [
+    { campo: 'motor', rotulo: 'Motor', formatar: (valor) => valor },
+    { campo: 'cambio', rotulo: 'Câmbio', formatar: (valor) => CAMBIOS[valor] },
+    { campo: 'combustivel', rotulo: 'Combustível', formatar: (valor) => COMBUSTIVEIS[valor] },
+    { campo: 'portas', rotulo: 'Portas', formatar: (valor) => `${valor} portas` },
+    { campo: 'finalPlaca', rotulo: 'Final da placa', formatar: (valor) => valor },
+  ],
+}

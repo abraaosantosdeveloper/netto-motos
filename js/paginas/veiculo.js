@@ -1,0 +1,201 @@
+// Página do veículo: galeria, seletor de cor, "Negociar no WhatsApp", simulação de financiamento,
+// descrição, ficha técnica e "Veja também". Ao abrir, conta 1 acesso para "Mais procurados".
+// O link do WhatsApp de cada cor já vem pronto da API; a mensagem do financiamento é montada aqui (GUIA §5).
+import { buscarVeiculo, buscarVeiculos, registrarAcesso } from '../lib/api.js'
+import { criar, criarAmostra, criarFoto, porId, urlSegura } from '../lib/dom.js'
+import { formatarPreco } from '../lib/formato.js'
+import {
+  categoriaDe, estaEmOferta, linhaDeApoio, linhasDaFicha, nomeDoVeiculo, precoFormatado, seloDeDesconto, validadeDaOferta,
+} from '../lib/veiculo.js'
+import { linkDoWhatsapp, prepararCabecalho } from '../componentes/cabecalho.js'
+import { abrirJanela, prepararJanela } from '../componentes/janela.js'
+import { criarCartao } from '../componentes/cartao-veiculo.js'
+
+const QUANTIDADE_VEJA_TAMBEM = 4
+const TEXTO_DA_TROCA = {
+  nao: 'Não tenho veículo para a troca.',
+  moto: 'Tenho uma moto para dar na troca.',
+  carro: 'Tenho um carro para dar na troca.',
+}
+
+const parametros = new URLSearchParams(location.search)
+const slug = parametros.get('slug')
+const corDoCatalogo = (parametros.get('cor') ?? '').toLowerCase()
+let veiculo = null
+let corEscolhida = null
+
+// ---------- Estados da página ----------
+
+function terminarCarregamento() {
+  porId('esqueleto').hidden = true
+  document.querySelector('main').setAttribute('aria-busy', 'false')
+}
+
+function mostrarIndisponivel(erro) {
+  terminarCarregamento()
+  porId('indisponivel').hidden = false
+  porId('trilha-nome').textContent = 'Indisponível'
+  document.title = 'Veículo indisponível · Netto Motos'
+  if (erro && erro.status !== 404) {
+    porId('indisponivel-titulo').textContent = 'Não foi possível carregar o veículo'
+    porId('indisponivel-texto').textContent = erro.message
+  }
+}
+
+// ---------- Galeria (cada cor tem as próprias fotos: as da bege só aparecem na bege) ----------
+
+function mostrarGaleria(cor) {
+  const principal = porId('foto-principal')
+  const fotos = cor.fotos.length ? cor.fotos : [{ url: null }]
+  const nome = `${nomeDoVeiculo(veiculo)} ${cor.nome}`
+
+  const escolherFoto = (indice) => {
+    principal.src = fotos[indice].url ? urlSegura(fotos[indice].url) : './img/placeholders/produto-4x3.svg'
+    principal.alt = `${nome}, foto ${indice + 1} de ${fotos.length}`
+    porId('miniaturas').querySelectorAll('button').forEach((botao, posicao) => botao.setAttribute('aria-pressed', String(posicao === indice)))
+  }
+
+  porId('miniaturas').replaceChildren(...fotos.map((foto, indice) => {
+    const botao = criar('button', { type: 'button', class: 'gallery__thumb', 'aria-label': `Ver foto ${indice + 1} de ${fotos.length}`, 'aria-pressed': 'false' }, [
+      criarFoto(foto.url, { width: 120, height: 90, loading: 'lazy' }),
+    ])
+    botao.addEventListener('click', () => escolherFoto(indice))
+    return criar('li', {}, [botao])
+  }))
+  porId('miniaturas').hidden = fotos.length < 2
+  escolherFoto(0)
+}
+
+// ---------- Cores (PADROES §8: esgotada desabilitada, primeira com estoque já escolhida) ----------
+
+function escolherCor(cor) {
+  corEscolhida = cor
+  mostrarGaleria(cor)
+  porId('cor-escolhida').textContent = cor.nome
+  porId('cores').querySelectorAll('.color-chip').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.cor === cor.nome)))
+  const link = urlSegura(cor.linkWhatsapp)
+  porId('negociar').href = link
+  porId('barra-negociar').href = link
+}
+
+function mostrarCores() {
+  porId('cores').replaceChildren(...veiculo.cores.map((cor) => {
+    const chip = criar('button', {
+      type: 'button',
+      class: 'color-chip',
+      'data-cor': cor.nome,
+      'aria-pressed': 'false',
+      'aria-disabled': String(!cor.disponivel),
+    }, [criarAmostra(cor.hex), cor.nome, !cor.disponivel && criar('span', { class: 'color-chip__out', texto: 'Esgotada' })])
+    chip.addEventListener('click', () => cor.disponivel && escolherCor(cor))
+    return chip
+  }))
+  const disponiveis = veiculo.cores.filter((cor) => cor.disponivel)
+  escolherCor(disponiveis.find((cor) => cor.nome.toLowerCase() === corDoCatalogo) ?? disponiveis[0])
+}
+
+// ---------- Simular financiamento ----------
+
+function mensagemDoFinanciamento(dados) {
+  const entrada = dados.get('entrada').trim() || 'R$ 0'
+  return `Olá! Sou ${dados.get('nome').trim()} e quero simular o financiamento do ${nomeDoVeiculo(veiculo)} na cor ${corEscolhida.nome} (${precoFormatado(veiculo)}). Entrada: ${entrada}, em ${dados.get('parcelas')} parcelas. ${TEXTO_DA_TROCA[dados.get('troca')]}`
+}
+
+function mostrarEtapaDoFinanciamento(etapa) {
+  const pronto = etapa === 'pronto'
+  porId('financiamento-formulario').hidden = pronto
+  porId('financiamento-pronto').hidden = !pronto
+  porId('financiamento-voltar').hidden = !pronto
+  porId('financiamento-titulo').textContent = pronto ? 'Mensagem pronta' : 'Simular financiamento'
+}
+
+function prepararFinanciamento() {
+  const janela = porId('janela-financiamento')
+  const formulario = porId('financiamento-formulario')
+  prepararJanela(janela)
+
+  porId('abrir-financiamento').addEventListener('click', () => {
+    porId('financiamento-veiculo').textContent = `${nomeDoVeiculo(veiculo)} · ${corEscolhida.nome} · ${precoFormatado(veiculo)}`
+    mostrarEtapaDoFinanciamento('formulario')
+    abrirJanela(janela)
+  })
+  porId('financiamento-voltar').addEventListener('click', () => mostrarEtapaDoFinanciamento('formulario'))
+
+  formulario.addEventListener('submit', (evento) => {
+    evento.preventDefault()
+    if (!formulario.reportValidity()) return
+    const mensagem = mensagemDoFinanciamento(new FormData(formulario))
+    porId('financiamento-mensagem').textContent = mensagem
+    porId('financiamento-abrir').href = linkDoWhatsapp(mensagem)
+    mostrarEtapaDoFinanciamento('pronto')
+  })
+}
+
+// ---------- Textos, preço e ficha ----------
+
+function mostrarDados() {
+  const nome = nomeDoVeiculo(veiculo)
+  const categoria = categoriaDe(veiculo)
+  const emOferta = estaEmOferta(veiculo)
+
+  document.title = `${nome} · Netto Motos`
+  porId('trilha-nome').textContent = nome
+  porId('trilha-categoria').textContent = categoria.nome
+  porId('trilha-categoria').href = `./catalogo.html?categoria=${veiculo.categoria}`
+
+  porId('categoria').textContent = categoria.singular
+  porId('nome').textContent = nome
+  porId('apoio').textContent = linhaDeApoio(veiculo)
+  porId('preco').textContent = precoFormatado(veiculo)
+  porId('barra-preco').textContent = precoFormatado(veiculo)
+
+  porId('preco-antigo').hidden = !emOferta
+  porId('validade').hidden = !emOferta
+  porId('selo-oferta').hidden = !emOferta
+  if (emOferta) {
+    porId('preco-antigo').textContent = `De ${formatarPreco(veiculo.precoCentavos)}`
+    porId('validade').textContent = validadeDaOferta(veiculo)
+    porId('selo-oferta').textContent = seloDeDesconto(veiculo)
+  }
+
+  porId('secao-sobre').hidden = !veiculo.descricao
+  porId('descricao').textContent = veiculo.descricao ?? ''
+  porId('ficha').replaceChildren(...linhasDaFicha(veiculo).map(([rotulo, valor]) => criar('div', { class: 'spec-row' }, [
+    criar('dt', { texto: rotulo }),
+    criar('dd', { texto: valor }),
+  ])))
+}
+
+/** Outros veículos da mesma categoria. Se falhar, a seção simplesmente não aparece. */
+async function mostrarVejaTambem() {
+  try {
+    const { itens } = await buscarVeiculos({ categoria: veiculo.categoria })
+    const outros = itens.filter((item) => item.slug !== veiculo.slug).slice(0, QUANTIDADE_VEJA_TAMBEM)
+    porId('grade-veja-tambem').replaceChildren(...outros.map(criarCartao))
+    porId('veja-tambem').hidden = outros.length === 0
+  } catch {
+    porId('veja-tambem').hidden = true
+  }
+}
+
+async function iniciar() {
+  prepararCabecalho()
+  if (!slug) return mostrarIndisponivel()
+  try {
+    veiculo = await buscarVeiculo(slug)
+  } catch (erro) {
+    return mostrarIndisponivel(erro)
+  }
+
+  mostrarDados()
+  mostrarCores()
+  prepararFinanciamento()
+  terminarCarregamento()
+  porId('veiculo').hidden = false
+  porId('barra-compra').hidden = false
+
+  registrarAcesso(slug)
+  mostrarVejaTambem()
+}
+
+iniciar()
