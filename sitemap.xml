@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Páginas fixas do site. Os veículos ficam em https://administracao.nettomotos.com.br/sitemap-veiculos.xml (gerado pela API). -->
+<!-- Páginas fixas do site. Os veículos ficam em https://netto-motos-api-git-master-abraao-santos-projects.vercel.app/sitemap-veiculos.xml (gerado pela API). -->
 <!-- O Google ignora priority e changefreq; lastmod só quando for a data real da mudança (Search Central, "Criar um sitemap"). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nettomotos.com.br/</loc></url>
