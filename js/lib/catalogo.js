@@ -11,6 +11,8 @@ export const MARCAS = {
   shineray: 'Shineray',
   honda: 'Honda',
   yamaha: 'Yamaha',
+  bajaj: 'Bajaj',
+  avelloz: 'Avelloz',
   chevrolet: 'Chevrolet',
   volkswagen: 'Volkswagen',
   fiat: 'Fiat',
@@ -23,10 +25,13 @@ export const MARCAS = {
   nissan: 'Nissan',
 }
 
-/** Marcas de cada categoria, na ordem em que aparecem nos filtros (nada de Ford em motos). Igual ao painel. */
+/**
+ * Marcas de cada categoria no filtro do catálogo, na ordem em que aparecem (nada de Ford em motos).
+ * Bikes elétricas não têm filtro de marca na 1ª versão (lista vazia). O painel tem a própria lista para o cadastro.
+ */
 export const MARCAS_POR_CATEGORIA = {
-  moto: ['shineray', 'honda', 'yamaha'],
-  bike_eletrica: ['shineray'],
+  moto: ['shineray', 'honda', 'yamaha', 'bajaj', 'avelloz'],
+  bike_eletrica: [],
   carro: ['chevrolet', 'volkswagen', 'fiat', 'ford', 'renault', 'toyota', 'hyundai', 'jeep', 'peugeot', 'nissan', 'honda'],
 }
 
@@ -34,6 +39,9 @@ export const MARCAS_POR_CATEGORIA = {
 export const LOGOS_DAS_MARCAS = {
   shineray: 'shineray.png',
   honda: 'honda.svg',
+  yamaha: 'yamaha.png',
+  bajaj: 'bajaj.png',
+  avelloz: 'avelloz.png',
   chevrolet: 'chevrolet.png',
   volkswagen: 'volkswagen.png',
   fiat: 'fiat.png',

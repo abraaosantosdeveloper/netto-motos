@@ -3,15 +3,18 @@
 // O link do WhatsApp de cada cor já vem pronto da API; a mensagem do financiamento é montada aqui (GUIA §5).
 import { buscarVeiculo, buscarVeiculos, registrarAcesso } from '../lib/api.js'
 import { criar, criarAmostra, criarFoto, porId, urlSegura } from '../lib/dom.js'
-import { formatarPreco } from '../lib/formato.js'
+import { celularValido, cpfValido, formatarCelular, formatarCpf, formatarPreco, lerValorEmCentavos } from '../lib/formato.js'
 import {
-  categoriaDe, estaEmOferta, linhaDeApoio, linhasDaFicha, nomeDoVeiculo, precoFormatado, seloDeDesconto, validadeDaOferta,
+  categoriaDe, estaEmOferta, linhaDeApoio, linhasDaFicha, nomeDaMarca, nomeDoVeiculo, precoAtual, precoFormatado, seloDeDesconto, validadeDaOferta,
 } from '../lib/veiculo.js'
+import { definirCanonico, definirDadosEstruturados, definirDescricao, definirTitulo, enderecoNoSite, naoIndexar } from '../lib/seo.js'
 import { linkDoWhatsapp, prepararCabecalho } from '../componentes/cabecalho.js'
 import { abrirJanela, prepararJanela } from '../componentes/janela.js'
 import { criarCartao } from '../componentes/cartao-veiculo.js'
 
 const QUANTIDADE_VEJA_TAMBEM = 4
+const MAXIMO_DE_FOTOS_NO_SEO = 10
+const CONDICAO = { carro: 'https://schema.org/UsedCondition', moto: 'https://schema.org/NewCondition', bike_eletrica: 'https://schema.org/NewCondition' }
 const TEXTO_DA_TROCA = {
   nao: 'Não tenho veículo para a troca.',
   moto: 'Tenho uma moto para dar na troca.',
@@ -36,6 +39,7 @@ function mostrarIndisponivel(erro) {
   porId('indisponivel').hidden = false
   porId('trilha-nome').textContent = 'Indisponível'
   document.title = 'Veículo indisponível · Netto Motos'
+  naoIndexar()
   if (erro && erro.status !== 404) {
     porId('indisponivel-titulo').textContent = 'Não foi possível carregar o veículo'
     porId('indisponivel-texto').textContent = erro.message
@@ -96,9 +100,35 @@ function mostrarCores() {
 
 // ---------- Simular financiamento ----------
 
+/** Valor digitado ("5000", "R$ 5.000") no formato da loja; vazio vira R$ 0. */
+const valorEmReais = (texto) => formatarPreco(lerValorEmCentavos(texto))
+
+/** Mensagem do WhatsApp, uma informação por linha. Nada disso é salvo pelo site (LGPD: só o necessário para a simulação). */
 function mensagemDoFinanciamento(dados) {
-  const entrada = dados.get('entrada').trim() || 'R$ 0'
-  return `Olá! Sou ${dados.get('nome').trim()} e quero simular o financiamento do ${nomeDoVeiculo(veiculo)} na cor ${corEscolhida.nome} (${precoFormatado(veiculo)}). Entrada: ${entrada}, em ${dados.get('parcelas')} parcelas. ${TEXTO_DA_TROCA[dados.get('troca')]}`
+  return [
+    `Olá! Quero simular o financiamento do ${nomeDoVeiculo(veiculo)} na cor ${corEscolhida.nome} (${precoFormatado(veiculo)}).`,
+    `Nome: ${dados.get('nome').trim()}`,
+    `CPF: ${formatarCpf(dados.get('cpf'))}`,
+    `Celular: ${formatarCelular(dados.get('celular'))}`,
+    `Renda mensal aproximada: ${valorEmReais(dados.get('renda'))}`,
+    `Entrada: ${valorEmReais(dados.get('entrada'))}, em ${dados.get('parcelas')} parcelas.`,
+    TEXTO_DA_TROCA[dados.get('troca')],
+  ].join('\n')
+}
+
+/** Regra de cada campo conferido aqui, além do "required" do HTML. */
+const CONFERENCIAS = {
+  cpf: { valido: cpfValido, mensagem: 'Confira o CPF: os números não batem.', formatar: formatarCpf },
+  celular: { valido: celularValido, mensagem: 'Informe o celular com DDD, por exemplo (81) 99180-5542.', formatar: formatarCelular },
+  renda: { valido: (texto) => lerValorEmCentavos(texto) > 0, mensagem: 'Informe a sua renda mensal aproximada.', formatar: valorEmReais },
+}
+
+/** Marca o campo como inválido com a mensagem certa (MDN: setCustomValidity). Válido, mostra já formatado. */
+function conferirCampo(campo) {
+  const { valido, mensagem, formatar } = CONFERENCIAS[campo.name]
+  const ok = campo.value.trim() === '' || valido(campo.value)
+  campo.setCustomValidity(ok ? '' : mensagem)
+  if (ok && campo.value.trim() !== '') campo.value = formatar(campo.value)
 }
 
 function mostrarEtapaDoFinanciamento(etapa) {
@@ -121,8 +151,15 @@ function prepararFinanciamento() {
   })
   porId('financiamento-voltar').addEventListener('click', () => mostrarEtapaDoFinanciamento('formulario'))
 
+  Object.keys(CONFERENCIAS).forEach((nome) => {
+    const campo = formulario.elements[nome]
+    campo.addEventListener('change', () => conferirCampo(campo))
+    campo.addEventListener('input', () => campo.setCustomValidity(''))
+  })
+
   formulario.addEventListener('submit', (evento) => {
     evento.preventDefault()
+    Object.keys(CONFERENCIAS).forEach((nome) => conferirCampo(formulario.elements[nome]))
     if (!formulario.reportValidity()) return
     const mensagem = mensagemDoFinanciamento(new FormData(formulario))
     porId('financiamento-mensagem').textContent = mensagem
@@ -138,7 +175,7 @@ function mostrarDados() {
   const categoria = categoriaDe(veiculo)
   const emOferta = estaEmOferta(veiculo)
 
-  document.title = `${nome} · Netto Motos`
+  definirTitulo(`${nome} · Netto Motos`)
   porId('trilha-nome').textContent = nome
   porId('trilha-categoria').textContent = categoria.nome
   porId('trilha-categoria').href = `./catalogo.html?categoria=${veiculo.categoria}`
@@ -166,6 +203,54 @@ function mostrarDados() {
   ])))
 }
 
+// ---------- SEO (Google Search Central: dados estruturados de produto e de navegação estrutural) ----------
+
+/** Product + Offer e BreadcrumbList. Preço em reais com ponto ("15990.00"), como pede o schema.org. Campo vazio some no JSON. */
+function dadosEstruturados(endereco) {
+  const nome = nomeDoVeiculo(veiculo)
+  const categoria = categoriaDe(veiculo)
+  const fotos = veiculo.cores.flatMap((cor) => cor.fotos.map((foto) => foto.url)).filter(Boolean).slice(0, MAXIMO_DE_FOTOS_NO_SEO)
+  return {
+    '@graph': [
+      {
+        '@type': 'Product',
+        name: nome,
+        description: veiculo.descricao || undefined,
+        image: fotos,
+        brand: { '@type': 'Brand', name: nomeDaMarca(veiculo.marca) },
+        model: veiculo.modelo,
+        category: categoria.singular,
+        offers: {
+          '@type': 'Offer',
+          url: endereco,
+          priceCurrency: 'BRL',
+          price: (precoAtual(veiculo) / 100).toFixed(2),
+          priceValidUntil: estaEmOferta(veiculo) ? veiculo.promocaoAte.slice(0, 10) : undefined,
+          availability: veiculo.cores.some((cor) => cor.disponivel) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+          itemCondition: CONDICAO[veiculo.categoria],
+          seller: { '@type': 'Organization', '@id': enderecoNoSite('#loja'), name: 'Netto Motos' },
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Início', item: enderecoNoSite('') },
+          { '@type': 'ListItem', position: 2, name: categoria.nome, item: enderecoNoSite(`catalogo.html?categoria=${veiculo.categoria}`) },
+          { '@type': 'ListItem', position: 3, name: nome },
+        ],
+      },
+    ],
+  }
+}
+
+/** Título, descrição, canônico (só o slug: ?cor= é a mesma página) e JSON-LD. */
+function mostrarMetadados() {
+  const nome = nomeDoVeiculo(veiculo)
+  definirDescricao(`${nome}, ${linhaDeApoio(veiculo)}, por ${precoFormatado(veiculo)} na Netto Motos. Veja fotos, cores e ficha técnica e negocie no WhatsApp.`)
+  const endereco = definirCanonico('veiculo.html', { slug: veiculo.slug })
+  definirDadosEstruturados(dadosEstruturados(endereco))
+}
+
 /** Outros veículos da mesma categoria. Se falhar, a seção simplesmente não aparece. */
 async function mostrarVejaTambem() {
   try {
@@ -188,6 +273,7 @@ async function iniciar() {
   }
 
   mostrarDados()
+  mostrarMetadados()
   mostrarCores()
   prepararFinanciamento()
   terminarCarregamento()

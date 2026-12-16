@@ -2,12 +2,58 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' http://localhost:3000 https://service.nettomotos.com.br; form-action 'self'; base-uri 'self'; object-src 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; connect-src 'self' http://localhost:3000 https://netto-motos-api-git-master-abraao-santos-projects.vercel.app; form-action 'self'; base-uri 'self'; object-src 'none'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Netto Motos · Motos novas, bikes elétricas e carros usados</title>
     <meta name="description" content="Motos novas, bikes elétricas e carros usados em Pernambuco. Veja fotos, ficha e preço e negocie direto no WhatsApp." />
     <meta name="theme-color" content="#E02B2B" />
+    <link rel="canonical" href="https://nettomotos.com.br/" />
+    <link rel="icon" href="./img/icone-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="./img/icone-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="./img/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Netto Motos" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Netto Motos · Motos novas, bikes elétricas e carros usados" />
+    <meta property="og:description" content="Motos novas, bikes elétricas e carros usados em Pernambuco. Veja fotos, ficha e preço e negocie direto no WhatsApp." />
+    <meta property="og:url" content="https://nettomotos.com.br/" />
+    <meta property="og:image" content="https://nettomotos.com.br/img/compartilhar.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo da Netto Motos" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- dados estruturados (Google Search Central: nome do site e logo); script de dados não executa, a CSP não bloqueia -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://nettomotos.com.br/#site",
+          "name": "Netto Motos",
+          "url": "https://nettomotos.com.br/",
+          "inLanguage": "pt-BR",
+          "publisher": {
+            "@id": "https://nettomotos.com.br/#loja"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://nettomotos.com.br/#loja",
+          "name": "Netto Motos",
+          "url": "https://nettomotos.com.br/",
+          "logo": "https://nettomotos.com.br/img/icone-192.png",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+55-81-9180-5542",
+            "contactType": "sales",
+            "availableLanguage": "Portuguese"
+          }
+        }
+      ]
+    }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -109,7 +155,8 @@
       </div>
       <div class="container site-footer__bottom">
         <span>© 2026 Netto Motos · CNPJ [00.000.000/0000-00]</span>
-        <a href="https://service.nettomotos.com.br/admin/" data-painel rel="nofollow">Área do lojista</a>
+        <a href="./politica-de-privacidade.html">Política de privacidade</a>
+        <a href="https://netto-motos-api-git-master-abraao-santos-projects.vercel.app/admin/" data-painel rel="nofollow">Área do lojista</a>
       </div>
     </footer>
 

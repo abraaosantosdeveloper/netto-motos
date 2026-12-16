@@ -4,7 +4,8 @@
 // Marcas: no máximo 5 por categoria e "Ver todas", que mostra só as marcas do contexto (nada de Ford em motos).
 import { buscarCores, buscarVeiculos } from '../lib/api.js'
 import { CATEGORIAS, FAIXAS_DE_PRECO, LOGOS_DAS_MARCAS, MARCAS, MARCAS_NO_FILTRO, MARCAS_POR_CATEGORIA } from '../lib/catalogo.js'
-import { criar, criarAmostra, criarLogoDaMarca, porId } from '../lib/dom.js'
+import { criar, criarAmostra, criarLogoDaMarca, icone, porId } from '../lib/dom.js'
+import { definirCanonico, definirDescricao, definirTitulo } from '../lib/seo.js'
 import { prepararCabecalho } from '../componentes/cabecalho.js'
 import { abrirJanela, fecharJanela, prepararJanela } from '../componentes/janela.js'
 import { criarCartao, criarEsqueletos, criarEstado, criarEstadoDeErro } from '../componentes/cartao-veiculo.js'
@@ -53,7 +54,12 @@ function mudarFiltro(escolha, nome, valor, categoriaDaMarca = '') {
 }
 
 /** [categoria, marcas] de cada grupo do contexto: só a categoria escolhida, ou todas divididas por categoria. */
-const gruposDeMarcas = (categoria) => (categoria ? [categoria] : Object.keys(MARCAS_POR_CATEGORIA)).map((chave) => [chave, MARCAS_POR_CATEGORIA[chave]])
+const gruposDeMarcas = (categoria) => (categoria ? [categoria] : Object.keys(MARCAS_POR_CATEGORIA))
+  .map((chave) => [chave, MARCAS_POR_CATEGORIA[chave]])
+  .filter(([, marcas]) => marcas.length > 0)
+
+/** Categoria sem marcas no filtro (bikes elétricas): o bloco "Marca" some. */
+const temFiltroDeMarca = (categoria) => gruposDeMarcas(categoria).length > 0
 
 /** As 5 primeiras da categoria, mais a escolhida se ela estiver além delas. */
 function marcasVisiveis(marcas, escolhida) {
@@ -92,8 +98,11 @@ function parametrosDaApi(escolha, pagina = 1) {
 
 const nomesEscolhidos = (escolha) => Object.entries(escolha).filter(([, valor]) => valor).map(([nome, valor]) => ROTULOS[nome](valor))
 
-/** Logo pequeno + nome, nos filtros de marca. */
-const rotuloDaMarca = (marca) => [criarLogoDaMarca(MARCAS[marca], LOGOS_DAS_MARCAS[marca], 'filter-logo'), MARCAS[marca]]
+/** Logo pequeno + nome, nos filtros de marca. Bike elétrica não usa logo de marca: só o raio do sprite. */
+const rotuloDaMarca = (marca, categoria) => [
+  categoria === 'bike_eletrica' ? icone('i-electric', 'icon--sm filter-logo') : criarLogoDaMarca(MARCAS[marca], LOGOS_DAS_MARCAS[marca], 'filter-logo'),
+  MARCAS[marca],
+]
 
 const contarVeiculos = (total) => total === 1 ? '1 veículo' : `${total} veículos`
 
@@ -140,12 +149,31 @@ function criarEstadoVazio() {
 
 // ---------- Cabeçalho, chips e lateral (desktop) ----------
 
+/** Descrição de cada página de categoria; sem categoria, a do catálogo inteiro. */
+const DESCRICOES = {
+  '': 'Motos novas, bikes elétricas e carros usados à venda em Pernambuco. Filtre por categoria, preço, marca e cor e negocie no WhatsApp.',
+  moto: 'Motos novas à venda em Pernambuco: Shineray, Honda, Yamaha e mais. Veja fotos, cores e preço e negocie no WhatsApp.',
+  bike_eletrica: 'Bikes elétricas à venda em Pernambuco. Veja fotos, cores, autonomia e preço e negocie no WhatsApp.',
+  carro: 'Carros usados à venda em Pernambuco. Veja fotos, ano, km e preço e negocie direto no WhatsApp.',
+}
+
+/**
+ * SEO: categoria e marca formam páginas próprias ("motos Honda"); faixa de preço e cor são só recortes,
+ * então o canônico os deixa de fora e o Google junta esses endereços na página da categoria/marca.
+ */
+function mostrarMetadados() {
+  definirDescricao(DESCRICOES[filtros.categoria])
+  definirCanonico('catalogo.html', { categoria: filtros.categoria, marca: filtros.marca })
+}
+
 function mostrarFiltrosEscolhidos() {
   const categoria = CATEGORIAS[filtros.categoria]
   const titulo = categoria?.nome ?? 'Catálogo'
   porId('titulo-catalogo').textContent = titulo
   porId('trilha').textContent = titulo
-  document.title = `${titulo} · Netto Motos`
+  // na aba e no Google a marca entra no título ("Motos novas Honda"); o h1 continua só com a categoria
+  definirTitulo(`${[titulo, MARCAS[filtros.marca]].filter(Boolean).join(' ')} · Netto Motos`)
+  mostrarMetadados()
 
   const nomes = nomesEscolhidos(filtros)
   const chips = (nomes.length ? nomes : ['Todos os veículos']).map((nome) => criar('li', { class: 'applied__chip', texto: nome }))
@@ -168,10 +196,11 @@ function montarLateral() {
   const semCategoria = !filtros.categoria
   const grupos = gruposDeMarcas(filtros.categoria).flatMap(([categoria, marcas]) => [
     semCategoria && criar('p', { class: 'filters__group', texto: CATEGORIAS[categoria].nome }),
-    ...marcasVisiveis(marcas, filtros.marca).map((marca) => criarOpcao('marca', marca, rotuloDaMarca(marca), filtros.marca === marca && filtros.categoria === categoria, { 'data-categoria': categoria })),
+    ...marcasVisiveis(marcas, filtros.marca).map((marca) => criarOpcao('marca', marca, rotuloDaMarca(marca, categoria), filtros.marca === marca && filtros.categoria === categoria, { 'data-categoria': categoria })),
   ]).filter(Boolean)
   porId('lateral-marca').replaceChildren(criarOpcao('marca', '', 'Todas', !filtros.marca), ...grupos)
   porId('lateral-ver-marcas').hidden = !temMaisMarcas(filtros.categoria)
+  porId('lateral-marca').closest('fieldset').hidden = !temFiltroDeMarca(filtros.categoria)
 
   montarCoresDaLateral()
 }
@@ -192,7 +221,7 @@ function criarListaDeMarcas(escolha, prefixo, aoEscolher) {
   return gruposDeMarcas(escolha.categoria).map(([categoria, marcas]) => {
     const rotulo = `${prefixo}-${categoria}`
     const pilulas = marcas.map((marca) => {
-      const pilula = criar('button', { type: 'button', class: 'pill', 'aria-pressed': String(escolha.marca === marca && escolha.categoria === categoria) }, rotuloDaMarca(marca))
+      const pilula = criar('button', { type: 'button', class: 'pill', 'aria-pressed': String(escolha.marca === marca && escolha.categoria === categoria) }, rotuloDaMarca(marca, categoria))
       pilula.addEventListener('click', () => aoEscolher(categoria, marca))
       return pilula
     })
@@ -243,10 +272,11 @@ function montarJanela() {
   const semCategoria = !rascunho.categoria
   const grupos = gruposDeMarcas(rascunho.categoria).flatMap(([categoria, marcas]) => [
     semCategoria && criar('span', { class: 'sheet-group__sub', texto: CATEGORIAS[categoria].nome }),
-    ...marcasVisiveis(marcas, rascunho.marca).map((marca) => criarPilula(rotuloDaMarca(marca), rascunho.marca === marca && rascunho.categoria === categoria, () => trocarRascunho('marca', marca, categoria))),
+    ...marcasVisiveis(marcas, rascunho.marca).map((marca) => criarPilula(rotuloDaMarca(marca, categoria), rascunho.marca === marca && rascunho.categoria === categoria, () => trocarRascunho('marca', marca, categoria))),
   ]).filter(Boolean)
   porId('janela-marca').replaceChildren(criarPilula('Todas', !rascunho.marca, () => trocarRascunho('marca', '')), ...grupos)
   porId('janela-ver-marcas').hidden = !temMaisMarcas(rascunho.categoria)
+  porId('janela-marca').closest('.sheet-group').hidden = !temFiltroDeMarca(rascunho.categoria)
 
   porId('janela-todas-marcas').replaceChildren(...criarListaDeMarcas(rascunho, 'etapa-marcas', (categoria, marca) => {
     trocarRascunho('marca', marca, categoria)
@@ -320,6 +350,7 @@ function prepararEventos() {
 
 prepararCabecalho()
 prepararEventos()
+gravarFiltrosNaUrl() // a URL fica igual ao filtro que vale (ex.: marca de bike sai)
 mostrarFiltrosEscolhidos()
 montarLateral()
 carregarPagina(1)
