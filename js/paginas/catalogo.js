@@ -5,6 +5,7 @@
 import { buscarCores, buscarVeiculos } from '../lib/api.js'
 import { CATEGORIAS, FAIXAS_DE_PRECO, LOGOS_DAS_MARCAS, MARCAS, MARCAS_NO_FILTRO, MARCAS_POR_CATEGORIA } from '../lib/catalogo.js'
 import { criar, criarAmostra, criarLogoDaMarca, icone, porId } from '../lib/dom.js'
+import { definirCanonico, definirDescricao, definirTitulo } from '../lib/seo.js'
 import { prepararCabecalho } from '../componentes/cabecalho.js'
 import { abrirJanela, fecharJanela, prepararJanela } from '../componentes/janela.js'
 import { criarCartao, criarEsqueletos, criarEstado, criarEstadoDeErro } from '../componentes/cartao-veiculo.js'
@@ -148,12 +149,31 @@ function criarEstadoVazio() {
 
 // ---------- Cabeçalho, chips e lateral (desktop) ----------
 
+/** Descrição de cada página de categoria; sem categoria, a do catálogo inteiro. */
+const DESCRICOES = {
+  '': 'Motos novas, bikes elétricas e carros usados à venda em Pernambuco. Filtre por categoria, preço, marca e cor e negocie no WhatsApp.',
+  moto: 'Motos novas à venda em Pernambuco: Shineray, Honda, Yamaha e mais. Veja fotos, cores e preço e negocie no WhatsApp.',
+  bike_eletrica: 'Bikes elétricas à venda em Pernambuco. Veja fotos, cores, autonomia e preço e negocie no WhatsApp.',
+  carro: 'Carros usados à venda em Pernambuco. Veja fotos, ano, km e preço e negocie direto no WhatsApp.',
+}
+
+/**
+ * SEO: categoria e marca formam páginas próprias ("motos Honda"); faixa de preço e cor são só recortes,
+ * então o canônico os deixa de fora e o Google junta esses endereços na página da categoria/marca.
+ */
+function mostrarMetadados() {
+  definirDescricao(DESCRICOES[filtros.categoria])
+  definirCanonico('catalogo.html', { categoria: filtros.categoria, marca: filtros.marca })
+}
+
 function mostrarFiltrosEscolhidos() {
   const categoria = CATEGORIAS[filtros.categoria]
   const titulo = categoria?.nome ?? 'Catálogo'
   porId('titulo-catalogo').textContent = titulo
   porId('trilha').textContent = titulo
-  document.title = `${titulo} · Netto Motos`
+  // na aba e no Google a marca entra no título ("Motos novas Honda"); o h1 continua só com a categoria
+  definirTitulo(`${[titulo, MARCAS[filtros.marca]].filter(Boolean).join(' ')} · Netto Motos`)
+  mostrarMetadados()
 
   const nomes = nomesEscolhidos(filtros)
   const chips = (nomes.length ? nomes : ['Todos os veículos']).map((nome) => criar('li', { class: 'applied__chip', texto: nome }))

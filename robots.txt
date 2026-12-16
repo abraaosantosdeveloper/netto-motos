@@ -1,0 +1,8 @@
+# Google Search Central: robots.txt fica na raiz e vale só para este host (nettomotos.com.br).
+# Tudo liberado: CSS, JS e imagens precisam ser lidos para o Google renderizar as páginas.
+User-agent: *
+Allow: /
+
+# Páginas fixas (arquivo deste site) e veículos (gerado pela API a cada pedido, sempre com o estoque atual).
+Sitemap: https://nettomotos.com.br/sitemap.xml
+Sitemap: https://administracao.nettomotos.com.br/sitemap-veiculos.xml

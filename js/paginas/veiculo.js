@@ -5,13 +5,16 @@ import { buscarVeiculo, buscarVeiculos, registrarAcesso } from '../lib/api.js'
 import { criar, criarAmostra, criarFoto, porId, urlSegura } from '../lib/dom.js'
 import { celularValido, cpfValido, formatarCelular, formatarCpf, formatarPreco, lerValorEmCentavos } from '../lib/formato.js'
 import {
-  categoriaDe, estaEmOferta, linhaDeApoio, linhasDaFicha, nomeDoVeiculo, precoFormatado, seloDeDesconto, validadeDaOferta,
+  categoriaDe, estaEmOferta, linhaDeApoio, linhasDaFicha, nomeDaMarca, nomeDoVeiculo, precoAtual, precoFormatado, seloDeDesconto, validadeDaOferta,
 } from '../lib/veiculo.js'
+import { definirCanonico, definirDadosEstruturados, definirDescricao, definirTitulo, enderecoNoSite, naoIndexar } from '../lib/seo.js'
 import { linkDoWhatsapp, prepararCabecalho } from '../componentes/cabecalho.js'
 import { abrirJanela, prepararJanela } from '../componentes/janela.js'
 import { criarCartao } from '../componentes/cartao-veiculo.js'
 
 const QUANTIDADE_VEJA_TAMBEM = 4
+const MAXIMO_DE_FOTOS_NO_SEO = 10
+const CONDICAO = { carro: 'https://schema.org/UsedCondition', moto: 'https://schema.org/NewCondition', bike_eletrica: 'https://schema.org/NewCondition' }
 const TEXTO_DA_TROCA = {
   nao: 'Não tenho veículo para a troca.',
   moto: 'Tenho uma moto para dar na troca.',
@@ -36,6 +39,7 @@ function mostrarIndisponivel(erro) {
   porId('indisponivel').hidden = false
   porId('trilha-nome').textContent = 'Indisponível'
   document.title = 'Veículo indisponível · Netto Motos'
+  naoIndexar()
   if (erro && erro.status !== 404) {
     porId('indisponivel-titulo').textContent = 'Não foi possível carregar o veículo'
     porId('indisponivel-texto').textContent = erro.message
@@ -171,7 +175,7 @@ function mostrarDados() {
   const categoria = categoriaDe(veiculo)
   const emOferta = estaEmOferta(veiculo)
 
-  document.title = `${nome} · Netto Motos`
+  definirTitulo(`${nome} · Netto Motos`)
   porId('trilha-nome').textContent = nome
   porId('trilha-categoria').textContent = categoria.nome
   porId('trilha-categoria').href = `./catalogo.html?categoria=${veiculo.categoria}`
@@ -199,6 +203,54 @@ function mostrarDados() {
   ])))
 }
 
+// ---------- SEO (Google Search Central: dados estruturados de produto e de navegação estrutural) ----------
+
+/** Product + Offer e BreadcrumbList. Preço em reais com ponto ("15990.00"), como pede o schema.org. Campo vazio some no JSON. */
+function dadosEstruturados(endereco) {
+  const nome = nomeDoVeiculo(veiculo)
+  const categoria = categoriaDe(veiculo)
+  const fotos = veiculo.cores.flatMap((cor) => cor.fotos.map((foto) => foto.url)).filter(Boolean).slice(0, MAXIMO_DE_FOTOS_NO_SEO)
+  return {
+    '@graph': [
+      {
+        '@type': 'Product',
+        name: nome,
+        description: veiculo.descricao || undefined,
+        image: fotos,
+        brand: { '@type': 'Brand', name: nomeDaMarca(veiculo.marca) },
+        model: veiculo.modelo,
+        category: categoria.singular,
+        offers: {
+          '@type': 'Offer',
+          url: endereco,
+          priceCurrency: 'BRL',
+          price: (precoAtual(veiculo) / 100).toFixed(2),
+          priceValidUntil: estaEmOferta(veiculo) ? veiculo.promocaoAte.slice(0, 10) : undefined,
+          availability: veiculo.cores.some((cor) => cor.disponivel) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+          itemCondition: CONDICAO[veiculo.categoria],
+          seller: { '@type': 'Organization', '@id': enderecoNoSite('#loja'), name: 'Netto Motos' },
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Início', item: enderecoNoSite('') },
+          { '@type': 'ListItem', position: 2, name: categoria.nome, item: enderecoNoSite(`catalogo.html?categoria=${veiculo.categoria}`) },
+          { '@type': 'ListItem', position: 3, name: nome },
+        ],
+      },
+    ],
+  }
+}
+
+/** Título, descrição, canônico (só o slug: ?cor= é a mesma página) e JSON-LD. */
+function mostrarMetadados() {
+  const nome = nomeDoVeiculo(veiculo)
+  definirDescricao(`${nome}, ${linhaDeApoio(veiculo)}, por ${precoFormatado(veiculo)} na Netto Motos. Veja fotos, cores e ficha técnica e negocie no WhatsApp.`)
+  const endereco = definirCanonico('veiculo.html', { slug: veiculo.slug })
+  definirDadosEstruturados(dadosEstruturados(endereco))
+}
+
 /** Outros veículos da mesma categoria. Se falhar, a seção simplesmente não aparece. */
 async function mostrarVejaTambem() {
   try {
@@ -221,6 +273,7 @@ async function iniciar() {
   }
 
   mostrarDados()
+  mostrarMetadados()
   mostrarCores()
   prepararFinanciamento()
   terminarCarregamento()
