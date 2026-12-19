@@ -16,7 +16,29 @@
 .gallery__main img { width: 100%; height: 100%; object-fit: cover; }
 .gallery__off { position: absolute; top: 14px; left: 14px; font-size: 14px; }
 
-.gallery__thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+/* Miniaturas numa faixa só, da largura da foto principal: 4 por vez no celular e 5 a partir do tablet;
+   o resto fica na rolagem (deslizar ou botões, que só aparecem quando há mais fotos do que cabem) */
+.gallery__strip { display: flex; align-items: center; gap: var(--space-1); min-width: 0; }
+.gallery__nav { flex: none; width: 32px; }
+
+.gallery__thumbs {
+  --miniaturas-por-vez: 4;
+  display: grid;
+  flex: 1;
+  grid-auto-columns: calc((100% - (var(--miniaturas-por-vez) - 1) * var(--space-2)) / var(--miniaturas-por-vez));
+  grid-auto-flow: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.gallery__thumbs::-webkit-scrollbar { display: none; }
+.gallery__thumbs > li { scroll-snap-align: start; }
 
 .gallery__thumb {
   display: block;
@@ -113,6 +135,7 @@
   .vehicle-page { padding-bottom: 64px; }
   .vehicle-top { grid-template-columns: 1.15fr 1fr; }
   .gallery__main { height: 440px; }
+  .gallery__thumbs { --miniaturas-por-vez: 5; }
   .gallery__thumb { height: 78px; }
   .vehicle-info__title { font-size: 34px; }
   .vehicle-details { grid-template-columns: 1.2fr 1fr; }

@@ -12,6 +12,7 @@ import { definirCanonico, definirDadosEstruturados, definirDescricao, definirTit
 import { abrirEscolhaDeUnidade, criarListaDeUnidades, linksDasUnidades, prepararCabecalho } from '../componentes/cabecalho.js'
 import { abrirJanela, fecharJanela, prepararJanela } from '../componentes/janela.js'
 import { criarCartao } from '../componentes/cartao-veiculo.js'
+import { andar, cabeInteira } from '../componentes/carrossel.js'
 
 const QUANTIDADE_VEJA_TAMBEM = 4
 const MAXIMO_DE_FOTOS_NO_SEO = 10
@@ -67,7 +68,25 @@ function mostrarGaleria(cor) {
     return criar('li', {}, [botao])
   }))
   porId('miniaturas').hidden = fotos.length < 2
+  porId('miniaturas').scrollLeft = 0
   escolherFoto(0)
+  mostrarBotoesDaGaleria()
+}
+
+/** Os botões ‹ › só aparecem quando há mais miniaturas do que cabem na faixa. */
+function mostrarBotoesDaGaleria() {
+  const miniaturas = porId('miniaturas')
+  const sobra = !miniaturas.hidden && !cabeInteira(miniaturas)
+  document.querySelectorAll('[data-galeria]').forEach((botao) => { botao.hidden = !sobra })
+}
+
+function prepararGaleria() {
+  const miniaturas = porId('miniaturas')
+  document.querySelectorAll('[data-galeria]').forEach((botao) => botao.addEventListener('click', () => {
+    andar(miniaturas, Number(botao.dataset.galeria), miniaturas.clientWidth)
+  }))
+  // a faixa muda de largura ao girar o celular ou redimensionar a janela (e ganha largura quando a página aparece)
+  new ResizeObserver(mostrarBotoesDaGaleria).observe(miniaturas)
 }
 
 // ---------- Cores (PADROES §8: esgotada desabilitada, primeira com estoque já escolhida) ----------
@@ -285,6 +304,7 @@ async function iniciar() {
 
   mostrarDados()
   mostrarMetadados()
+  prepararGaleria()
   mostrarCores()
   prepararNegociar()
   prepararFinanciamento()
