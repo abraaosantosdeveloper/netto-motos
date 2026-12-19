@@ -15,8 +15,12 @@ export const nomeDoVeiculo = (veiculo) => [nomeDaMarca(veiculo.marca), veiculo.m
 /** Usado (moto ou carro) tem quilometragem; novo sai com 0 km e não a mostra. */
 export const ehUsado = (veiculo) => CATEGORIAS[veiculo.categoria].usado
 
-/** Usado mostra ano e km; moto e bike novas, só o ano. */
-export const linhaDeApoio = (veiculo) => ehUsado(veiculo) ? `${veiculo.ano} · ${formatarKm(veiculo.km)}` : String(veiculo.ano)
+/** Moto usada diz se é seminova ou usada (vem da API; anúncio antigo pode não ter). */
+const CONDICOES = { seminova: 'Seminova', usada: 'Usada' }
+export const condicaoDe = (veiculo) => CONDICOES[veiculo.condicao] ?? ''
+
+/** Usado mostra ano e km (moto usada também a condição); moto e bike novas, só o ano. */
+export const linhaDeApoio = (veiculo) => ehUsado(veiculo) ? [veiculo.ano, condicaoDe(veiculo), formatarKm(veiculo.km)].filter(Boolean).join(' · ') : String(veiculo.ano)
 
 /** "-12%" */
 export function seloDeDesconto(veiculo) {
@@ -39,6 +43,7 @@ export function linhasDaFicha(veiculo) {
   const ficha = veiculo.fichaTecnica ?? {}
   const linhasBase = [['Marca', nomeDaMarca(veiculo.marca)], ['Modelo', veiculo.modelo], ['Ano', String(veiculo.ano)]]
   // moto e bike novas não mostram "0 km" na ficha
+  if (condicaoDe(veiculo)) linhasBase.push(['Condição', condicaoDe(veiculo)])
   if (ehUsado(veiculo)) linhasBase.push(['Quilometragem', formatarKm(veiculo.km)])
   const linhasDaCategoria = FICHA_TECNICA[veiculo.categoria]
     .filter(({ campo }) => ficha[campo] !== undefined && ficha[campo] !== null && ficha[campo] !== '')

@@ -86,6 +86,8 @@
   }
 
   .hero .eyebrow { display: none; }
+  /* o texto miúdo só aparece no tablet e no desktop: no celular o cliente quer só título e botões (19/12) */
+  .hero__text { display: none; }
 
   .hero__title,
   .hero__text {
@@ -97,7 +99,7 @@
     text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
   }
 
-  .hero__title { grid-row: 2; align-self: end; padding-bottom: var(--space-2); font-size: 24px; }
+  .hero__title { grid-row: 2; align-self: end; padding-bottom: var(--space-5); font-size: 24px; }
   .hero__text { grid-row: 3; padding-bottom: var(--space-5); font-size: 15px; line-height: 1.5; }
   .hero__actions { grid-area: auto; grid-row: 4; grid-column: 1; margin-top: var(--space-4); }
 }
