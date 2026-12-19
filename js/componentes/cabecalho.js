@@ -24,7 +24,7 @@ export const linkDoWhatsapp = (numero, mensagem) => mensagem ? `https://wa.me/${
 export const linksDasUnidades = (mensagem) => unidadesAtivas().map((unidade) => ({ unidade: unidade.id, link: linkDoWhatsapp(unidade.whatsapp, mensagem) }))
 
 /**
- * Lista "[pin] Cabo de Sto. Agostinho / (81) 99890-9379", uma linha por unidade.
+ * Lista "[pin] Cabo de Sto. Agostinho / (81) 98909-3979", uma linha por unidade.
  * @param {{ unidade: string, link: string }[]} links  links prontos (da API ou de linksDasUnidades)
  * @param {() => void} [aoEscolher]  roda ao tocar numa unidade (por exemplo, fechar a janela)
  */
