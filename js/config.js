@@ -7,7 +7,7 @@ export const ENDERECO_API = EM_DESENVOLVIMENTO ? 'http://localhost:3000/api' : '
 /** Endereço público do site, usado no link canônico e nos dados estruturados (SEO). */
 export const ENDERECO_DO_SITE = 'https://nettomotos.com.br'
 
-export const ENDERECO_PAINEL = EM_DESENVOLVIMENTO ? 'http://localhost:3000/admin/' : 'https://netto-motos-api.vercel.app/admin/'
+export const ENDERECO_PAINEL = EM_DESENVOLVIMENTO ? 'http://localhost:3000/admin/' : 'https://administracao.nettomotos.com.br/admin/'
 
 /**
  * Unidades da loja. O visitante escolhe com qual falar antes de abrir o WhatsApp.
