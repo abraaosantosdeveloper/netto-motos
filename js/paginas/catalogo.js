@@ -151,8 +151,9 @@ function criarEstadoVazio() {
 
 /** Descrição de cada página de categoria; sem categoria, a do catálogo inteiro. */
 const DESCRICOES = {
-  '': 'Motos novas, bikes elétricas e carros usados à venda em Pernambuco. Filtre por categoria, preço, marca e cor e negocie no WhatsApp.',
+  '': 'Motos novas e usadas, bikes elétricas e carros usados à venda em Pernambuco. Filtre por categoria, preço, marca e cor e negocie no WhatsApp.',
   moto: 'Motos novas à venda em Pernambuco: Shineray, Honda, Yamaha e mais. Veja fotos, cores e preço e negocie no WhatsApp.',
+  moto_usada: 'Motos usadas à venda em Pernambuco. Veja fotos, ano, km e preço e negocie direto no WhatsApp.',
   bike_eletrica: 'Bikes elétricas à venda em Pernambuco. Veja fotos, cores, autonomia e preço e negocie no WhatsApp.',
   carro: 'Carros usados à venda em Pernambuco. Veja fotos, ano, km e preço e negocie direto no WhatsApp.',
 }
