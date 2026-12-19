@@ -3,6 +3,7 @@ import { buscarInicio } from '../lib/api.js'
 import { LOGOS_DAS_MARCAS, MARCAS } from '../lib/catalogo.js'
 import { criar, criarLogoDaMarca, porId } from '../lib/dom.js'
 import { prepararCabecalho } from '../componentes/cabecalho.js'
+import { prepararCarrossel } from '../componentes/carrossel.js'
 import {
   criarCartao, criarCartaoDestaque, criarEsqueletos, criarEsqueletosDestaque, criarEstadoDeErro,
 } from '../componentes/cartao-veiculo.js'
@@ -39,15 +40,6 @@ async function carregarVitrine() {
   }
 }
 
-function prepararCarrossel() {
-  document.querySelectorAll('[data-rolar]').forEach((botao) => {
-    botao.addEventListener('click', () => {
-      const sentido = Number(botao.dataset.rolar)
-      maisProcurados.scrollBy({ left: sentido * maisProcurados.clientWidth * 0.9, behavior: 'smooth' })
-    })
-  })
-}
-
 /** Marcas da lista fixa, com o logo de img/marcas/ (ou as iniciais, para marca ainda sem logo). */
 function mostrarMarcas() {
   porId('marcas').replaceChildren(...Object.entries(MARCAS).map(([slug, nome]) => criar('li', {}, [
@@ -59,6 +51,6 @@ function mostrarMarcas() {
 }
 
 prepararCabecalho()
-prepararCarrossel()
+prepararCarrossel(maisProcurados, document.querySelectorAll('[data-rolar]'))
 mostrarMarcas()
 carregarVitrine()
