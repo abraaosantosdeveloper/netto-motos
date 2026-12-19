@@ -85,7 +85,11 @@
               <img id="foto-principal" src="./img/placeholders/produto-4x3.svg" alt="" width="800" height="600" />
               <span class="badge-off gallery__off" id="selo-oferta" hidden></span>
             </div>
-            <ul class="gallery__thumbs" id="miniaturas" role="list"></ul>
+            <div class="gallery__strip">
+              <button type="button" class="icon-btn gallery__nav" data-galeria="-1" aria-controls="miniaturas" aria-label="Fotos anteriores" hidden><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-chevron-left" /></svg></button>
+              <ul class="gallery__thumbs" id="miniaturas" role="list"></ul>
+              <button type="button" class="icon-btn gallery__nav" data-galeria="1" aria-controls="miniaturas" aria-label="Próximas fotos" hidden><svg class="icon" aria-hidden="true"><use href="./img/sprite.svg#i-chevron-right" /></svg></button>
+            </div>
           </div>
 
           <div class="vehicle-info">

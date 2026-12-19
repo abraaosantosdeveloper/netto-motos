@@ -14,12 +14,12 @@ function larguraDeUmCartao(lista) {
   return primeiro.getBoundingClientRect().width + parseFloat(getComputedStyle(lista).columnGap || '0')
 }
 
-const estaNoFim = (lista) => lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - FOLGA_PX
+export const estaNoFim = (lista) => lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - FOLGA_PX
 const estaNoComeco = (lista) => lista.scrollLeft <= FOLGA_PX
-const cabeInteira = (lista) => lista.scrollWidth <= lista.clientWidth + FOLGA_PX
+export const cabeInteira = (lista) => lista.scrollWidth <= lista.clientWidth + FOLGA_PX
 
 /** Anda "passo" px no sentido pedido; passando do fim volta ao começo, e antes do começo vai ao fim. */
-function andar(lista, sentido, passo) {
+export function andar(lista, sentido, passo) {
   const comportamento = SEM_MOVIMENTO.matches ? 'auto' : 'smooth'
   if (sentido > 0 && estaNoFim(lista)) return lista.scrollTo({ left: 0, behavior: comportamento })
   if (sentido < 0 && estaNoComeco(lista)) return lista.scrollTo({ left: lista.scrollWidth, behavior: comportamento })
