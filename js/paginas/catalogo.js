@@ -6,12 +6,13 @@ import { buscarCores, buscarVeiculos } from '../lib/api.js'
 import { CATEGORIAS, FAIXAS_DE_PRECO, GRUPOS_DE_MARCAS, LOGOS_DAS_MARCAS, MARCAS, MARCAS_NO_FILTRO, MARCAS_POR_CATEGORIA } from '../lib/catalogo.js'
 import { criar, criarAmostra, criarLogoDaMarca, icone, porId } from '../lib/dom.js'
 import { definirCanonico, definirDescricao, definirTitulo } from '../lib/seo.js'
+import { TAMANHO_MAXIMO_DA_BUSCA } from '../componentes/busca.js'
 import { prepararCabecalho } from '../componentes/cabecalho.js'
 import { abrirJanela, fecharJanela, prepararJanela } from '../componentes/janela.js'
 import { criarCartao, criarEsqueletos, criarEstado, criarEstadoDeErro } from '../componentes/cartao-veiculo.js'
 
 const ESQUELETOS_POR_PAGINA = 6
-const SEM_FILTROS = { categoria: '', faixa: '', marca: '', cor: '' }
+const SEM_FILTROS = { busca: '', categoria: '', faixa: '', marca: '', cor: '' }
 const TAMANHO_MAXIMO_DA_COR = 40
 
 /** Opções fixas de categoria e preço (marca e cor têm montagem própria). */
@@ -22,6 +23,7 @@ const OPCOES = {
 
 /** Nome que o chip mostra para cada filtro escolhido. */
 const ROTULOS = {
+  busca: (valor) => `“${valor}”`,
   categoria: (valor) => CATEGORIAS[valor].nome,
   faixa: (valor) => FAIXAS_DE_PRECO[valor].nome,
   marca: (valor) => MARCAS[valor],
@@ -73,11 +75,12 @@ function marcasVisiveis(marcas, escolhida) {
 
 const temMaisMarcas = (categoria) => gruposDeMarcas(categoria).some(({ marcas }) => marcas.length > MARCAS_NO_FILTRO)
 
-/** Valor fora da lista fixa é ignorado (a API responderia 400). A cor vem da API, então só limitamos o tamanho. */
+/** Valor fora da lista fixa é ignorado (a API responderia 400). Busca e cor são texto livre, então só limitamos o tamanho. */
 function lerFiltrosDaUrl() {
   const parametros = new URLSearchParams(location.search)
   const lido = (nome, aceita) => (aceita(parametros.get(nome) ?? '') ? parametros.get(nome) : '')
   return normalizar({
+    busca: (parametros.get('busca') ?? '').trim().slice(0, TAMANHO_MAXIMO_DA_BUSCA),
     categoria: lido('categoria', (valor) => valor in CATEGORIAS),
     faixa: lido('faixa', (valor) => valor in FAIXAS_DE_PRECO),
     marca: lido('marca', (valor) => valor in MARCAS),
@@ -97,7 +100,7 @@ function gravarFiltrosNaUrl() {
 /** Filtros da tela → parâmetros da API. */
 function parametrosDaApi(escolha, pagina = 1) {
   const faixa = FAIXAS_DE_PRECO[escolha.faixa] ?? {}
-  return { categoria: escolha.categoria, marca: escolha.marca, cor: escolha.cor, precoMinimo: faixa.precoMinimo, precoMaximo: faixa.precoMaximo, pagina }
+  return { busca: escolha.busca, categoria: escolha.categoria, marca: escolha.marca, cor: escolha.cor, precoMinimo: faixa.precoMinimo, precoMaximo: faixa.precoMaximo, pagina }
 }
 
 const nomesEscolhidos = (escolha) => Object.entries(escolha).filter(([, valor]) => valor).map(([nome, valor]) => ROTULOS[nome](valor))
@@ -173,7 +176,7 @@ function mostrarMetadados() {
 
 function mostrarFiltrosEscolhidos() {
   const categoria = CATEGORIAS[filtros.categoria]
-  const titulo = categoria?.nome ?? 'Catálogo'
+  const titulo = categoria?.nome ?? (filtros.busca ? 'Resultados da busca' : 'Catálogo')
   porId('titulo-catalogo').textContent = titulo
   porId('trilha').textContent = titulo
   // na aba e no Google a marca entra no título ("Motos novas Honda"); o h1 continua só com a categoria

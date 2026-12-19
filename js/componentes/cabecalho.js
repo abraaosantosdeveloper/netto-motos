@@ -1,9 +1,10 @@
-// Partes iguais em todas as páginas: menu (☰), escolha da unidade do WhatsApp e link do painel.
+// Partes iguais em todas as páginas: busca (componentes/busca.js), menu (☰), escolha da unidade do WhatsApp e link do painel.
 // Os números das unidades moram só em js/config.js. As janelas seguem PADROES_DE_INTERFACE §3:
 // no menu, "Falar no WhatsApp" troca o conteúdo da mesma janela (nunca janela sobre janela).
 import { ENDERECO_PAINEL, UNIDADES } from '../config.js'
 import { criar, icone, porId, urlSegura } from '../lib/dom.js'
 import { formatarTelefone } from '../lib/formato.js'
+import { prepararBusca } from './busca.js'
 import { abrirJanela, fecharJanela, prepararJanela } from './janela.js'
 
 const LINKS_DO_MENU = [
@@ -122,6 +123,7 @@ function prepararMenu() {
 
 export function prepararCabecalho() {
   prepararMenu()
+  prepararBusca()
   const janelaDeUnidades = criarJanelaDeUnidades()
   document.body.append(janelaDeUnidades)
   prepararJanela(janelaDeUnidades)

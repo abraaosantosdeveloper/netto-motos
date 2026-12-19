@@ -171,11 +171,193 @@
 .bottom-nav__link[aria-current="page"] { color: var(--color-accent-text); font-weight: 700; }
 .bottom-nav__link--whatsapp { color: var(--color-whatsapp); }
 
+/* ---------- Busca (js/componentes/busca.js) ---------- */
+/* desktop: campo com o botão vermelho no cabeçalho */
+.search { display: flex; }
+.search--header { display: none; flex: 1 1 260px; max-width: 520px; margin-left: auto; }
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-field);
+  border-right: 0;
+  border-radius: var(--radius) 0 0 var(--radius);
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  font: 400 16px / 1.3 var(--font-body);
+}
+
+.search__input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -1px; }
+
+.search__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  cursor: pointer;
+}
+
+.search__btn:hover { background: var(--color-accent-hover); }
+
+/* coluna de resultados: a mesma na janela do celular e na gaveta do desktop */
+.search-panel { display: flex; flex-direction: column; gap: var(--space-3); }
+.search-results { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.search-results > li + li { border-top: 1px solid var(--color-border); }
+
+.search-result {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 70px;
+  padding: 8px;
+  border-radius: var(--radius);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+a.search-result:hover,
+a.search-result:focus-visible { background: var(--color-bg-section); color: var(--color-text); }
+
+.search-result__img { display: block; width: 72px; height: 54px; border-radius: var(--radius); object-fit: cover; background: var(--color-placeholder); }
+.search-result__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.search-result__name { overflow: hidden; font: 600 15px / 1.3 var(--font-body); text-overflow: ellipsis; white-space: nowrap; }
+.search-result__line { color: var(--color-text-secondary); font-size: 13px; }
+.search-result__price { font: 700 15px / 1 var(--font-title); white-space: nowrap; }
+.search-result--skeleton .search-result__text { gap: 8px; }
+
+/* antes de digitar, sem resultado e erro: lupa cinza no centro e o texto embaixo */
+.search-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-7) var(--space-4);
+  text-align: center;
+}
+
+.search-state__icon { margin-bottom: var(--space-1); color: var(--color-text-secondary); opacity: 0.55; }
+.search-state__title { color: var(--color-text-secondary); font: 600 17px / 1.3 var(--font-title); }
+.search-state__text { max-width: 34ch; color: var(--color-text-secondary); font-size: 14px; }
+
+/* celular e tablet: a busca abre por cima do site, com o fundo borrado e mais escuro */
+.search-sheet {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-3);
+  border: 0;
+  background: transparent;
+  overflow: auto;
+}
+
+.search-sheet::backdrop {
+  background: rgba(27, 31, 42, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.search-sheet__column { display: flex; flex-direction: column; gap: var(--space-2); max-width: 560px; margin: 0 auto; }
+
+.search-sheet__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 2px 0 14px;
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.search-sheet__bar:focus-within { box-shadow: var(--focus-ring); }
+.search-sheet__lens { color: var(--color-text-secondary); }
+
+.search-sheet__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: 400 16px / 1.3 var(--font-body);
+}
+
+.search-sheet__input:focus-visible { outline: none; box-shadow: none; }
+
+/* o × nativo do type=search some: na janela já existe o botão de fechar, e o Esc limpa o campo */
+.search__input::-webkit-search-cancel-button,
+.search-sheet__input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.search-sheet .search-panel { padding: var(--space-2); border-radius: var(--radius-card); background: var(--color-bg-surface); }
+
+.search-sheet[open] { animation: search-drop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.search-sheet[open]::backdrop { animation: sheet-fade 0.2s ease-out; }
+.search-sheet.is-closing { animation: search-lift 0.2s ease-in forwards; }
+.search-sheet.is-closing::backdrop { animation: sheet-fade-out 0.2s ease-in forwards; }
+html:has(.search-sheet[open]) { overflow: hidden; }
+
+/* desktop: a gaveta desce do cabeçalho sobre o conteúdo, com sombra leve */
+.site-header { position: relative; z-index: 30; }
+
+.search-drawer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 72vh;
+  overflow: auto;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-surface);
+  box-shadow: 0 14px 28px rgba(27, 31, 42, 0.12);
+  animation: drawer-down 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.search-drawer:focus { outline: none; }
+.search-drawer .search-panel { max-width: 720px; margin: 0 auto; padding-block: var(--space-4) var(--space-5); }
+
+.search-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(27, 31, 42, 0.45);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation: sheet-fade 0.2s ease-out;
+}
+
+.search-drawer[hidden],
+.search-backdrop[hidden] { display: none; }
+
+@keyframes search-drop { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+@keyframes search-lift { to { opacity: 0; transform: translateY(-16px); } }
+@keyframes drawer-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .search-sheet[open], .search-sheet[open]::backdrop, .search-sheet.is-closing, .search-sheet.is-closing::backdrop,
+  .search-drawer, .search-backdrop { animation: none; }
+}
+
 /* ---------- Tablet e desktop ---------- */
 @media (min-width: 768px) {
   .logo { height: 52px; }
   .header-nav { display: flex; }
+  .menu-toggle { display: none; } /* o ☰ é só do celular: no tablet e no desktop as categorias ficam na barra */
+  .search-toggle { margin-right: -12px; }
   .whatsapp-fab { display: flex; }
   .bottom-nav { display: none; }
   body { padding-bottom: 0; }
+}
+
+/* ---------- Desktop: a busca vira um campo no cabeçalho ---------- */
+@media (min-width: 1024px) {
+  .search--header { display: flex; }
+  .search-toggle { display: none; }
 }
