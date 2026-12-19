@@ -1,10 +1,12 @@
 // Listas fixas do catálogo: categorias, marcas, faixas de preço e rótulos da ficha técnica.
 // A API manda só as chaves (categoria 'bike_eletrica', marca 'shineray'); os nomes que o site mostra ficam aqui.
 
+// usado: true mostra a quilometragem (no cartão e na ficha) e marca o anúncio como seminovo no SEO
 export const CATEGORIAS = {
-  moto: { nome: 'Motos novas', singular: 'Moto nova', icone: 'i-motorcycle' },
-  bike_eletrica: { nome: 'Bikes elétricas', singular: 'Bike elétrica', icone: 'i-bike-electric' },
-  carro: { nome: 'Carros usados', singular: 'Carro usado', icone: 'i-car' },
+  moto: { nome: 'Motos novas', singular: 'Moto nova', icone: 'i-motorcycle', usado: false },
+  moto_usada: { nome: 'Motos usadas', singular: 'Moto usada', icone: 'i-motorcycle', usado: true },
+  bike_eletrica: { nome: 'Bikes elétricas', singular: 'Bike elétrica', icone: 'i-bike-electric', usado: false },
+  carro: { nome: 'Carros usados', singular: 'Carro usado', icone: 'i-car', usado: true },
 }
 
 export const MARCAS = {
@@ -31,6 +33,7 @@ export const MARCAS = {
  */
 export const MARCAS_POR_CATEGORIA = {
   moto: ['shineray', 'honda', 'yamaha', 'bajaj', 'avelloz'],
+  moto_usada: ['shineray', 'honda', 'yamaha', 'bajaj', 'avelloz'],
   bike_eletrica: [],
   carro: ['chevrolet', 'volkswagen', 'fiat', 'ford', 'renault', 'toyota', 'hyundai', 'jeep', 'peugeot', 'nissan', 'honda'],
 }
@@ -69,15 +72,18 @@ const COMBUSTIVEIS = { gasolina: 'Gasolina', flex: 'Flex', etanol: 'Etanol', die
 const PARTIDAS = { eletrica: 'Elétrica', pedal: 'Pedal', eletrica_e_pedal: 'Elétrica e pedal' }
 const CAMBIOS = { manual: 'Manual', automatico: 'Automático' }
 
-/** Campos da ficha técnica de cada categoria, na ordem em que aparecem na página do veículo. */
+const FICHA_DA_MOTO = [
+  { campo: 'cilindradaCc', rotulo: 'Cilindrada', formatar: (valor) => `${valor} cc` },
+  { campo: 'potenciaCv', rotulo: 'Potência', formatar: (valor) => `${valor} cv` },
+  { campo: 'combustivel', rotulo: 'Combustível', formatar: (valor) => COMBUSTIVEIS[valor] },
+  { campo: 'partida', rotulo: 'Partida', formatar: (valor) => PARTIDAS[valor] },
+  { campo: 'tanqueLitros', rotulo: 'Tanque', formatar: (valor) => `${valor} litros` },
+]
+
+/** Campos da ficha técnica de cada categoria, na ordem em que aparecem na página do veículo (moto nova e usada têm a mesma). */
 export const FICHA_TECNICA = {
-  moto: [
-    { campo: 'cilindradaCc', rotulo: 'Cilindrada', formatar: (valor) => `${valor} cc` },
-    { campo: 'potenciaCv', rotulo: 'Potência', formatar: (valor) => `${valor} cv` },
-    { campo: 'combustivel', rotulo: 'Combustível', formatar: (valor) => COMBUSTIVEIS[valor] },
-    { campo: 'partida', rotulo: 'Partida', formatar: (valor) => PARTIDAS[valor] },
-    { campo: 'tanqueLitros', rotulo: 'Tanque', formatar: (valor) => `${valor} litros` },
-  ],
+  moto: FICHA_DA_MOTO,
+  moto_usada: FICHA_DA_MOTO,
   bike_eletrica: [
     { campo: 'potenciaW', rotulo: 'Motor', formatar: (valor) => `${valor} W` },
     { campo: 'bateriaV', rotulo: 'Bateria', formatar: (valor) => `${valor} V` },
