@@ -15,7 +15,7 @@ export const ENDERECO_PAINEL = EM_DESENVOLVIMENTO ? 'http://localhost:3000/admin
  * variáveis WHATSAPP_CABO e WHATSAPP_PONTE_DOS_CARVALHOS da API, que monta os links da página do veículo.
  */
 export const UNIDADES = [
-  { id: 'cabo', nome: 'Cabo de Sto. Agostinho', whatsapp: '5581998909379' },
+  { id: 'cabo', nome: 'Cabo de Sto. Agostinho', whatsapp: '5581989093979' },
   { id: 'ponte-dos-carvalhos', nome: 'Pte. dos Carvalhos', whatsapp: '5581991805442' },
 ]
 
