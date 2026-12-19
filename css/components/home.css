@@ -60,6 +60,48 @@
 .hero__text { grid-area: texto; max-width: 520px; color: var(--color-text-secondary); font-size: 16px; line-height: 1.55; }
 .hero__actions { display: grid; grid-area: acoes; gap: var(--space-2); }
 
+/* Celular (pedido do cliente, 19/12): banner de ponta a ponta, sem a etiqueta "Netto Motos",
+   com título e texto por cima da foto; só os botões ficam fora dela. */
+@media (max-width: 767.98px) {
+  .hero__inner {
+    grid-template-areas: none;
+    grid-template-rows: 1fr auto auto auto;
+    row-gap: 0;
+    padding-top: 0;
+  }
+
+  .hero__media {
+    grid-area: auto;
+    grid-row: 1 / 4;
+    grid-column: 1;
+    aspect-ratio: 4 / 3;
+    margin-inline: calc(-1 * var(--gutter));
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .hero__media::after {
+    background: linear-gradient(to top, rgba(27, 31, 42, 0.92) 0%, rgba(27, 31, 42, 0.6) 45%, rgba(27, 31, 42, 0) 78%);
+    box-shadow: none;
+  }
+
+  .hero .eyebrow { display: none; }
+
+  .hero__title,
+  .hero__text {
+    z-index: 1;
+    grid-area: auto;
+    grid-column: 1;
+    padding-inline: 0;
+    color: var(--white);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero__title { grid-row: 2; align-self: end; padding-bottom: var(--space-2); font-size: 24px; }
+  .hero__text { grid-row: 3; padding-bottom: var(--space-5); font-size: 15px; line-height: 1.5; }
+  .hero__actions { grid-area: auto; grid-row: 4; grid-column: 1; margin-top: var(--space-4); }
+}
+
 
 .home-section { padding-block: 36px; }
 .home-section--alt { background: var(--color-bg-section); }
