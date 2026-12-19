@@ -38,7 +38,10 @@ export const categoriaDe = (veiculo) => CATEGORIAS[veiculo.categoria]
 /** Com a cor do filtro do catálogo, a página do veículo já abre nela. */
 export const enderecoDoVeiculo = (veiculo, cor = '') => `./veiculo.html?${new URLSearchParams(cor ? { slug: veiculo.slug, cor } : { slug: veiculo.slug })}`
 
-/** Linhas [rótulo, valor] da ficha técnica, sem os campos que ainda não foram preenchidos. */
+// Na ficha, vazio e 0 são "não informado" (ex.: o lojista não sabe os watts ou volts de uma bike elétrica) e não aparecem
+const foiInformado = (valor) => valor !== undefined && valor !== null && valor !== '' && valor !== 0
+
+/** Linhas [rótulo, valor] da ficha técnica, sem os campos não informados (vazios ou 0). */
 export function linhasDaFicha(veiculo) {
   const ficha = veiculo.fichaTecnica ?? {}
   const linhasBase = [['Marca', nomeDaMarca(veiculo.marca)], ['Modelo', veiculo.modelo], ['Ano', String(veiculo.ano)]]
@@ -46,7 +49,7 @@ export function linhasDaFicha(veiculo) {
   if (condicaoDe(veiculo)) linhasBase.push(['Condição', condicaoDe(veiculo)])
   if (ehUsado(veiculo)) linhasBase.push(['Quilometragem', formatarKm(veiculo.km)])
   const linhasDaCategoria = FICHA_TECNICA[veiculo.categoria]
-    .filter(({ campo }) => ficha[campo] !== undefined && ficha[campo] !== null && ficha[campo] !== '')
+    .filter(({ campo }) => foiInformado(ficha[campo]))
     .map(({ campo, rotulo, formatar }) => [rotulo, formatar(ficha[campo])])
   return [...linhasBase, ...linhasDaCategoria]
 }

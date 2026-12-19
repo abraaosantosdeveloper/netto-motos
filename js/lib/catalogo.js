@@ -76,6 +76,9 @@ export const FAIXAS_DE_PRECO = {
 const COMBUSTIVEIS = { gasolina: 'Gasolina', flex: 'Flex', etanol: 'Etanol', diesel: 'Diesel', hibrido: 'Híbrido', eletrico: 'Elétrico' }
 const PARTIDAS = { eletrica: 'Elétrica', pedal: 'Pedal', eletrica_e_pedal: 'Elétrica e pedal' }
 const CAMBIOS = { manual: 'Manual', automatico: 'Automático' }
+const TIPOS_DE_BATERIA = { litio: 'Lítio', litio_ferro_fosfato: 'Lítio ferro-fosfato (LiFePO4)', chumbo_acido: 'Chumbo-ácido', grafeno: 'Grafeno', niquel: 'Níquel (NiMH)', outro: 'Outro' }
+// 1500 → "1.500", 0.5 → "0,5"
+const numero = (valor) => Number(valor).toLocaleString('pt-BR')
 
 const FICHA_DA_MOTO = [
   { campo: 'cilindradaCc', rotulo: 'Cilindrada', formatar: (valor) => `${valor} cc` },
@@ -91,6 +94,7 @@ export const FICHA_TECNICA = {
   moto_usada: FICHA_DA_MOTO,
   bike_eletrica: [
     { campo: 'potenciaW', rotulo: 'Motor', formatar: (valor) => `${numero(valor)} W` },
+    { campo: 'tipoBateria', rotulo: 'Tipo de bateria', formatar: (valor) => TIPOS_DE_BATERIA[valor] },
     { campo: 'bateriaV', rotulo: 'Bateria', formatar: (valor) => `${numero(valor)} V` },
     { campo: 'bateriaAh', rotulo: 'Capacidade da bateria', formatar: (valor) => `${numero(valor)} Ah` },
     { campo: 'autonomiaKm', rotulo: 'Autonomia', formatar: (valor) => `até ${numero(valor)} km` },
