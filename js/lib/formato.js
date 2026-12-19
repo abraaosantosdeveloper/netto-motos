@@ -43,3 +43,6 @@ export const celularValido = (texto) => /^\d{2}9\d{8}$/.test(soDigitos(texto))
 
 /** "81991805542" → "(81) 99180-5542" */
 export const formatarCelular = (texto) => soDigitos(texto).replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3')
+
+/** WhatsApp só com dígitos (DDI 55 + DDD) → "(81) 9180-5542" ou, com o 9º dígito, "(81) 99180-5542" */
+export const formatarTelefone = (digitos) => soDigitos(digitos).replace(/^55(\d{2})(\d{4,5})(\d{4})$/, '($1) $2-$3')

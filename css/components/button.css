@@ -43,3 +43,4 @@
 }
 
 .icon-btn:hover { background: var(--color-bg-section); color: var(--color-text); }
+.icon-btn[hidden] { display: none; }
