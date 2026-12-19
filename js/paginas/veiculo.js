@@ -5,7 +5,7 @@ import { buscarVeiculo, buscarVeiculos, registrarAcesso } from '../lib/api.js'
 import { criar, criarAmostra, criarFoto, porId, urlSegura } from '../lib/dom.js'
 import { celularValido, cpfValido, formatarCelular, formatarCpf, formatarPreco, lerValorEmCentavos } from '../lib/formato.js'
 import {
-  categoriaDe, estaEmOferta, linhaDeApoio, linhasDaFicha, nomeDaMarca, nomeDoVeiculo, precoAtual, precoFormatado, seloDeDesconto, validadeDaOferta,
+  categoriaDe, ehUsado, estaEmOferta, linhaDeApoio, linhasDaFicha, nomeDaMarca, nomeDoVeiculo, precoAtual, precoFormatado, seloDeDesconto, validadeDaOferta,
 } from '../lib/veiculo.js'
 import { definirCanonico, definirDadosEstruturados, definirDescricao, definirTitulo, enderecoNoSite, naoIndexar } from '../lib/seo.js'
 import { linkDoWhatsapp, prepararCabecalho } from '../componentes/cabecalho.js'
@@ -14,7 +14,6 @@ import { criarCartao } from '../componentes/cartao-veiculo.js'
 
 const QUANTIDADE_VEJA_TAMBEM = 4
 const MAXIMO_DE_FOTOS_NO_SEO = 10
-const CONDICAO = { carro: 'https://schema.org/UsedCondition', moto: 'https://schema.org/NewCondition', bike_eletrica: 'https://schema.org/NewCondition' }
 const TEXTO_DA_TROCA = {
   nao: 'Não tenho veículo para a troca.',
   moto: 'Tenho uma moto para dar na troca.',
@@ -227,7 +226,7 @@ function dadosEstruturados(endereco) {
           price: (precoAtual(veiculo) / 100).toFixed(2),
           priceValidUntil: estaEmOferta(veiculo) ? veiculo.promocaoAte.slice(0, 10) : undefined,
           availability: veiculo.cores.some((cor) => cor.disponivel) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-          itemCondition: CONDICAO[veiculo.categoria],
+          itemCondition: ehUsado(veiculo) ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition',
           seller: { '@type': 'Organization', '@id': enderecoNoSite('#loja'), name: 'Netto Motos' },
         },
       },
