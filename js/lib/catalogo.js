@@ -85,12 +85,12 @@ export const FICHA_TECNICA = {
   moto: FICHA_DA_MOTO,
   moto_usada: FICHA_DA_MOTO,
   bike_eletrica: [
-    { campo: 'potenciaW', rotulo: 'Motor', formatar: (valor) => `${valor} W` },
-    { campo: 'bateriaV', rotulo: 'Bateria', formatar: (valor) => `${valor} V` },
-    { campo: 'bateriaAh', rotulo: 'Capacidade da bateria', formatar: (valor) => `${valor} Ah` },
-    { campo: 'autonomiaKm', rotulo: 'Autonomia', formatar: (valor) => `até ${valor} km` },
-    { campo: 'velocidadeMaxKmh', rotulo: 'Velocidade máxima', formatar: (valor) => `${valor} km/h` },
-    { campo: 'recargaHoras', rotulo: 'Recarga', formatar: (valor) => `${valor} horas` },
+    { campo: 'potenciaW', rotulo: 'Motor', formatar: (valor) => `${numero(valor)} W` },
+    { campo: 'bateriaV', rotulo: 'Bateria', formatar: (valor) => `${numero(valor)} V` },
+    { campo: 'bateriaAh', rotulo: 'Capacidade da bateria', formatar: (valor) => `${numero(valor)} Ah` },
+    { campo: 'autonomiaKm', rotulo: 'Autonomia', formatar: (valor) => `até ${numero(valor)} km` },
+    { campo: 'velocidadeMaxKmh', rotulo: 'Velocidade máxima', formatar: (valor) => `${numero(valor)} km/h` },
+    { campo: 'recargaHoras', rotulo: 'Recarga', formatar: (valor) => `${numero(valor)} horas` },
   ],
   carro: [
     { campo: 'motor', rotulo: 'Motor', formatar: (valor) => valor },
