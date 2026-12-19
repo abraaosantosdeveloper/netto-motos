@@ -1,29 +1,64 @@
 /* Página inicial */
 .hero { background: var(--color-bg-section); }
 
+/* Celular: uma coluna. A foto vira um cartão deitado como os de "Mais procurados" (vinheta e título
+   claro por cima), e o texto e os botões vêm logo abaixo. O .hero__content some da grade (display: contents)
+   para cada parte cair na sua área. */
 .hero__inner {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-6);
-  align-items: center;
-  padding-top: 28px;
-  padding-bottom: 40px;
+  grid-template-areas:
+    "foto"
+    "texto"
+    "acoes";
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  padding-bottom: 28px;
 }
 
-.hero__content { display: flex; flex-direction: column; gap: var(--space-4); }
-.hero__title { font-size: 30px; line-height: 1.1; letter-spacing: -0.01em; }
-.hero__text { max-width: 520px; color: var(--color-text-secondary); font-size: 17px; line-height: 1.55; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.hero__content { display: contents; }
 
 .hero__media {
-  height: 200px;
+  position: relative;
+  grid-area: foto;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--radius-card);
   background: var(--color-placeholder);
   box-shadow: var(--shadow-card);
 }
 
+.hero__media picture { display: contents; }
 .hero__media img { width: 100%; height: 100%; object-fit: cover; }
+
+.hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(27, 31, 42, 0.85) 0%, rgba(27, 31, 42, 0) 65%);
+  box-shadow: inset 0 0 60px rgba(27, 31, 42, 0.35);
+}
+
+.hero .eyebrow,
+.hero__title {
+  z-index: 1;
+  grid-area: foto;
+  align-self: end;
+  padding-inline: var(--space-4);
+  color: var(--white);
+}
+
+/* "Netto Motos" vira uma etiqueta escura no canto, como a categoria nos cartões */
+.hero .eyebrow {
+  align-self: start;
+  justify-self: start;
+  margin: 10px;
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  background: var(--color-bg-dark);
+}
+.hero__title { padding-bottom: var(--space-4); font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
+.hero__text { grid-area: texto; max-width: 520px; color: var(--color-text-secondary); font-size: 16px; line-height: 1.55; }
+.hero__actions { display: grid; grid-area: acoes; gap: var(--space-2); }
 
 
 .home-section { padding-block: 36px; }
@@ -35,10 +70,17 @@
 .home-section__note { color: var(--color-text-secondary); font-size: 14px; }
 
 
+/* Tablet e desktop: como antes, texto à esquerda e foto à direita */
 @media (min-width: 768px) {
-  .hero__inner { grid-template-columns: 1.1fr 1fr; padding-top: 56px; padding-bottom: 56px; }
-  .hero__title { font-size: 44px; }
-  .hero__media { height: 360px; }
+  .hero__inner { grid-template-areas: "conteudo foto"; grid-template-columns: 1.1fr 1fr; gap: var(--space-6); align-items: center; padding-top: 56px; padding-bottom: 56px; }
+  .hero__content { display: flex; flex-direction: column; grid-area: conteudo; gap: var(--space-4); }
+  .hero .eyebrow, .hero__title { padding: 0; color: inherit; }
+  .hero .eyebrow { margin: 0; background: none; color: var(--color-accent-text); }
+  .hero__title { font-size: 44px; line-height: 1.1; }
+  .hero__text { font-size: 17px; }
+  .hero__actions { display: flex; flex-wrap: wrap; }
+  .hero__media { aspect-ratio: auto; height: 360px; }
+  .hero__media::after { content: none; }
   .home-section { padding-block: 64px; }
   .home-section--last { padding-bottom: 64px; }
   .home-section .section__title { font-size: 30px; }

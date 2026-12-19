@@ -9,7 +9,14 @@ export const ENDERECO_DO_SITE = 'https://nettomotos.com.br'
 
 export const ENDERECO_PAINEL = EM_DESENVOLVIMENTO ? 'http://localhost:3000/admin/' : 'https://netto-motos-api.vercel.app/admin/'
 
-/** WhatsApp da loja, só dígitos com DDI e DDD (formato de https://wa.me/). */
-export const WHATSAPP_DA_LOJA = '558191805542'
+/**
+ * Unidades da loja. O visitante escolhe com qual falar antes de abrir o WhatsApp.
+ * whatsapp: só dígitos com DDI e DDD (formato de https://wa.me/). Os mesmos números ficam nas
+ * variáveis WHATSAPP_CABO e WHATSAPP_PONTE_DOS_CARVALHOS da API, que monta os links da página do veículo.
+ */
+export const UNIDADES = [
+  { id: 'cabo', nome: 'Cabo de Sto. Agostinho', whatsapp: '5581998909379' },
+  { id: 'ponte-dos-carvalhos', nome: 'Pte. dos Carvalhos', whatsapp: '5581991805442' },
+]
 
 export const TEMPO_LIMITE_DA_API_MS = 10000

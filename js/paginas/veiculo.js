@@ -1,6 +1,7 @@
 // Página do veículo: galeria, seletor de cor, "Negociar no WhatsApp", simulação de financiamento,
 // descrição, ficha técnica e "Veja também". Ao abrir, conta 1 acesso para "Mais procurados".
-// O link do WhatsApp de cada cor já vem pronto da API; a mensagem do financiamento é montada aqui (GUIA §5).
+// Os links do WhatsApp de cada cor (um por unidade) já vêm prontos da API; a mensagem do financiamento é montada aqui (GUIA §5).
+// Todo botão de WhatsApp abre a escolha da unidade (Cabo ou Pte. dos Carvalhos) antes da conversa.
 import { buscarVeiculo, buscarVeiculos, registrarAcesso } from '../lib/api.js'
 import { criar, criarAmostra, criarFoto, porId, urlSegura } from '../lib/dom.js'
 import { celularValido, cpfValido, formatarCelular, formatarCpf, formatarPreco, lerValorEmCentavos } from '../lib/formato.js'
@@ -8,8 +9,8 @@ import {
   categoriaDe, ehUsado, estaEmOferta, linhaDeApoio, linhasDaFicha, nomeDaMarca, nomeDoVeiculo, precoAtual, precoFormatado, seloDeDesconto, validadeDaOferta,
 } from '../lib/veiculo.js'
 import { definirCanonico, definirDadosEstruturados, definirDescricao, definirTitulo, enderecoNoSite, naoIndexar } from '../lib/seo.js'
-import { linkDoWhatsapp, prepararCabecalho } from '../componentes/cabecalho.js'
-import { abrirJanela, prepararJanela } from '../componentes/janela.js'
+import { abrirEscolhaDeUnidade, criarListaDeUnidades, linksDasUnidades, prepararCabecalho } from '../componentes/cabecalho.js'
+import { abrirJanela, fecharJanela, prepararJanela } from '../componentes/janela.js'
 import { criarCartao } from '../componentes/cartao-veiculo.js'
 
 const QUANTIDADE_VEJA_TAMBEM = 4
@@ -76,9 +77,20 @@ function escolherCor(cor) {
   mostrarGaleria(cor)
   porId('cor-escolhida').textContent = cor.nome
   porId('cores').querySelectorAll('.color-chip').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.cor === cor.nome)))
-  const link = urlSegura(cor.linkWhatsapp)
-  porId('negociar').href = link
-  porId('barra-negociar').href = link
+  // sem JavaScript (ou antes da escolha), o link leva à primeira unidade
+  const [primeira] = linksDaCor(cor)
+  porId('negociar').href = urlSegura(primeira.link)
+  porId('barra-negociar').href = urlSegura(primeira.link)
+}
+
+/** Links da cor por unidade. Enquanto a API não manda "whatsapp", usa a mensagem do antigo linkWhatsapp. */
+const linksDaCor = (cor) => cor.whatsapp ?? linksDasUnidades(new URL(cor.linkWhatsapp).searchParams.get('text'))
+
+function prepararNegociar() {
+  ['negociar', 'barra-negociar'].forEach((id) => porId(id).addEventListener('click', (evento) => {
+    evento.preventDefault()
+    abrirEscolhaDeUnidade(linksDaCor(corEscolhida))
+  }))
 }
 
 function mostrarCores() {
@@ -162,7 +174,7 @@ function prepararFinanciamento() {
     if (!formulario.reportValidity()) return
     const mensagem = mensagemDoFinanciamento(new FormData(formulario))
     porId('financiamento-mensagem').textContent = mensagem
-    porId('financiamento-abrir').href = linkDoWhatsapp(mensagem)
+    porId('financiamento-unidades').replaceChildren(criarListaDeUnidades(linksDasUnidades(mensagem), () => fecharJanela(janela)))
     mostrarEtapaDoFinanciamento('pronto')
   })
 }
@@ -274,6 +286,7 @@ async function iniciar() {
   mostrarDados()
   mostrarMetadados()
   mostrarCores()
+  prepararNegociar()
   prepararFinanciamento()
   terminarCarregamento()
   porId('veiculo').hidden = false
