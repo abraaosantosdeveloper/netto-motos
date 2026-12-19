@@ -8,6 +8,7 @@
     <title>Netto Motos · Motos novas e usadas, bikes elétricas e carros usados</title>
     <meta name="description" content="Motos novas e usadas, bikes elétricas e carros usados em Pernambuco. Veja fotos, ficha e preço e negocie direto no WhatsApp." />
     <meta name="theme-color" content="#E02B2B" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="#E02B2B" />
     <link rel="canonical" href="https://nettomotos.com.br/" />
     <link rel="icon" href="./img/icone-48.png" sizes="48x48" type="image/png" />
     <link rel="icon" href="./img/icone-192.png" sizes="192x192" type="image/png" />
@@ -87,7 +88,16 @@
           <a class="nav-link" href="./catalogo.html?categoria=bike_eletrica">Bikes elétricas</a>
           <a class="nav-link" href="./catalogo.html?categoria=carro">Carros usados</a>
         </nav>
+        <form class="search search--header" role="search" action="./catalogo.html" method="get">
+          <input id="busca" name="busca" type="search" class="search__input" placeholder="Buscar marca, modelo ou ano" maxlength="60" autocomplete="off" enterkeyhint="search" aria-label="Buscar veículos" aria-controls="gaveta-busca" aria-expanded="false" />
+          <button type="submit" class="search__btn" aria-label="Buscar">
+            <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+          </button>
+        </form>
         <div class="header-actions">
+          <button type="button" class="icon-btn search-toggle" id="abrir-busca" aria-haspopup="dialog" aria-controls="janela-busca" aria-expanded="false" aria-label="Buscar veículos">
+            <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-search" /></svg>
+          </button>
           <button type="button" class="icon-btn menu-toggle" id="abrir-menu" aria-haspopup="dialog" aria-controls="janela-menu" aria-expanded="false" aria-label="Abrir menu">
             <svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-menu" /></svg>
           </button>
@@ -100,8 +110,8 @@
         <div class="container hero__inner">
           <div class="hero__content">
             <span class="eyebrow">Netto Motos</span>
-            <h1 id="hero-titulo" class="hero__title">Motos novas e usadas, bikes elétricas e carros usados</h1>
-            <p class="hero__text">Escolha o veículo e negocie direto com a loja pelo WhatsApp. Financiamento e troca também.</p>
+            <h1 id="hero-titulo" class="hero__title">Scooters Elétricas, Motos e Carros.</h1>
+            <p class="hero__text">Novo ou usado, escolha o veículo e negocie direto com a loja pelo WhatsApp. Financiamento e troca também.</p>
             <div class="hero__actions">
               <a class="btn btn--whatsapp" href="https://wa.me/5581989093979" data-whatsapp target="_blank" rel="noopener noreferrer"><svg class="icon icon--md" aria-hidden="true"><use href="./img/sprite.svg#i-whatsapp" /></svg>Falar no WhatsApp</a>
               <a class="btn btn--primary" href="./catalogo.html">Ver catálogo</a>
