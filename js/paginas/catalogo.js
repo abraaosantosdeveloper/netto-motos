@@ -3,7 +3,7 @@
 // Desktop: lateral aplicada na hora. Celular: janela com chips, que só vale ao tocar em "Ver N veículos".
 // Marcas: no máximo 5 por categoria e "Ver todas", que mostra só as marcas do contexto (nada de Ford em motos).
 import { buscarCores, buscarVeiculos } from '../lib/api.js'
-import { CATEGORIAS, FAIXAS_DE_PRECO, LOGOS_DAS_MARCAS, MARCAS, MARCAS_NO_FILTRO, MARCAS_POR_CATEGORIA } from '../lib/catalogo.js'
+import { CATEGORIAS, FAIXAS_DE_PRECO, GRUPOS_DE_MARCAS, LOGOS_DAS_MARCAS, MARCAS, MARCAS_NO_FILTRO, MARCAS_POR_CATEGORIA } from '../lib/catalogo.js'
 import { criar, criarAmostra, criarLogoDaMarca, icone, porId } from '../lib/dom.js'
 import { definirCanonico, definirDescricao, definirTitulo } from '../lib/seo.js'
 import { prepararCabecalho } from '../componentes/cabecalho.js'
@@ -53,10 +53,14 @@ function mudarFiltro(escolha, nome, valor, categoriaDaMarca = '') {
   return normalizar(nova)
 }
 
-/** [categoria, marcas] de cada grupo do contexto: só a categoria escolhida, ou todas divididas por categoria. */
-const gruposDeMarcas = (categoria) => (categoria ? [categoria] : Object.keys(MARCAS_POR_CATEGORIA))
-  .map((chave) => [chave, MARCAS_POR_CATEGORIA[chave]])
-  .filter(([, marcas]) => marcas.length > 0)
+/**
+ * { nome, categoria, marcas } de cada grupo do contexto: só a categoria escolhida, ou todos os grupos.
+ * Sem categoria, a marca tocada num grupo leva a 1ª categoria dele (motos novas); a lateral troca para usadas.
+ */
+const gruposDeMarcas = (categoria) => (categoria
+  ? [{ nome: CATEGORIAS[categoria].nome, categoria, marcas: MARCAS_POR_CATEGORIA[categoria] }]
+  : GRUPOS_DE_MARCAS.map(({ nome, categorias, marcas }) => ({ nome, categoria: categorias[0], marcas }))
+).filter(({ marcas }) => marcas.length > 0)
 
 /** Categoria sem marcas no filtro (bikes elétricas): o bloco "Marca" some. */
 const temFiltroDeMarca = (categoria) => gruposDeMarcas(categoria).length > 0
@@ -67,7 +71,7 @@ function marcasVisiveis(marcas, escolhida) {
   return marcas.includes(escolhida) && !primeiras.includes(escolhida) ? [...primeiras, escolhida] : primeiras
 }
 
-const temMaisMarcas = (categoria) => gruposDeMarcas(categoria).some(([, marcas]) => marcas.length > MARCAS_NO_FILTRO)
+const temMaisMarcas = (categoria) => gruposDeMarcas(categoria).some(({ marcas }) => marcas.length > MARCAS_NO_FILTRO)
 
 /** Valor fora da lista fixa é ignorado (a API responderia 400). A cor vem da API, então só limitamos o tamanho. */
 function lerFiltrosDaUrl() {
@@ -195,8 +199,8 @@ function montarLateral() {
   }
 
   const semCategoria = !filtros.categoria
-  const grupos = gruposDeMarcas(filtros.categoria).flatMap(([categoria, marcas]) => [
-    semCategoria && criar('p', { class: 'filters__group', texto: CATEGORIAS[categoria].nome }),
+  const grupos = gruposDeMarcas(filtros.categoria).flatMap(({ nome, categoria, marcas }) => [
+    semCategoria && criar('p', { class: 'filters__group', texto: nome }),
     ...marcasVisiveis(marcas, filtros.marca).map((marca) => criarOpcao('marca', marca, rotuloDaMarca(marca, categoria), filtros.marca === marca && filtros.categoria === categoria, { 'data-categoria': categoria })),
   ]).filter(Boolean)
   porId('lateral-marca').replaceChildren(criarOpcao('marca', '', 'Todas', !filtros.marca), ...grupos)
@@ -219,7 +223,7 @@ const tituloDasMarcas = (categoria) => (categoria ? `Marcas de ${CATEGORIAS[cate
 
 /** Todas as marcas do contexto, divididas por categoria. Usado na janela (desktop) e na etapa da janela de filtros (celular). */
 function criarListaDeMarcas(escolha, prefixo, aoEscolher) {
-  return gruposDeMarcas(escolha.categoria).map(([categoria, marcas]) => {
+  return gruposDeMarcas(escolha.categoria).map(({ nome, categoria, marcas }) => {
     const rotulo = `${prefixo}-${categoria}`
     const pilulas = marcas.map((marca) => {
       const pilula = criar('button', { type: 'button', class: 'pill', 'aria-pressed': String(escolha.marca === marca && escolha.categoria === categoria) }, rotuloDaMarca(marca, categoria))
@@ -227,7 +231,7 @@ function criarListaDeMarcas(escolha, prefixo, aoEscolher) {
       return pilula
     })
     return criar('div', { class: 'sheet-group' }, [
-      criar('span', { class: 'sheet-group__label', id: rotulo, texto: CATEGORIAS[categoria].nome }),
+      criar('span', { class: 'sheet-group__label', id: rotulo, texto: nome }),
       criar('div', { class: 'sheet-group__pills', role: 'group', 'aria-labelledby': rotulo }, pilulas),
     ])
   })
@@ -271,8 +275,8 @@ function montarJanela() {
   }
 
   const semCategoria = !rascunho.categoria
-  const grupos = gruposDeMarcas(rascunho.categoria).flatMap(([categoria, marcas]) => [
-    semCategoria && criar('span', { class: 'sheet-group__sub', texto: CATEGORIAS[categoria].nome }),
+  const grupos = gruposDeMarcas(rascunho.categoria).flatMap(({ nome, categoria, marcas }) => [
+    semCategoria && criar('span', { class: 'sheet-group__sub', texto: nome }),
     ...marcasVisiveis(marcas, rascunho.marca).map((marca) => criarPilula(rotuloDaMarca(marca, categoria), rascunho.marca === marca && rascunho.categoria === categoria, () => trocarRascunho('marca', marca, categoria))),
   ]).filter(Boolean)
   porId('janela-marca').replaceChildren(criarPilula('Todas', !rascunho.marca, () => trocarRascunho('marca', '')), ...grupos)
