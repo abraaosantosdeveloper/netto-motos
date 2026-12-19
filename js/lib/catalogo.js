@@ -28,15 +28,20 @@ export const MARCAS = {
 }
 
 /**
- * Marcas de cada categoria no filtro do catálogo, na ordem em que aparecem (nada de Ford em motos).
- * Bikes elétricas não têm filtro de marca na 1ª versão (lista vazia). O painel tem a própria lista para o cadastro.
+ * Grupos de marcas do filtro do catálogo, na ordem em que aparecem (nada de Ford em motos).
+ * Motos novas e usadas dividem as marcas e aparecem num grupo só; novas ou usadas se escolhe na categoria.
+ * Bikes elétricas não têm filtro de marca na 1ª versão. O painel tem a própria lista para o cadastro.
  */
-export const MARCAS_POR_CATEGORIA = {
-  moto: ['shineray', 'honda', 'yamaha', 'bajaj', 'avelloz'],
-  moto_usada: ['shineray', 'honda', 'yamaha', 'bajaj', 'avelloz'],
-  bike_eletrica: [],
-  carro: ['chevrolet', 'volkswagen', 'fiat', 'ford', 'renault', 'toyota', 'hyundai', 'jeep', 'peugeot', 'nissan', 'honda'],
-}
+export const GRUPOS_DE_MARCAS = [
+  { nome: 'Motos novas e usadas', categorias: ['moto', 'moto_usada'], marcas: ['shineray', 'honda', 'yamaha', 'bajaj', 'avelloz'] },
+  { nome: 'Carros usados', categorias: ['carro'], marcas: ['chevrolet', 'volkswagen', 'fiat', 'ford', 'renault', 'toyota', 'hyundai', 'jeep', 'peugeot', 'nissan', 'honda'] },
+]
+
+/** Marcas de cada categoria, tiradas dos grupos acima (categoria fora de grupo fica sem marcas). */
+export const MARCAS_POR_CATEGORIA = Object.fromEntries(Object.keys(CATEGORIAS).map((categoria) => [
+  categoria,
+  GRUPOS_DE_MARCAS.find(({ categorias }) => categorias.includes(categoria))?.marcas ?? [],
+]))
 
 /** Arquivo do logo de cada marca em img/marcas/ (256 × 256, fundo transparente). Sem logo, a tela mostra as iniciais. */
 export const LOGOS_DAS_MARCAS = {

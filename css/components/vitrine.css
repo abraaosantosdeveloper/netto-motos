@@ -2,25 +2,6 @@
    Peças da vitrine simplificada (protótipo 3, PADROES_DE_INTERFACE §8)
    ========================================================= */
 
-/* ---------- Topo do Início: categorias em pílulas ---------- */
-.category-pills { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-
-.category-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid var(--color-border-field);
-  border-radius: var(--radius-pill);
-  background: var(--color-bg-surface);
-  color: var(--color-text);
-  font: 600 14px / 1 var(--font-body);
-  text-decoration: none;
-}
-
-.category-pill:hover { border-color: var(--color-text); }
-
 /* ---------- Mais procurados: carrossel de cartões deitados ---------- */
 .carousel {
   display: grid;
