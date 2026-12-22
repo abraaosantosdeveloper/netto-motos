@@ -110,6 +110,7 @@
   --shadow-card: 0 10px 30px rgba(27, 31, 42, 0.08);
   --shadow-bar:  0 -4px 12px rgba(0, 0, 0, 0.06);
   --focus-ring:  0 0 0 3px rgba(224, 43, 43, 0.35);
+  --check-ring:  0 0 0 3px var(--color-accent-subtle);
 
   /* ---------- Layout ---------- */
   --container:     1200px;

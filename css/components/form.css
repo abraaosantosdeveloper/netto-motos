@@ -68,11 +68,44 @@
   font-size: 14px;
 }
 
+.check[hidden] { display: none; }
+
+/* caixa clara; marcada, ganha um anel sólido em volta (sem desfoque, não se espalha) */
 .check input {
+  appearance: none;
+  display: grid;
+  flex: none;
+  place-content: center;
   width: 18px;
   height: 18px;
-  accent-color: var(--color-accent);
+  border: 1.5px solid var(--color-border-field);
+  border-radius: var(--radius);
+  background: var(--color-bg-surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
+
+/* o "✓" são duas bordas de um retângulo girado */
+.check input::before {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: solid var(--color-accent);
+  border-width: 0 2px 2px 0;
+  opacity: 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.check input:hover { border-color: var(--color-accent); }
+
+.check input:checked {
+  border-color: var(--color-accent);
+  background: var(--color-bg-surface);
+  box-shadow: var(--check-ring);
+}
+
+.check input:checked::before { opacity: 1; }
+.check input:focus-visible { box-shadow: var(--focus-ring); }
 
 .check--lg {
   min-height: 44px;
