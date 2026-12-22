@@ -247,7 +247,7 @@ function dadosEstruturados(endereco) {
         name: nome,
         description: veiculo.descricao || undefined,
         image: fotos,
-        brand: { '@type': 'Brand', name: nomeDaMarca(veiculo.marca) },
+        brand: veiculo.marca ? { '@type': 'Brand', name: nomeDaMarca(veiculo.marca) } : undefined,
         model: veiculo.modelo,
         category: categoria.singular,
         offers: {
