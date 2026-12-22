@@ -7,9 +7,10 @@ export const estaEmOferta = (veiculo) => veiculo.precoPromocionalCentavos !== nu
 
 export const precoAtual = (veiculo) => veiculo.precoPromocionalCentavos ?? veiculo.precoCentavos
 
+/** Marca fora da lista (bike elétrica) aparece como a loja digitou; sem marca, null. */
 export const nomeDaMarca = (slug) => MARCAS[slug] ?? slug
 
-/** "Shineray Jet 125 SS" */
+/** "Shineray Jet 125 SS" (sem marca, só modelo e versão) */
 export const nomeDoVeiculo = (veiculo) => [nomeDaMarca(veiculo.marca), veiculo.modelo, veiculo.versao].filter(Boolean).join(' ')
 
 /** Usado (moto ou carro) tem quilometragem; novo sai com 0 km e não a mostra. */
@@ -44,7 +45,9 @@ const foiInformado = (valor) => valor !== undefined && valor !== null && valor !
 /** Linhas [rótulo, valor] da ficha técnica, sem os campos não informados (vazios ou 0). */
 export function linhasDaFicha(veiculo) {
   const ficha = veiculo.fichaTecnica ?? {}
-  const linhasBase = [['Marca', nomeDaMarca(veiculo.marca)], ['Modelo', veiculo.modelo], ['Ano', String(veiculo.ano)]]
+  const linhasBase = [['Modelo', veiculo.modelo], ['Ano', String(veiculo.ano)]]
+  // bike elétrica pode não ter a marca informada
+  if (veiculo.marca) linhasBase.unshift(['Marca', nomeDaMarca(veiculo.marca)])
   // moto e bike novas não mostram "0 km" na ficha
   if (condicaoDe(veiculo)) linhasBase.push(['Condição', condicaoDe(veiculo)])
   if (ehUsado(veiculo)) linhasBase.push(['Quilometragem', formatarKm(veiculo.km)])
