@@ -25,6 +25,7 @@
 
 .btn--sm { min-height: 44px; padding: 0 16px; }
 .btn--block { width: 100%; }
+.btn[hidden] { display: none; }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
 
 /* botão só com ícone (48 × 48) */

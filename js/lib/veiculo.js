@@ -16,6 +16,9 @@ export const nomeDoVeiculo = (veiculo) => [nomeDaMarca(veiculo.marca), veiculo.m
 /** Usado (moto ou carro) tem quilometragem; novo sai com 0 km e não a mostra. */
 export const ehUsado = (veiculo) => CATEGORIAS[veiculo.categoria].usado
 
+/** Bike elétrica não tem financiamento: a página dela não mostra "Simular financiamento". */
+export const temFinanciamento = (veiculo) => veiculo.categoria !== 'bike_eletrica'
+
 /** Moto usada diz se é seminova ou usada (vem da API; anúncio antigo pode não ter). */
 const CONDICOES = { seminova: 'Seminova', usada: 'Usada' }
 export const condicaoDe = (veiculo) => CONDICOES[veiculo.condicao] ?? ''
