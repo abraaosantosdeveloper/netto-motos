@@ -6,7 +6,7 @@ import { buscarVeiculo, buscarVeiculos, registrarAcesso } from '../lib/api.js'
 import { criar, criarAmostra, criarFoto, porId, urlSegura } from '../lib/dom.js'
 import { celularValido, cpfValido, formatarCelular, formatarCpf, formatarPreco, lerValorEmCentavos } from '../lib/formato.js'
 import {
-  categoriaDe, ehUsado, estaEmOferta, linhaDeApoio, linhasDaFicha, nomeDaMarca, nomeDoVeiculo, precoAtual, precoFormatado, seloDeDesconto, validadeDaOferta,
+  categoriaDe, ehUsado, estaEmOferta, linhaDeApoio, linhasDaFicha, nomeDaMarca, nomeDoVeiculo, precoAtual, precoFormatado, seloDeDesconto, temFinanciamento, validadeDaOferta,
 } from '../lib/veiculo.js'
 import { definirCanonico, definirDadosEstruturados, definirDescricao, definirTitulo, enderecoNoSite, naoIndexar } from '../lib/seo.js'
 import { abrirEscolhaDeUnidade, criarListaDeUnidades, linksDasUnidades, prepararCabecalho } from '../componentes/cabecalho.js'
@@ -224,6 +224,8 @@ function mostrarDados() {
     porId('validade').textContent = validadeDaOferta(veiculo)
     porId('selo-oferta').textContent = seloDeDesconto(veiculo)
   }
+
+  porId('abrir-financiamento').hidden = !temFinanciamento(veiculo)
 
   porId('secao-sobre').hidden = !veiculo.descricao
   porId('descricao').textContent = veiculo.descricao ?? ''
