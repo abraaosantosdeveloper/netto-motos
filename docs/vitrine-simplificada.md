@@ -17,10 +17,11 @@ O painel do administrador **não fica aqui**: é servido pela própria API em `/
 ## Organização do JavaScript
 - `js/config.js`: endereço da API e do painel (local × produção) e o número do WhatsApp.
 - `js/lib/`: `api.js` (única que chama `fetch`), `catalogo.js` (listas fixas: categorias, marcas, faixas de preço, rótulos da ficha), `veiculo.js` (textos de um veículo), `formato.js` (dinheiro, km, datas), `dom.js` (montagem segura, só `textContent`).
-- `js/componentes/`: cartão de veículo e esqueletos, janela (`<dialog>` com animação de entrada e saída), cabeçalho.
+- `js/componentes/`: cartão de veículo e esqueletos, janela (`<dialog>` com animação de entrada e saída), cabeçalho, galeria do veículo (`galeria.js`), trilho de fotos e visualizador em tela cheia.
 - `js/paginas/`: um arquivo por página.
 
 ## Regras
+- Cores, tipografia, espaços e componentes seguem `docs/design-system.md`.
 - Dados da API entram só por `textContent` e atributos; URLs passam por `urlSegura`.
 - Esqueleto em toda lista e na página do veículo; estados vazio e erro com ação.
 - A cor esgotada aparece desabilitada; a primeira cor com estoque já vem escolhida. O link do WhatsApp de cada cor vem pronto da API.
