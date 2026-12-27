@@ -39,6 +39,12 @@ export function urlSegura(url) {
   }
 }
 
+/** Link de conversa do WhatsApp: só https://wa.me. Qualquer outro endereço vindo da API vira '#'. */
+export function urlDoWhatsapp(url) {
+  const endereco = urlSegura(url)
+  return endereco.startsWith('https://wa.me/') ? endereco : '#'
+}
+
 /** Imagem que troca para o marcador cinza se a foto falhar ao carregar. */
 export function criarFoto(url, atributos = {}) {
   const MARCADOR = './img/placeholders/produto-4x3.svg'

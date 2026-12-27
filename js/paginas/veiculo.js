@@ -3,8 +3,8 @@
 // Os links do WhatsApp de cada cor (um por unidade) já vêm prontos da API; a mensagem do financiamento é montada aqui (GUIA §5).
 // Todo botão de WhatsApp abre a escolha da unidade (Cabo ou Pte. dos Carvalhos) antes da conversa.
 import { buscarVeiculo, buscarVeiculos, registrarAcesso } from '../lib/api.js'
-import { criar, criarAmostra, criarFoto, porId, urlSegura } from '../lib/dom.js'
-import { celularValido, cpfValido, formatarCelular, formatarCpf, formatarPreco, lerValorEmCentavos } from '../lib/formato.js'
+import { criar, criarAmostra, criarFoto, porId, urlDoWhatsapp, urlSegura } from '../lib/dom.js'
+import { celularValido, formatarCelular, formatarPreco, lerValorEmCentavos } from '../lib/formato.js'
 import {
   categoriaDe, ehUsado, estaEmOferta, linhaDeApoio, linhasDaFicha, nomeDaMarca, nomeDoVeiculo, precoAtual, precoFormatado, seloDeDesconto, temFinanciamento, validadeDaOferta,
 } from '../lib/veiculo.js'
@@ -98,8 +98,8 @@ function escolherCor(cor) {
   porId('cores').querySelectorAll('.color-chip').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.cor === cor.nome)))
   // sem JavaScript (ou antes da escolha), o link leva à primeira unidade
   const [primeira] = linksDaCor(cor)
-  porId('negociar').href = urlSegura(primeira.link)
-  porId('barra-negociar').href = urlSegura(primeira.link)
+  porId('negociar').href = urlDoWhatsapp(primeira.link)
+  porId('barra-negociar').href = urlDoWhatsapp(primeira.link)
 }
 
 /** Links da cor por unidade. Enquanto a API não manda "whatsapp", usa a mensagem do antigo linkWhatsapp. */
@@ -133,14 +133,13 @@ function mostrarCores() {
 /** Valor digitado ("5000", "R$ 5.000") no formato da loja; vazio vira R$ 0. */
 const valorEmReais = (texto) => formatarPreco(lerValorEmCentavos(texto))
 
-/** Mensagem do WhatsApp, uma informação por linha. Nada disso é salvo pelo site (LGPD: só o necessário para a simulação). */
+/** Mensagem do WhatsApp, uma informação por linha. Nada disso é salvo pelo site.
+ * O texto vai no endereço do link (wa.me/?text=), que fica no histórico do navegador: nunca incluir CPF, renda ou outro dado sensível. */
 function mensagemDoFinanciamento(dados) {
   return [
     `Olá! Quero simular o financiamento do ${nomeDoVeiculo(veiculo)} na cor ${corEscolhida.nome} (${precoFormatado(veiculo)}).`,
     `Nome: ${dados.get('nome').trim()}`,
-    `CPF: ${formatarCpf(dados.get('cpf'))}`,
     `Celular: ${formatarCelular(dados.get('celular'))}`,
-    `Renda mensal aproximada: ${valorEmReais(dados.get('renda'))}`,
     `Entrada: ${valorEmReais(dados.get('entrada'))}, em ${dados.get('parcelas')} parcelas.`,
     TEXTO_DA_TROCA[dados.get('troca')],
   ].join('\n')
@@ -148,9 +147,7 @@ function mensagemDoFinanciamento(dados) {
 
 /** Regra de cada campo conferido aqui, além do "required" do HTML. */
 const CONFERENCIAS = {
-  cpf: { valido: cpfValido, mensagem: 'Confira o CPF: os números não batem.', formatar: formatarCpf },
   celular: { valido: celularValido, mensagem: 'Informe o celular com DDD, por exemplo (81) 99180-5542.', formatar: formatarCelular },
-  renda: { valido: (texto) => lerValorEmCentavos(texto) > 0, mensagem: 'Informe a sua renda mensal aproximada.', formatar: valorEmReais },
 }
 
 /** Marca o campo como inválido com a mensagem certa (MDN: setCustomValidity). Válido, mostra já formatado. */

@@ -1,0 +1,3 @@
+# GitHub Pages (Jekyll): documentos internos ficam no repositório, mas não são publicados no site.
+exclude:
+  - docs

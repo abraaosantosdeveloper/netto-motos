@@ -2,7 +2,7 @@
 // Os números das unidades moram só em js/config.js. As janelas seguem PADROES_DE_INTERFACE §3:
 // no menu, "Falar no WhatsApp" troca o conteúdo da mesma janela (nunca janela sobre janela).
 import { ENDERECO_PAINEL, UNIDADES } from '../config.js'
-import { criar, icone, porId, urlSegura } from '../lib/dom.js'
+import { criar, icone, porId, urlDoWhatsapp } from '../lib/dom.js'
 import { formatarTelefone } from '../lib/formato.js'
 import { prepararBusca } from './busca.js'
 import { abrirJanela, fecharJanela, prepararJanela } from './janela.js'
@@ -33,7 +33,7 @@ export function criarListaDeUnidades(links, aoEscolher) {
   const itens = unidadesAtivas().map((unidade) => {
     const link = links.find((item) => item.unidade === unidade.id)
     if (!link) return null
-    const opcao = criar('a', { class: 'unit-option', href: urlSegura(link.link), target: '_blank', rel: 'noopener noreferrer' }, [
+    const opcao = criar('a', { class: 'unit-option', href: urlDoWhatsapp(link.link), target: '_blank', rel: 'noopener noreferrer' }, [
       icone('i-map-pin', 'unit-option__pin'),
       criar('span', { class: 'unit-option__text' }, [
         criar('span', { class: 'unit-option__name', texto: unidade.nome }),
