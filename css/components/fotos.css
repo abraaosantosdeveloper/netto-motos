@@ -1,0 +1,129 @@
+/* =========================================================
+   Trilho de fotos (js/componentes/trilho-de-fotos.js) e
+   visualizador expandido (js/componentes/visualizador-de-fotos.js)
+   ========================================================= */
+
+/* ---------- Trilho: uma foto por vez, desliza com encaixe ---------- */
+.photo-track {
+  display: grid;
+  grid-auto-columns: 100%;
+  grid-auto-flow: column;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain; /* na ponta, o gesto não vira "voltar" do navegador */
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.photo-track::-webkit-scrollbar { display: none; }
+
+.photo-track__item {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always; /* um gesto, uma foto */
+}
+
+.photo-track__item img { transition: opacity 0.3s ease-out; }
+.photo-track__item.is-loading img { opacity: 0; }
+
+/* enquanto a foto não chega: o mesmo brilho do .skeleton */
+.photo-track__item.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.65) 50%, transparent 100%);
+  animation: shimmer 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ---------- Visualizador: tela inteira, fundo escuro e borrado ---------- */
+.photo-viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-on-dark);
+  overflow: hidden;
+}
+
+.photo-viewer::backdrop {
+  background: rgba(27, 31, 42, 0.92);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* celular: a foto usa a largura toda e a navegação fica embaixo, perto do polegar */
+.photo-viewer__inner {
+  display: grid;
+  grid-template: "titulo titulo fechar" auto "foto foto foto" minmax(0, 1fr) "anterior contador proxima" auto / 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-2) var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom));
+}
+
+.photo-viewer__title {
+  grid-area: titulo;
+  overflow: hidden;
+  padding-left: var(--space-2);
+  font: 600 18px / 1.3 var(--font-title);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.photo-viewer__close { grid-area: fechar; }
+.photo-viewer__prev { grid-area: anterior; }
+.photo-viewer__next { grid-area: proxima; }
+.photo-viewer__count { grid-area: contador; min-height: 48px; font: 600 14px / 48px var(--font-body); text-align: center; }
+
+.photo-viewer__track { grid-area: foto; margin-inline: calc(-1 * var(--space-2)); }
+
+.photo-viewer__track .photo-track__item {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+
+/* a foto aparece inteira, sem corte e sem esticar; o branco é para as fotos com fundo transparente */
+.photo-viewer__track img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  background: var(--color-bg-surface);
+}
+
+.photo-viewer[open], .photo-viewer[open]::backdrop { animation: sheet-fade 0.2s ease-out; }
+.photo-viewer.is-closing, .photo-viewer.is-closing::backdrop { animation: sheet-fade-out 0.2s ease-in forwards; }
+html:has(.photo-viewer[open]) { overflow: hidden; }
+
+/* tablet e desktop: as setas vão para os lados da foto */
+@media (min-width: 768px) {
+  .photo-viewer__inner {
+    grid-template: "titulo titulo fechar" auto "anterior foto proxima" minmax(0, 1fr) "contador contador contador" auto / 48px minmax(0, 1fr) 48px;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .photo-viewer__title { padding-left: 0; }
+  .photo-viewer__track { margin-inline: 0; }
+  .photo-viewer__track img { border-radius: var(--radius-card); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-track__item.is-loading::after,
+  .photo-viewer[open], .photo-viewer[open]::backdrop,
+  .photo-viewer.is-closing, .photo-viewer.is-closing::backdrop { animation: none; }
+  .photo-track__item img { transition: none; }
+}

@@ -45,3 +45,8 @@
 
 .icon-btn:hover { background: var(--color-bg-section); color: var(--color-text); }
 .icon-btn[hidden] { display: none; }
+
+/* sobre fundo escuro (visualizador de fotos) */
+.icon-btn--on-dark { color: var(--color-text-on-dark); }
+.icon-btn--on-dark:hover { background: var(--color-border-dark); color: var(--color-text-on-dark); }
+.icon-btn--on-dark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }

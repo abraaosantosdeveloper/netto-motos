@@ -3,7 +3,7 @@
 // Os links do WhatsApp de cada cor (um por unidade) já vêm prontos da API; a mensagem do financiamento é montada aqui (GUIA §5).
 // Todo botão de WhatsApp abre a escolha da unidade (Cabo ou Pte. dos Carvalhos) antes da conversa.
 import { buscarVeiculo, buscarVeiculos, registrarAcesso } from '../lib/api.js'
-import { criar, criarAmostra, criarFoto, porId, urlDoWhatsapp, urlSegura } from '../lib/dom.js'
+import { criar, criarAmostra, porId, urlDoWhatsapp, urlSegura } from '../lib/dom.js'
 import { celularValido, formatarCelular, formatarPreco, lerValorEmCentavos } from '../lib/formato.js'
 import {
   categoriaDe, ehUsado, estaEmOferta, linhaDeApoio, linhasDaFicha, nomeDaMarca, nomeDoVeiculo, precoAtual, precoFormatado, seloDeDesconto, temFinanciamento, validadeDaOferta,
@@ -12,7 +12,7 @@ import { definirCanonico, definirDadosEstruturados, definirDescricao, definirTit
 import { abrirEscolhaDeUnidade, criarListaDeUnidades, linksDasUnidades, prepararCabecalho } from '../componentes/cabecalho.js'
 import { abrirJanela, fecharJanela, prepararJanela } from '../componentes/janela.js'
 import { criarCartao } from '../componentes/cartao-veiculo.js'
-import { andar, cabeInteira } from '../componentes/carrossel.js'
+import { Galeria } from '../componentes/galeria.js'
 
 const QUANTIDADE_VEJA_TAMBEM = 4
 const MAXIMO_DE_FOTOS_NO_SEO = 10
@@ -27,6 +27,7 @@ const slug = parametros.get('slug')
 const corDoCatalogo = (parametros.get('cor') ?? '').toLowerCase()
 let veiculo = null
 let corEscolhida = null
+let galeria = null
 
 // ---------- Estados da página ----------
 
@@ -47,53 +48,12 @@ function mostrarIndisponivel(erro) {
   }
 }
 
-// ---------- Galeria (cada cor tem as próprias fotos: as da bege só aparecem na bege) ----------
-
-function mostrarGaleria(cor) {
-  const principal = porId('foto-principal')
-  const fotos = cor.fotos.length ? cor.fotos : [{ url: null }]
-  const nome = `${nomeDoVeiculo(veiculo)} ${cor.nome}`
-
-  const escolherFoto = (indice) => {
-    principal.src = fotos[indice].url ? urlSegura(fotos[indice].url) : './img/placeholders/produto-4x3.svg'
-    principal.alt = `${nome}, foto ${indice + 1} de ${fotos.length}`
-    porId('miniaturas').querySelectorAll('button').forEach((botao, posicao) => botao.setAttribute('aria-pressed', String(posicao === indice)))
-  }
-
-  porId('miniaturas').replaceChildren(...fotos.map((foto, indice) => {
-    const botao = criar('button', { type: 'button', class: 'gallery__thumb', 'aria-label': `Ver foto ${indice + 1} de ${fotos.length}`, 'aria-pressed': 'false' }, [
-      criarFoto(foto.url, { width: 120, height: 90, loading: 'lazy' }),
-    ])
-    botao.addEventListener('click', () => escolherFoto(indice))
-    return criar('li', {}, [botao])
-  }))
-  porId('miniaturas').hidden = fotos.length < 2
-  porId('miniaturas').scrollLeft = 0
-  escolherFoto(0)
-  mostrarBotoesDaGaleria()
-}
-
-/** Os botões ‹ › só aparecem quando há mais miniaturas do que cabem na faixa. */
-function mostrarBotoesDaGaleria() {
-  const miniaturas = porId('miniaturas')
-  const sobra = !miniaturas.hidden && !cabeInteira(miniaturas)
-  document.querySelectorAll('[data-galeria]').forEach((botao) => { botao.hidden = !sobra })
-}
-
-function prepararGaleria() {
-  const miniaturas = porId('miniaturas')
-  document.querySelectorAll('[data-galeria]').forEach((botao) => botao.addEventListener('click', () => {
-    andar(miniaturas, Number(botao.dataset.galeria), miniaturas.clientWidth)
-  }))
-  // a faixa muda de largura ao girar o celular ou redimensionar a janela (e ganha largura quando a página aparece)
-  new ResizeObserver(mostrarBotoesDaGaleria).observe(miniaturas)
-}
-
 // ---------- Cores (PADROES §8: esgotada desabilitada, primeira com estoque já escolhida) ----------
 
 function escolherCor(cor) {
   corEscolhida = cor
-  mostrarGaleria(cor)
+  // cada cor tem as próprias fotos: as da bege só aparecem na bege
+  galeria.mostrar(`${nomeDoVeiculo(veiculo)} ${cor.nome}`, cor.fotos)
   porId('cor-escolhida').textContent = cor.nome
   porId('cores').querySelectorAll('.color-chip').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.cor === cor.nome)))
   // sem JavaScript (ou antes da escolha), o link leva à primeira unidade
@@ -303,7 +263,7 @@ async function iniciar() {
 
   mostrarDados()
   mostrarMetadados()
-  prepararGaleria()
+  galeria = new Galeria()
   mostrarCores()
   prepararNegociar()
   prepararFinanciamento()
