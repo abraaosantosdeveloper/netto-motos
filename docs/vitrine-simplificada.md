@@ -26,6 +26,11 @@ O painel do administrador **não fica aqui**: é servido pela própria API em `/
 - A cor esgotada aparece desabilitada; a primeira cor com estoque já vem escolhida. O link do WhatsApp de cada cor vem pronto da API.
 - A mensagem de financiamento é montada no site (a API não tem rota para isso).
 
+- A mensagem de financiamento vai no endereço do link do WhatsApp: nunca incluir CPF, renda ou outro dado sensível.
+- Links do WhatsApp vindos da API passam por `urlDoWhatsapp` (só `wa.me`).
+- As fontes ficam em `fontes/`, no próprio site: a CSP não aceita fontes nem estilos de fora.
+- `_config.yml` impede o GitHub Pages de publicar a pasta `docs/`.
+
 ## Rodar localmente
 1. Suba a API (porta 3000) com `ORIGENS_PERMITIDAS` incluindo `http://localhost:5500`.
 2. Sirva esta pasta na porta 5500 (ex.: Live Server do VS Code) e abra `http://localhost:5500`.

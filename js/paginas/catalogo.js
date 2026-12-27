@@ -75,15 +75,15 @@ function marcasVisiveis(marcas, escolhida) {
 
 const temMaisMarcas = (categoria) => gruposDeMarcas(categoria).some(({ marcas }) => marcas.length > MARCAS_NO_FILTRO)
 
-/** Valor fora da lista fixa é ignorado (a API responderia 400). Busca e cor são texto livre, então só limitamos o tamanho. */
+/** Valor fora da lista fixa é ignorado (a API responderia 400); hasOwn, e não "in", para "constructor" não passar por categoria. Busca e cor são texto livre, então só limitamos o tamanho. */
 function lerFiltrosDaUrl() {
   const parametros = new URLSearchParams(location.search)
   const lido = (nome, aceita) => (aceita(parametros.get(nome) ?? '') ? parametros.get(nome) : '')
   return normalizar({
     busca: (parametros.get('busca') ?? '').trim().slice(0, TAMANHO_MAXIMO_DA_BUSCA),
-    categoria: lido('categoria', (valor) => valor in CATEGORIAS),
-    faixa: lido('faixa', (valor) => valor in FAIXAS_DE_PRECO),
-    marca: lido('marca', (valor) => valor in MARCAS),
+    categoria: lido('categoria', (valor) => Object.hasOwn(CATEGORIAS, valor)),
+    faixa: lido('faixa', (valor) => Object.hasOwn(FAIXAS_DE_PRECO, valor)),
+    marca: lido('marca', (valor) => Object.hasOwn(MARCAS, valor)),
     cor: lido('cor', (valor) => valor.trim().length > 0 && valor.length <= TAMANHO_MAXIMO_DA_COR),
   })
 }
